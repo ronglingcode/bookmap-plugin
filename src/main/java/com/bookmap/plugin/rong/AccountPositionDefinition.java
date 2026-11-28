@@ -10,7 +10,7 @@ public class AccountPositionDefinition {
     private final double averagePrice;
     private final double riskPercent;
     /**
-     * Pre-formatted risk label from ViteApp (e.g. "-0.05R"). Null when the
+     * Pre-formatted risk label from ViteApp (e.g. "0.05R", "0R", or "n/a"). Null when the
      * sender is an older ViteApp that only provides {@link #riskPercent}.
      */
     private final String riskText;

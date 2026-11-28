@@ -8364,7 +8364,7 @@
           "averagePrice": 10,
           "symbol": "AAPL",
           "riskPercent": 9,
-          "riskText": "+0.09R"
+          "riskText": "0.09R"
         },
         "openOrders": [
           {
@@ -8991,8 +8991,8 @@
           "netQuantity": -90,
           "averagePrice": 10,
           "symbol": "AAPL",
-          "riskPercent": 15,
-          "riskText": "-0.15R"
+          "riskPercent": 12,
+          "riskText": "0.12R"
         },
         "openOrders": [
           {
@@ -10031,7 +10031,7 @@
           "averagePrice": 10,
           "symbol": "AAPL",
           "riskPercent": 10,
-          "riskText": "+0.1R"
+          "riskText": "0.1R"
         },
         "openOrders": [
           {
@@ -10165,8 +10165,8 @@
           "netQuantity": -100,
           "averagePrice": 20,
           "symbol": "MSFT",
-          "riskPercent": 0,
-          "riskText": ""
+          "riskPercent": null,
+          "riskText": "n/a"
         },
         "openOrders": [],
         "executions": []

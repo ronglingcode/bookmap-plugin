@@ -1,5 +1,6 @@
 package com.bookmap.plugin.rong.miniviteapp.core.controllers;
 
+import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import com.bookmap.plugin.rong.miniviteapp.models.Models;
 import com.bookmap.plugin.rong.miniviteapp.models.Models.Snapshot;
 import com.google.gson.JsonObject;
@@ -9,30 +10,17 @@ public final class ExtendedEntryRules {
     private ExtendedEntryRules() { }
 
     public static double positionRisk(Snapshot state) {
-        if (state.netQuantity == 0) return 0;
-        Models.require(Models.positive(state.averagePrice), "position average price unavailable");
-        double quantity = 0, risk = 0;
-        for (var pair : state.pairs) if (pair.stop != null && Models.positive(pair.stop.price)) {
-            quantity += pair.stop.quantity;
-            risk += pair.stop.quantity * Math.abs(state.averagePrice - pair.stop.price);
-        }
-        if (quantity < Math.abs(state.netQuantity)) {
-            double fallback = Models.number(state.entryContext, state.netQuantity > 0 ? "lowOfDay" : "highOfDay");
-            Models.require(Models.positive(fallback), "position risk day level unavailable");
-            risk += (Math.abs(state.netQuantity) - quantity) * Math.abs(state.averagePrice - fallback);
-        }
+        double risk = PositionRisk.calculate(state);
+        Models.require(Double.isFinite(risk), "position risk inputs unavailable (average price or uncovered shares day level)");
         return risk;
     }
 
     public static double entryRisk(Snapshot state) {
         double risk = 0;
-        for (var entry : state.entries) if (Models.positive(entry.price) && Models.positive(entry.exitStopPrice))
-            risk += entry.quantity * Math.abs(entry.price - entry.exitStopPrice);
+        for (var entry : state.entries) risk += PositionRisk
+                .pendingRisk(entry.isBuy, entry.price, entry.exitStopPrice, entry.quantity);
+        Models.require(Double.isFinite(risk), "pending entry risk inputs unavailable");
         return risk;
-    }
-
-    private static double multiples(double dollars, double riskDollars) {
-        return Math.round(dollars / riskDollars * 1000) / 1000.0;
     }
 
     public static double nextEntryMultiplier(Snapshot state, boolean isLong, double entryPrice) {
@@ -49,9 +37,10 @@ public final class ExtendedEntryRules {
         double riskDollars = Models.number(context, "riskDollars");
         double cap = Models.number(context, "maxRiskMultipleWithExistingPosition");
         Models.require(Models.positive(riskDollars) && Models.positive(cap), "existing-position sizing inputs unavailable");
-        double available = multiples(cap * riskDollars - positionRisk(state), riskDollars);
-        if (available >= 1) return 1;
-        if (available >= 0.1) return 0.1;
+        double available = (cap * riskDollars - positionRisk(state)) / riskDollars;
+        // Only absorb floating-point noise; rounding to 0.001R can exceed the actual budget.
+        if (available + 1e-12 >= 1) return 1;
+        if (available + 1e-12 >= 0.1) return 0.1;
         throw new IllegalArgumentException("existing position reaches risk cap");
     }
 

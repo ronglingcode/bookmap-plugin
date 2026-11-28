@@ -26,7 +26,7 @@ public final class Models {
     public static final class Order {
         public final String id, symbol, type;
         public final double quantity, price, exitStopPrice;
-        public final boolean isBuy;
+        public final boolean isBuy, hasSide;
         public Order(JsonObject json, String symbol) {
             this.symbol = symbol;
             id = string(json, "orderID");
@@ -35,6 +35,7 @@ public final class Models {
             price = number(json, "price");
             exitStopPrice = number(json, "exitStopPrice");
             isBuy = bool(json, "isBuy");
+            hasSide = json.has("isBuy") && !json.get("isBuy").isJsonNull();
         }
     }
     public static final class ExitPair {

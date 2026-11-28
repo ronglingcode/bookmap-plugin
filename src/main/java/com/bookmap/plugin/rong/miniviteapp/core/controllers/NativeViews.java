@@ -1,5 +1,6 @@
 package com.bookmap.plugin.rong.miniviteapp.core.controllers;
 
+import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import com.bookmap.plugin.rong.miniviteapp.core.configuration.TradingConfig;
 import com.bookmap.plugin.rong.miniviteapp.core.algorithms.EntrySizing;
 import com.bookmap.plugin.rong.miniviteapp.core.marketdata.Levels;
@@ -23,9 +24,7 @@ public final class NativeViews {
         JsonArray result = new JsonArray(); pairs.forEach(result::add); return result;
     }
     public static double positionRisk(double net, double average, JsonArray pairs, double low, double high) {
-        double covered = 0, dollars = 0; for (JsonElement item : pairs) { JsonObject stop = object(item.getAsJsonObject(), "STOP"); if (stop.size() == 0) continue;
-            double quantity = Math.min(Math.max(0, Math.abs(net) - covered), number(stop, "quantity")); covered += quantity; dollars += Math.abs(average - number(stop, "price")) * quantity; }
-        double extreme = net > 0 ? low : high; if (extreme > 0) dollars += Math.abs(average - extreme) * Math.max(0, Math.abs(net) - covered); return dollars;
+        return PositionRisk.calculate(net, average, pairs, low, high);
     }
     private static JsonObject msg(JsonObject view, String type) { JsonObject result = message(type); result.remove("version"); result.addProperty("symbol", string(view, "symbol")); result.addProperty("timestamp", number(view, "timestamp")); return result; }
     private static String mode(JsonObject analysis, String field) { String value = string(analysis, field); return List.of("yes", "warning", "no").contains(value) ? value : "no"; }
@@ -93,9 +92,15 @@ public final class NativeViews {
         JsonObject exits = msg(view, "exit_order_pairs_config"); JsonArray indexed = pairs.deepCopy(); for (int i = 0; i < indexed.size(); i++) indexed.get(i).getAsJsonObject().addProperty("index", i + 1); exits.add("pairs", indexed); result.add(exits);
         JsonObject accountView = msg(view, "account_state"); JsonArray open = new JsonArray(); entries.forEach(item -> order(open, item.getAsJsonObject(), "ENTRY", null, 0)); for (int i = 0; i < pairs.size(); i++) { JsonObject pair = pairs.get(i).getAsJsonObject(); order(open, object(pair, "STOP"), "STOP", pair, i + 1); order(open, object(pair, "LIMIT"), "LIMIT", pair, i + 1); }
         manualLimits.forEach(item -> open.add(item.deepCopy()));
-        double risk = positionRisk(net, number(position, "averagePrice"), pairs, number(market, "lowOfDay"), number(market, "highOfDay")), multiple = Math.round(risk / (number(policy, "riskDollars") > 0 ? number(policy, "riskDollars") : 1000) * 1000) / 1000.0;
-        if (net != 0 && number(position, "averagePrice") > 0) { JsonObject pos = position.deepCopy(); pos.addProperty("symbol", symbol); pos.addProperty("riskPercent", multiple * 100 > 2 ? Math.round(multiple * 100) : Math.round(multiple * 1000) / 10.0);
-            double label = multiple >= 10 ? Math.round(multiple) : Math.round(multiple * 100) / 100.0; pos.addProperty("riskText", multiple > 0 ? (net > 0 ? "+" : "-") + java.math.BigDecimal.valueOf(label).stripTrailingZeros().toPlainString() + "R" : ""); accountView.add("position", pos); }
+        double risk = positionRisk(net, number(position, "averagePrice"), pairs, number(market, "lowOfDay"), number(market, "highOfDay"));
+        double unitRisk = number(policy, "riskDollars"), multiple = unitRisk > 0 ? risk / unitRisk : Double.NaN;
+        if (net != 0) {
+            JsonObject pos = position.deepCopy(); pos.addProperty("symbol", symbol);
+            if (Double.isFinite(multiple)) pos.addProperty("riskPercent", multiple * 100);
+            else pos.add("riskPercent", JsonNull.INSTANCE);
+            pos.addProperty("riskText", PositionRisk.formatR(multiple));
+            accountView.add("position", pos);
+        }
         accountView.add("openOrders", open); JsonArray fills = array(object(account, "executions"), symbol).deepCopy(); fills.forEach(item -> item.getAsJsonObject().addProperty("timeMs", number(item.getAsJsonObject(), "timestamp"))); accountView.add("executions", fills); result.add(accountView);
         JsonObject core = msg(view, "core_plan_config"); boolean has = net != 0 && bool(policy, "coreTargetEnabled") && bool(active, "hasValue"); core.addProperty("hasActiveTrade", has); core.addProperty("reminderRequested", bool(view, "reminderRequested")); for (String field : new String[]{"requestId", "updateStatus", "error"}) core.addProperty(field, string(view, field));
         if (has) { JsonObject submit = object(active, "submitTime"); long submitMs = (long) (number(submit, "seconds") * 1000 + number(submit, "nanoseconds") / 1000000); double count = number(object(captured, "planConfigs"), "sizingCount"); if (count <= 0) count = number(policy, "batchCount") > 0 ? number(policy, "batchCount") : 10; double exited = 0;

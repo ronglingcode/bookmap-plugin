@@ -10,6 +10,22 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BookmapSizeCapTest {
+    @Test void profitProtectedPositionDoesNotConsumeOpeningRiskBudget() {
+        for (boolean isLong : new boolean[]{true, false}) {
+            JsonObject json = state(0);
+            json.getAsJsonObject("entryContext").getAsJsonObject("bookmapSizeCap").addProperty("mode", "NORMAL_1R");
+            json.addProperty("netQuantity", isLong ? 200 : -200);
+            JsonObject stop = new JsonObject();
+            stop.addProperty("isBuy", !isLong); stop.addProperty("price", isLong ? 11 : 9);
+            stop.addProperty("quantity", 200);
+            JsonObject pair = new JsonObject(); pair.add("STOP", stop);
+            JsonArray pairs = new JsonArray(); pairs.add(pair); json.add("pairs", pairs);
+            Plan opening = entry(isLong, 2000, 10, isLong ? 9 : 11);
+            BookmapSizeCap.apply(new Snapshot(json), opening);
+            assertEquals(1000, shares(opening));
+        }
+    }
+
     @Test void liquidityRequirementEndsExactlyFiveMinutesAfterOpenAndResetsNextDay() {
         for (String date : new String[]{"2026-11-23", "2026-07-06"}) {
             JsonObject json = state(0), cap = json.getAsJsonObject("entryContext").getAsJsonObject("bookmapSizeCap");

@@ -115,6 +115,8 @@ class ExtendedExecutionPlanTest {
         JsonObject json = longState();
         json.addProperty("averagePrice", 10.6); // 1100 risk: only 0.1R remains below the 1.2R cap.
         assertEquals(0.1, ExtendedEntryRules.nextEntryMultiplier(new Snapshot(json), true, 10));
+        json.addProperty("averagePrice", 10.6004); // 0.0996R available must not round up to 0.1R.
+        assertThrows(IllegalArgumentException.class, () -> ExtendedEntryRules.nextEntryMultiplier(new Snapshot(json), true, 10));
         json.addProperty("averagePrice", 10.71);
         assertThrows(IllegalArgumentException.class, () -> ExtendedEntryRules.nextEntryMultiplier(new Snapshot(json), true, 10));
         json.getAsJsonObject("entryContext").addProperty("addTargetLong", 9.9);

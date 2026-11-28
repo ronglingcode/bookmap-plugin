@@ -1,5 +1,6 @@
 package com.bookmap.plugin.rong.miniviteapp.runtime;
 
+import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import com.bookmap.plugin.rong.miniviteapp.MiniViteApp;
 import com.bookmap.plugin.rong.miniviteapp.ExecutionDiagnostics;
 import com.bookmap.plugin.rong.miniviteapp.ExecutionLog;
@@ -685,9 +686,13 @@ public final class TradingRuntime implements AutoCloseable {
             for (String symbol : symbols) {
                 JsonObject position = object(object(account, "positions"), symbol); double net = number(position, "netQuantity"); var loaded = market.getState(symbol); JsonObject prices = loaded == null ? new JsonObject() : loaded.metrics();
                 JsonArray pairs = array(object(account, "exitPairs"), symbol); double risk = com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.positionRisk(net, number(position, "averagePrice"), pairs, number(prices, "lowOfDay"), number(prices, "highOfDay")), pending = 0;
-                for (JsonElement item : array(object(account, "entryOrders"), symbol)) { JsonObject entry = item.getAsJsonObject(); if (number(entry, "exitStopPrice") > 0) pending += Math.abs(number(entry, "price") - number(entry, "exitStopPrice")) * number(entry, "quantity"); }
-                if (risk / number(policy, "riskDollars") > 1.2) notices.add(new String[]{symbol, "Estimated position risk from cached account exceeds 1.2 R: " + Math.round(risk / number(policy, "riskDollars") * 100) / 100.0 + " R"});
-                if (pending / number(policy, "riskDollars") > 1.2) notices.add(new String[]{symbol, "Estimated pending entry risk from cached account exceeds 1.2 R: " + Math.round(pending / number(policy, "riskDollars") * 100) / 100.0 + " R"});
+                for (JsonElement item : array(object(account, "entryOrders"), symbol)) { JsonObject entry = item.getAsJsonObject(); pending += PositionRisk.pendingRisk(bool(entry, "isBuy"), number(entry, "price"), number(entry, "exitStopPrice"), number(entry, "quantity")); }
+                if (!Double.isFinite(risk)) notices.add(new String[]{symbol, "Position risk unavailable: average price or uncovered shares day level missing"});
+                if (!Double.isFinite(pending)) notices.add(new String[]{symbol, "Pending entry risk unavailable: entry price, quantity or protective stop invalid"});
+                double unitRisk = number(policy, "riskDollars");
+                if (unitRisk <= 0 && (net != 0 || pending != 0)) notices.add(new String[]{symbol, "Risk in R unavailable: configured dollar value of 1R invalid"});
+                if (unitRisk > 0 && Double.isFinite(risk) && risk / unitRisk > 1.2) notices.add(new String[]{symbol, "Estimated position risk from cached account exceeds 1.2 R: " + PositionRisk.formatR(risk / unitRisk)});
+                if (unitRisk > 0 && Double.isFinite(pending) && pending / unitRisk > 1.2) notices.add(new String[]{symbol, "Estimated pending entry risk from cached account exceeds 1.2 R: " + PositionRisk.formatR(pending / unitRisk)});
                 JsonObject active = state.direction(symbol, net > 0); if (net != 0 && bool(policy, "coreTargetEnabled") && bool(active, "hasValue") && !bool(active, "coreTargetReminderShown")) {
                     JsonObject view = view(symbol, "command_state"); for (JsonObject projected : com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.project(view)) if (string(projected, "type").equals("core_plan_config") && number(projected, "partialsTaken") >= 3) {
                         active.addProperty("coreTargetReminderShown", true); changed = true; view.addProperty("reminderRequested", true); coreReminders.add(view); notices.add(new String[]{symbol, "Cached exit-pair count indicates at least three partials taken; review the core target plan"});

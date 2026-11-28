@@ -4,7 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.math.BigDecimal;
+import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -422,26 +422,16 @@ public class ActionLogWindow {
         return String.format("%.2f", quantity);
     }
 
-    /**
-     * Displays risk as an R multiple (e.g. "-0.05R"). Newer ViteApp sends a
-     * pre-formatted riskText label which is used verbatim; for older payloads
-     * that only send riskPercent (R x 100), convert it back to R with the same
-     * rounding/sign convention ViteApp uses.
-     */
-    private static String formatRiskR(AccountPositionDefinition position) {
+    /** Uses the native label, with the same magnitude formatting for legacy R x 100 payloads. */
+    static String formatRiskR(AccountPositionDefinition position) {
         String riskText = position.getRiskText();
-        if (riskText != null) {
-            return riskText;
+        if (riskText != null && !riskText.trim().isEmpty()) {
+            String label = riskText.trim();
+            // Legacy senders prefixed +/- to encode LONG/SHORT, not a signed loss.
+            if (label.matches("[+-]\\d+(?:\\.\\d+)?R")) label = label.substring(1);
+            return label;
         }
-        double riskPercent = position.getRiskPercent();
-        if (!Double.isFinite(riskPercent)) {
-            return "";
-        }
-        double r = Math.abs(riskPercent) / 100.0;
-        double rounded = r >= 10 ? Math.round(r) : Math.round(r * 100.0) / 100.0;
-        String magnitude = new BigDecimal(Double.toString(rounded)).stripTrailingZeros().toPlainString();
-        String sign = position.getNetQuantity() < 0 ? "-" : "+";
-        return sign + magnitude + "R";
+        return PositionRisk.formatR(Math.abs(position.getRiskPercent()) / 100.0);
     }
 
     private static String formatPrice(double price) {

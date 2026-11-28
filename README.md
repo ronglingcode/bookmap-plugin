@@ -19,7 +19,7 @@ Cairo's price/candle feed continues independently.
    `node scripts/importSecrets.mjs ..\secrets\storeSecrets.js`.
    See [credential setup](config/README.md).
 3. In Bookmap, open API Plugins Configuration, add
-   `build/libs/lingrong1988_bmtrader_1.51.jar`, and attach bmtrader to a chart.
+   `build/libs/lingrong1988_bmtrader_1.52.jar`, and attach bmtrader to a chart.
 4. The first attachment starts the trading runtime; the final detachment stops it.
    Check the bmtrader Logs window for startup errors. Settings offer
    **Restart Native Trading / Reload Secrets**, **Open Schwab Authorization**,
@@ -55,6 +55,14 @@ is blocked at startup and during entry validation.
   and trade-consumption alerts keep their existing behavior.
 - Local account/orders/fills and position-risk display, entry-input dialog,
   core-plan editor, trading notifications and optional sound.
+- **Risk (R)** shows remaining loss relative to average entry divided by the configured
+  dollar value of 1R. Stops at breakeven or protecting a profit contribute zero;
+  protected profits do not offset other shares' loss exposure. Display, entry-limit
+  calculations and alerts share the same position-risk calculation. Coverage is
+  capped at the remaining position, with duplicate and wrong-side stops excluded.
+  Uncovered shares use the adverse day extreme as an estimate. Missing inputs show
+  `n/a` and block sizing that needs that risk; zero displays `0R`. Stop prices are
+  estimates of execution, so this measure does not include slippage or fees.
 - **Auto-close positions without stop loss** is enabled by default. Uncheck it
   in the plugin's **Indicators** settings to keep missing-stop warnings without
   automatic closing. The setting applies across symbols and is saved across restarts.
@@ -203,7 +211,7 @@ TypeScript fixtures check Java parity; fake services cover standalone startup,
 renewal, requests, persistence and teardown. No live orders or real Firestore writes
 are sent by these checks.
 
-Share only `build/libs/lingrong1988_bmtrader_1.51.jar`. Unobfuscated intermediates
+Share only `build/libs/lingrong1988_bmtrader_1.52.jar`. Unobfuscated intermediates
 and the private mapping remain under `build/intermediates` and
 `build/private/obfuscation`. Obfuscation does not prevent reverse engineering.
 

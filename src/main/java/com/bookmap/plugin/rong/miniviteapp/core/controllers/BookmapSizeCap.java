@@ -1,5 +1,6 @@
 package com.bookmap.plugin.rong.miniviteapp.core.controllers;
 
+import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import com.bookmap.plugin.rong.miniviteapp.models.Models;
 import com.bookmap.plugin.rong.miniviteapp.models.Models.*;
 import com.google.gson.*;
@@ -93,7 +94,10 @@ public final class BookmapSizeCap {
             if (replacing) continue;
             Models.require(Models.positive(pending.price) && Models.positive(pending.exitStopPrice)
                     && Models.positive(pending.quantity), "pending entry risk unavailable for Bookmap size cap");
-            reserved += pending.quantity * Math.abs(pending.price - pending.exitStopPrice);
+            double pendingRisk = PositionRisk
+                    .pendingRisk(pending.isBuy, pending.price, pending.exitStopPrice, pending.quantity);
+            Models.require(Double.isFinite(pendingRisk), "pending entry protective stop is on wrong side for Bookmap size cap");
+            reserved += pendingRisk;
         }
         double requestedRisk = 0;
         for (Request request : openings) {
@@ -154,7 +158,9 @@ public final class BookmapSizeCap {
             JsonObject stop = child.getAsJsonObject().getAsJsonArray("childOrderStrategies").get(0).getAsJsonObject();
             double stopPrice = Models.number(stop, "stopPrice");
             Models.require(Models.positive(stopPrice), "protective stop unavailable for Bookmap size cap");
-            risk = Math.max(risk, Math.abs(price - stopPrice));
+            double loss = PositionRisk.perShare(isLong, price, stopPrice);
+            Models.require(loss > 0, "protective stop is on wrong side for Bookmap size cap");
+            risk = Math.max(risk, loss);
         }
         return risk;
     }
