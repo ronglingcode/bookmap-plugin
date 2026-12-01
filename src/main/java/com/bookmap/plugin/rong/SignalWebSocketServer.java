@@ -1224,9 +1224,10 @@ public class SignalWebSocketServer extends WebSocketServer {
         }
         try {
             JsonObject zoneJson = element.getAsJsonObject();
-            double low = getWirePrice(zoneJson, "low");
-            double high = getWirePrice(zoneJson, "high");
-            if (!Double.isFinite(low) || !Double.isFinite(high) || low <= 0 || high <= 0 || low == high) {
+            // Zone bounds can include zero (e.g. an effectively open-ended short area).
+            double low = getDouble(zoneJson, "low");
+            double high = getDouble(zoneJson, "high");
+            if (!Double.isFinite(low) || !Double.isFinite(high) || Math.max(low, high) <= 0) {
                 return null;
             }
             return new KeyZoneDefinition(

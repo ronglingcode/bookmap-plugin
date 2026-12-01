@@ -2,6 +2,7 @@ package com.bookmap.plugin.rong.miniviteapp.core.controllers;
 
 import com.bookmap.plugin.rong.miniviteapp.core.account.TradeLedger;
 import com.bookmap.plugin.rong.miniviteapp.core.configuration.TradingConfig;
+import com.bookmap.plugin.rong.miniviteapp.core.configuration.EntryAreas;
 import com.bookmap.plugin.rong.miniviteapp.core.marketdata.MarketClock;
 import com.bookmap.plugin.rong.miniviteapp.core.state.TradeState;
 import com.google.gson.*;
@@ -64,6 +65,10 @@ public final class ExecutionInputs {
         copy(result, object(active, "plan"), "coreTarget", "coreCount"); result.addProperty("coreRuleEnabled", bool(policy, "coreTargetEnabled")); result.addProperty("rulesSupported", true); result.add("entries", array(object(account, "entryOrders"), symbol).deepCopy()); result.add("pairs", pairs);
         JsonObject context = new JsonObject(); context.add("definitions", TradingConfig.createTradebookDefinitions(plan)); context.addProperty("attendanceAllowed", true);
         copy(context, plan, "fixedShares");
+        for (boolean side : new boolean[]{true, false}) {
+            JsonObject direction = object(plan, side ? "long" : "short");
+            context.add(EntryAreas.contextKey(side), direction.has("entryAreas") ? direction.get("entryAreas").deepCopy() : new JsonArray());
+        }
         context.add("activeTrade", active.deepCopy()); context.add("candles", array(market, "candles").deepCopy());
         context.add("longTrade", state.direction(symbol, true).deepCopy()); context.add("shortTrade", state.direction(symbol, false).deepCopy());
         List<String> symbols = new ArrayList<>(); double used = 0; for (JsonElement stock : watchlist) { String name = stock.getAsString(); symbols.add(name); used += Math.abs(number(object(object(account, "positions"), name), "netQuantity")) * number(object(markets, name), "currentPrice"); }

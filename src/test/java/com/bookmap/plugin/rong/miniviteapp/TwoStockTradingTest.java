@@ -33,6 +33,7 @@ class TwoStockTradingTest {
         assertNotNull(config); assertNotNull(saved);
         final JsonObject configData = config, savedState = saved;
         JsonObject secondPlan = configData.getAsJsonArray("plans").get(0).getAsJsonObject().deepCopy();
+        secondPlan.getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":9,\"high\":100}]"));
         secondPlan.addProperty("symbol", "TSLA"); configData.getAsJsonArray("plans").set(1, secondPlan);
         AtomicLong now = new AtomicLong(Instant.parse("2026-10-01T13:32:00Z").toEpochMilli());
         JsonObject secrets = json("{\"access_token\":\"fake-token\",\"accountHashValue\":\"fake-account\",\"expires_at\":9999999999999}");

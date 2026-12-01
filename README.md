@@ -19,7 +19,7 @@ Cairo's price/candle feed continues independently.
    `node scripts/importSecrets.mjs ..\secrets\storeSecrets.js`.
    See [credential setup](config/README.md).
 3. In Bookmap, open API Plugins Configuration, add
-   `build/libs/lingrong1988_bmtrader_1.52.jar`, and attach bmtrader to a chart.
+   `build/libs/lingrong1988_bmtrader_1.54.jar`, and attach bmtrader to a chart.
 4. The first attachment starts the trading runtime; the final detachment stops it.
    Check the bmtrader Logs window for startup errors. Settings offer
    **Restart Native Trading / Reload Secrets**, **Open Schwab Authorization**,
@@ -44,6 +44,12 @@ is blocked at startup and during entry validation.
   [Selected-stop flow](docs/selected-stop.md).
 - Native wall-reversal market/breakout entries, same-direction adds, pending-entry
   replacements, opposite-position entries, partial reload and Swap.
+- Required per-direction `entryAreas` from TradingData enforce manually planned,
+  inclusive `[low, high]` price ranges for entries and adds. Any area may match;
+  `[]` is the default and blocks the direction until areas are filled in.
+  Missing fields in older configurations also default to `[]`. Green long and
+  red short zones show these areas instead of setup support/resistance zones.
+  [Configuration and examples](../TradingData/README.md#daily-setup-levels).
 - Cancel, flatten, partial exits, stop/target adjustments and Q/P workflows.
   [Exact operation table](docs/direct-broker-execution.md).
 - Existing indicator subset: VWAP, premarket/previous-day levels, Camarilla pivots,
@@ -211,7 +217,7 @@ TypeScript fixtures check Java parity; fake services cover standalone startup,
 renewal, requests, persistence and teardown. No live orders or real Firestore writes
 are sent by these checks.
 
-Share only `build/libs/lingrong1988_bmtrader_1.52.jar`. Unobfuscated intermediates
+Share only `build/libs/lingrong1988_bmtrader_1.54.jar`. Unobfuscated intermediates
 and the private mapping remain under `build/intermediates` and
 `build/private/obfuscation`. Obfuscation does not prevent reverse engineering.
 

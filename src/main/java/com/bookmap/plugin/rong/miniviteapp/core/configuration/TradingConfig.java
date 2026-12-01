@@ -37,6 +37,11 @@ public final class TradingConfig {
                 add(result, "RangeBoundOfferReversal", false, range, "resistance"); result.get(result.size() - 1).getAsJsonObject().add("entryArea", resistance);
             }
         }
+        for (JsonElement item : result) {
+            JsonObject definition = item.getAsJsonObject();
+            JsonObject direction = definition.get("isLong").getAsBoolean() ? longPlan : shortPlan;
+            definition.add("entryAreas", direction.has("entryAreas") ? direction.get("entryAreas").deepCopy() : new JsonArray());
+        }
         return result;
     }
     private static String areaError(String symbol, JsonObject area, String name, boolean requireRange) {
@@ -64,7 +69,12 @@ public final class TradingConfig {
         }
         for (String side : new String[]{"long", "short"}) {
             if (!plan.has(side) || !plan.get(side).isJsonObject()) return symbol + " missing " + side + " plan";
-            JsonObject direction = plan.getAsJsonObject(side); if (falseValue(direction.get("enabled"))) continue;
+            JsonObject direction = plan.getAsJsonObject(side);
+            if (direction.has("entryAreas")) {
+                String error = EntryAreas.validationError(direction.get("entryAreas"));
+                if (!error.isEmpty()) return symbol + " " + side + " entryAreas " + error;
+            }
+            if (falseValue(direction.get("enabled"))) continue;
             String target = string(direction, "firstTargetToAdd"); double price; try { price = Double.parseDouble(target); } catch (RuntimeException error) { price = 0; }
             // Negative prices select the automatic gap-based threshold in ExtendedEntryRules.
             if (!List.of("vwap", "premarketHigh", "premarketLow").contains(target) && (!Double.isFinite(price) || price == 0)) return symbol + " missing first target to add";

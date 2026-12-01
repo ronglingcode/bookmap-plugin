@@ -5,6 +5,7 @@ import com.bookmap.plugin.rong.miniviteapp.core.algorithms.EntrySizing;
 import com.bookmap.plugin.rong.miniviteapp.core.algorithms.TakeProfit;
 import com.bookmap.plugin.rong.miniviteapp.libraries.broker.schwab.OrderFactory;
 import com.bookmap.plugin.rong.miniviteapp.models.Models;
+import com.bookmap.plugin.rong.miniviteapp.core.configuration.EntryAreas;
 import com.bookmap.plugin.rong.miniviteapp.models.Models.*;
 import com.google.gson.JsonObject;
 
@@ -13,6 +14,12 @@ public final class OrderFlow {
     private OrderFlow() { }
     public static Plan submitEntry(Snapshot state, JsonObject context, JsonObject definition, JsonObject action,
             boolean isLong, boolean market, double entryPrice, double stopPrice, double multiplier, int requestedCount, String method) {
+        // Market orders use the executable side of the quote, including chart-digit entries.
+        if (market && context.has(EntryAreas.contextKey(isLong))) {
+            double quote = isLong ? state.ask : state.bid;
+            if (Models.positive(quote)) entryPrice = isLong ? Math.max(entryPrice, quote) : Math.min(entryPrice, quote);
+        }
+        EntryAreas.check(context, EntryAreas.contextKey(isLong), entryPrice, isLong);
         long requestedShares = EntrySizing.fixedShares(method);
         double fixed = requestedShares > 0 ? requestedShares : method.isEmpty() ? Models.number(context, "fixedQuantity") : 0;
         double riskPrice = stopPrice;
@@ -20,7 +27,8 @@ public final class OrderFlow {
         if (selected) Models.require(Models.positive(stopPrice) && (isLong ? stopPrice < entryPrice : stopPrice > entryPrice),
                 "Stop must be below long entry / above short entry; select stop again with Z");
         String type = market ? "MARKET" : (isLong ? state.currentPrice > entryPrice : state.currentPrice < entryPrice) ? "LIMIT" : "STOP";
-        double orderEntry = isLong ? RiskManager.addCents(entryPrice) : RiskManager.minusCents(entryPrice);
+        double orderEntry = EntryAreas.orderPrice(context, isLong, entryPrice,
+                isLong ? RiskManager.addCents(entryPrice) : RiskManager.minusCents(entryPrice));
         double orderStop = selected ? stopPrice : isLong ? RiskManager.minusCents(stopPrice) : RiskManager.addCents(stopPrice);
         int count = requestedShares > 0 ? EntrySizing.FIXED_SHARE_PARTIALS : requestedCount;
         double shares = fixed > 0 ? fixed : RiskManager.calculateTotalShares(orderEntry, riskPrice, multiplier, Models.number(context, "riskDollars"));

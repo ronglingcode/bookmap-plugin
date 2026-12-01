@@ -83,8 +83,9 @@ public class KeyZoneManager implements SignalWebSocketServer.KeyZoneConfigListen
         }
         return new PriceZone(
                 definition.getInstrument(),
-                BookmapPriceNormalizer.toBookmapPriceLevel(definition.getLow(), pips),
-                BookmapPriceNormalizer.toBookmapPriceLevel(definition.getHigh(), pips),
+                // Bounds can include zero; they are not executable price samples.
+                definition.getLow() / pips,
+                definition.getHigh() / pips,
                 definition.getLow(),
                 definition.getHigh(),
                 definition.getLabel(),
@@ -95,8 +96,8 @@ public class KeyZoneManager implements SignalWebSocketServer.KeyZoneConfigListen
         return definition != null
                 && Double.isFinite(definition.getLow())
                 && Double.isFinite(definition.getHigh())
-                && definition.getLow() > 0
-                && definition.getHigh() > definition.getLow();
+                && definition.getHigh() > 0
+                && definition.getHigh() >= definition.getLow();
     }
 
     private Color parseColor(String value) {

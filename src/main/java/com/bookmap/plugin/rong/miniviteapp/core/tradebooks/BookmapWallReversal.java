@@ -1,6 +1,7 @@
 package com.bookmap.plugin.rong.miniviteapp.core.tradebooks;
 
 import com.bookmap.plugin.rong.miniviteapp.models.Models;
+import com.bookmap.plugin.rong.miniviteapp.core.configuration.EntryAreas;
 import com.google.gson.JsonObject;
 import java.util.Map;
 
@@ -16,6 +17,7 @@ public final class BookmapWallReversal {
         Models.require(supports(id), "unsupported entry tradebook"); return SIDES.get(id);
     }
     public static void checkEntryPrice(JsonObject definition, double price, boolean isLong) {
+        if (EntryAreas.check(definition, "entryAreas", price, isLong)) return;
         var area = definition.getAsJsonObject("entryArea");
         double a = Models.number(area, "low"), b = Models.number(area, "high");
         Models.require(Double.isFinite(a) && Double.isFinite(b), "invalid entry area");

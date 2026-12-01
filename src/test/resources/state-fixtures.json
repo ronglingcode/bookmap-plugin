@@ -2882,7 +2882,8 @@
         "entryArea": {
           "low": 9,
           "high": 10
-        }
+        },
+        "entryAreas": []
       }
     ]
   },
@@ -2976,7 +2977,8 @@
           "low": 8,
           "high": 9,
           "requireEntryWithinRange": true
-        }
+        },
+        "entryAreas": []
       },
       {
         "tradebookID": "RangeBoundOfferReversal",
@@ -3008,7 +3010,8 @@
         "entryArea": {
           "low": 11,
           "high": 12
-        }
+        },
+        "entryAreas": []
       }
     ]
   },
@@ -5398,7 +5401,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -5459,7 +5463,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -6043,7 +6049,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -6104,7 +6111,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -6554,7 +6563,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -6605,7 +6615,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -7099,7 +7111,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -7160,7 +7173,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -8264,12 +8279,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -8892,12 +8901,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -9404,12 +9407,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -9971,12 +9968,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -11219,7 +11210,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -11280,7 +11272,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -11975,7 +11969,8 @@
             "entryArea": {
               "low": 11,
               "high": 12
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -12036,7 +12031,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": -1,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -12611,7 +12608,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -12672,7 +12670,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -13235,7 +13235,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -13286,7 +13287,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -13849,7 +13852,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -13900,7 +13904,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -14463,7 +14469,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -14514,7 +14521,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -15090,7 +15099,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -15151,7 +15161,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -16907,7 +16919,8 @@
             "entryArea": {
               "low": 9,
               "high": 10
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -16968,7 +16981,9 @@
         "addTargetLong": -1,
         "addTargetShort": 0,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },
@@ -17565,7 +17580,8 @@
             "entryArea": {
               "low": 11,
               "high": 12
-            }
+            },
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
@@ -17626,7 +17642,9 @@
         "addTargetLong": 10.5,
         "addTargetShort": -1,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000
+        "allowAddIfBelow": 1000,
+        "longEntryAreas": [],
+        "shortEntryAreas": []
       }
     }
   },

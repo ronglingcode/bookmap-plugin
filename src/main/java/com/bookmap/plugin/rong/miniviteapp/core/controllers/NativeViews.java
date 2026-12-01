@@ -2,6 +2,7 @@ package com.bookmap.plugin.rong.miniviteapp.core.controllers;
 
 import com.bookmap.plugin.rong.miniviteapp.core.algorithms.PositionRisk;
 import com.bookmap.plugin.rong.miniviteapp.core.configuration.TradingConfig;
+import com.bookmap.plugin.rong.miniviteapp.core.configuration.EntryAreas;
 import com.bookmap.plugin.rong.miniviteapp.core.algorithms.EntrySizing;
 import com.bookmap.plugin.rong.miniviteapp.core.marketdata.Levels;
 import com.google.gson.*;
@@ -83,9 +84,19 @@ public final class NativeViews {
             }
         }
         for (JsonElement item : array(object(plan, "keyLevels"), "zones")) zone(zones, zoneKeys, item.getAsJsonObject(), "", "");
-        zone(zones, zoneKeys, object(object(plan, "rangeBoundReversalPlan"), "support"), "support", "green"); zone(zones, zoneKeys, object(object(plan, "rangeBoundReversalPlan"), "resistance"), "resistance", "red");
-        zone(zones, zoneKeys, object(object(object(plan, "long"), "gapAndGoPlan"), "support"), "support", "green"); zone(zones, zoneKeys, object(object(object(plan, "long"), "gapDownAndGoUpPlan"), "support"), "support", "green");
-        zone(zones, zoneKeys, object(object(object(plan, "short"), "gapAndCrapPlan"), "resistance"), "resistance", "red"); zone(zones, zoneKeys, object(object(object(plan, "short"), "gapDownAndGoDownPlan"), "resistance"), "resistance", "red");
+        for (String side : new String[]{"long", "short"}) {
+            JsonObject direction = object(plan, side);
+            if (!bool(direction, "enabled") || !EntryAreas.validationError(direction.get("entryAreas")).isEmpty()) continue;
+            Set<String> entryZones = new HashSet<>();
+            for (JsonElement item : direction.getAsJsonArray("entryAreas")) {
+                JsonObject area = item.getAsJsonObject();
+                double low = number(area, "low"), high = number(area, "high");
+                if (high <= 0 || !entryZones.add(low + ":" + high)) continue;
+                JsonObject entryZone = new JsonObject(); entryZone.addProperty("low", low); entryZone.addProperty("high", high);
+                entryZone.addProperty("label", side.equals("long") ? "Long entry area" : "Short entry area");
+                entryZone.addProperty("color", side.equals("long") ? "green" : "red"); zones.add(entryZone);
+            }
+        }
         keys.add("levels", levels); keys.add("zones", zones); keys.addProperty("waitForBidRetest", mode(object(plan, "analysis"), "waitForBidRetest")); keys.addProperty("waitForOfferRetest", mode(object(plan, "analysis"), "waitForOfferRetest"));
         keys.add("bookmapPatternsToMonitor", array(plan, "bookmapPatternsToMonitor").deepCopy());
         result.add(keys);
