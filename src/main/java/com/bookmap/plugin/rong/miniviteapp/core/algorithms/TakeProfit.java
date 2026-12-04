@@ -33,7 +33,7 @@ public final class TakeProfit {
         }
         addLevel(seen, entryPrice + (isLong ? 1 : -1) * 2 * Math.abs(entryPrice - riskPrice), entryPrice, isLong);
         prices = new ArrayList<>(seen);
-        // Smaller risk-method entries retain their existing number of brackets and a 3R remainder.
+        // Reserve at least one bracket for the 3R remainder after nearer levels.
         if (prices.size() >= count) prices = new ArrayList<>(prices.subList(0, Math.max(0, count - 1)));
         int levelCount = prices.size();
         while (prices.size() < count) prices.add(target3R);

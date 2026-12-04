@@ -13,6 +13,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EntryExecutionPlanTest {
+    @Test void oneRiskUnitIsOneThousandDollars() {
+        assertEquals(1000, com.bookmap.plugin.rong.miniviteapp.core.controllers.ExecutionInputs.defaultPolicy().get("riskDollars").getAsInt());
+    }
     @Test void symbolShareOptionsReachExecutionInputs() {
         var fixtures = JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/state-fixtures.json"), StandardCharsets.UTF_8)).getAsJsonArray();
         for (var item : fixtures) {
@@ -35,7 +38,7 @@ class EntryExecutionPlanTest {
         for (boolean empty : new boolean[]{false, true}) {
             if (empty) view.getAsJsonObject("plan").add("fixedShares", new JsonArray());
             var config = com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.project(view).get(0);
-            var expected = JsonParser.parseString("[\"1 R\",\"0.5 R\",\"0.3 R\",\"0.2 R\",\"0.1 R\"]").getAsJsonArray();
+            var expected = JsonParser.parseString("[\"0.1 R\",\"0.2 R\",\"0.4 R\",\"1 R\"]").getAsJsonArray();
             if (!empty) { expected.add("100 sh"); expected.add("50 sh"); }
             assertEquals(expected, config.getAsJsonArray("tradebooks").get(0).getAsJsonObject().getAsJsonArray("entryMethods"));
         }
@@ -113,19 +116,23 @@ class EntryExecutionPlanTest {
         plan.addProperty("symbol", "AAPL");
         assertEquals("premarket shares below 0.9M and 4x prior average", StartupEligibility.evaluate(plan, 10, 100000000, stats, new JsonArray()));
     }
-    @Test void onlyTenthRiskUsesOnePartialWhileOtherMethodsUseFullPartials() {
+    @Test void allRiskButtonsUseTenPartialsForBothSidesAndOrderTypes() {
         var stream = getClass().getResourceAsStream("/direct-entry-fixtures.json"); assertNotNull(stream);
         var fixture = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray().get(0).getAsJsonObject();
-        for (boolean isLong : new boolean[]{true, false}) {
-            for (double risk : new double[]{0.1, 0.2, 0.3, 0.5, 1}) {
+        for (boolean isLong : new boolean[]{true, false}) for (boolean market : new boolean[]{true, false}) {
+            for (double risk : new double[]{0.1, 0.2, 0.4, 1}) {
                 var action = fixture.getAsJsonObject("action").deepCopy();
                 action.addProperty("entry_method", risk + " R");
+                action.addProperty("use_market_order", market);
                 action.addProperty("tradebook_id", isLong ? "RangeBoundBidReversal" : "RangeBoundOfferReversal");
                 var state = fixture.getAsJsonObject("state").deepCopy();
+                state.addProperty("batchCount", 5); // Risk buttons always request ten exit partials.
                 state.getAsJsonObject("entryContext").addProperty("customEntryPrice", 10);
+                state.getAsJsonObject("entryContext").addProperty("riskDollars",
+                        com.bookmap.plugin.rong.miniviteapp.core.controllers.ExecutionInputs.defaultPolicy().get("riskDollars").getAsDouble());
                 var plan = EntryHandler.handleEntry(new Snapshot(state), action, "");
                 assertEquals(risk, plan.entry.get("multiplier").getAsDouble());
-                int count = risk == 0.1 ? 1 : 10;
+                int count = 10;
                 assertEquals(count, plan.entry.getAsJsonObject("basePlan").getAsJsonObject("planConfigs").get("sizingCount").getAsInt());
                 assertEquals(count, plan.entry.getAsJsonObject("submitEntryResult").getAsJsonArray("profitTargets").size());
                 assertEquals(Math.floor(1960 * risk), plan.entry.getAsJsonObject("submitEntryResult").get("totalQuantity").getAsDouble());

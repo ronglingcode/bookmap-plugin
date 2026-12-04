@@ -8253,11 +8253,10 @@
             "tradebookId": "GapGiveAndGoBookmapReversal",
             "tradebookName": "Gap, Give & Go",
             "entryMethods": [
-              "1 R",
-              "0.5 R",
-              "0.3 R",
+              "0.1 R",
               "0.2 R",
-              "0.1 R"
+              "0.4 R",
+              "1 R"
             ]
           }
         ]
@@ -8875,11 +8874,10 @@
             "tradebookId": "GapGiveAndGoBookmapReversal",
             "tradebookName": "Gap, Give & Go",
             "entryMethods": [
-              "1 R",
-              "0.5 R",
-              "0.3 R",
+              "0.1 R",
               "0.2 R",
-              "0.1 R"
+              "0.4 R",
+              "1 R"
             ]
           }
         ]
@@ -9381,11 +9379,10 @@
             "tradebookId": "GapGiveAndGoBookmapReversal",
             "tradebookName": "Gap, Give & Go",
             "entryMethods": [
-              "1 R",
-              "0.5 R",
-              "0.3 R",
+              "0.1 R",
               "0.2 R",
-              "0.1 R"
+              "0.4 R",
+              "1 R"
             ]
           }
         ]
@@ -9942,11 +9939,10 @@
             "tradebookId": "GapGiveAndGoBookmapReversal",
             "tradebookName": "Gap, Give & Go",
             "entryMethods": [
-              "1 R",
-              "0.5 R",
-              "0.3 R",
+              "0.1 R",
               "0.2 R",
-              "0.1 R"
+              "0.4 R",
+              "1 R"
             ]
           }
         ]

@@ -38,14 +38,17 @@ Every native opening action requires a fresh human-selected stop. See
 Z selection does not modify existing positions. This Bookmap-specific policy is
 additional to the mirrored engine's entry-area boundaries, watchlist/startup
 eligibility, liquidity, daily loss and no-trade-zone rules. Native sizing includes
-ATR caps, one-cent slippage, fixed quantity and risk-method partial counts.
+ATR caps, one-cent slippage and fixed quantity. Risk entry buttons are **0.1 R**,
+**0.2 R**, **0.4 R**, and **1 R**, in that order. **1 R = $1,000**, so their
+base risk budgets are $100, $200, $400, and $1,000 before existing sizing limits.
+All four use ten exit partials, subject to whole-share availability.
 If estimated buying power is insufficient, both apps halve targets once;
 if the half allocation remains insufficient they warn and submit for the broker
 to decide. This intentionally aligns the browser with the established native
 policy. There is no second balance preflight.
 
-The trade panel's **Hotkey risk** row selects exactly one of **1 R**, **0.5 R**,
-or **0.1 R** for chart B/S entries, including adds. It starts at 1 R for each
+The trade panel's **Hotkey risk** row selects exactly one of **0.1 R**, **0.2 R**,
+**0.4 R**, or **1 R** for chart B/S entries, including adds. It starts at 1 R for each
 plugin session and stays selected until changed, across symbols and panel
 refreshes. Every open trade panel displays the same current selection. Clicking
 a radio button only changes this local preference; it does not place an order.

@@ -20,9 +20,9 @@ class HotkeyRiskPanelTest {
             HotkeyRiskPanel panel = new HotkeyRiskPanel(selection, "AAPL");
             var config = com.google.gson.JsonParser.parseString("{\"type\":\"trade_button_config\",\"symbol\":\"AAPL\",\"tradebooks\":[{\"id\":\"AAPL:RangeBoundBidReversal\",\"label\":\"Reversal\",\"tradebookId\":\"RangeBoundBidReversal\",\"sideIsLong\":true,\"entryMethods\":[\"1 R\",\"50 sh\",\"100 sh\"]}]}").getAsJsonObject();
             server.acceptLocalMessage(config);
-            assertEquals(List.of("1 R", "0.5 R", "0.1 R", "50 sh", "100 sh"),
+            assertEquals(List.of("0.1 R", "0.2 R", "0.4 R", "1 R", "50 sh", "100 sh"),
                     radios(panel).stream().map(JRadioButton::getText).collect(java.util.stream.Collectors.toList()));
-            radios(panel).get(4).doClick();
+            radios(panel).get(5).doClick();
             assertSelection(panel, "100 sh");
             assertEquals("100 sh", selection.getEntryMethod("AAPL"));
             assertEquals("1 R", selection.getEntryMethod("MSFT"));
@@ -30,7 +30,7 @@ class HotkeyRiskPanelTest {
             assertSelection(rebuilt, "100 sh");
             config.getAsJsonArray("tradebooks").get(0).getAsJsonObject().add("entryMethods", com.google.gson.JsonParser.parseString("[\"1 R\"]"));
             server.acceptLocalMessage(config);
-            assertEquals(3, radios(panel).size());
+            assertEquals(4, radios(panel).size());
             assertSelection(panel, "1 R");
             assertSelection(rebuilt, "1 R");
             assertThrows(IllegalArgumentException.class, () -> selection.setEntryMethod("AAPL", "100 sh"));
@@ -67,10 +67,10 @@ class HotkeyRiskPanelTest {
             }
             first.dispose();
             HotkeyRiskPanel rebuilt = new HotkeyRiskPanel(selection);
-            assertSelection(rebuilt, "0.1 R");
+            assertSelection(rebuilt, "1 R");
             radios(second).get(1).doClick();
-            assertSelection(rebuilt, "0.5 R");
-            assertSelection(first, "0.1 R"); // Disposed panels no longer subscribe.
+            assertSelection(rebuilt, "0.2 R");
+            assertSelection(first, "1 R"); // Disposed panels no longer subscribe.
             assertEquals(0, dispatches.get());
             assertEquals("1 R", new SignalWebSocketServer(0, 90).getHotkeyRiskSelection().getEntryMethod());
             second.dispose();
@@ -80,8 +80,8 @@ class HotkeyRiskPanelTest {
 
     @Test void unsupportedRiskCannotReplaceTheCurrentSelection() {
         HotkeyRiskSelection selection = new HotkeyRiskSelection();
-        selection.setEntryMethod("0.5 R");
+        selection.setEntryMethod("0.2 R");
         assertThrows(IllegalArgumentException.class, () -> selection.setEntryMethod("2 R"));
-        assertEquals("0.5 R", selection.getEntryMethod());
+        assertEquals("0.2 R", selection.getEntryMethod());
     }
 }

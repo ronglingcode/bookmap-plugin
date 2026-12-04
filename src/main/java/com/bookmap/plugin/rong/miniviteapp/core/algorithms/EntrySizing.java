@@ -4,8 +4,11 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.List;
 
 public final class EntrySizing {
+    public static final List<String> RISK_METHODS = List.of("0.1 R", "0.2 R", "0.4 R", "1 R");
+    public static final int RISK_PARTIALS = 10;
     public static final int FIXED_SHARE_PARTIALS = 10;
     private EntrySizing() { }
 
@@ -19,7 +22,7 @@ public final class EntrySizing {
 
     public static JsonArray entryMethods(JsonArray options) {
         JsonArray methods = new JsonArray();
-        for (String risk : new String[]{"1 R", "0.5 R", "0.3 R", "0.2 R", "0.1 R"}) methods.add(risk);
+        for (String risk : RISK_METHODS) methods.add(risk);
         Set<Long> seen = new LinkedHashSet<>();
         for (JsonElement item : options) {
             if (!item.isJsonPrimitive() || !item.getAsJsonPrimitive().isNumber()) continue;

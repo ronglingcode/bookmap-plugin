@@ -83,7 +83,7 @@ public final class EntryHandler {
                     * ExtendedEntryRules.nextEntryMultiplier(state, isLong, entry));
         }
         double multiplier = EntryRulesChecker.checkBasicGlobalEntryRules(ruleContext, isLong, entry) * methodMultiplier;
-        int count = methodMultiplier == 0.1 ? 1 : state.batchCount;
+        int count = EntrySizing.RISK_PARTIALS;
         if (market) {
             double estimate = Models.number(action, "estimated_entry_price");
             if (!Models.positive(estimate)) estimate = Models.number(action, "estimatedEntryPrice");

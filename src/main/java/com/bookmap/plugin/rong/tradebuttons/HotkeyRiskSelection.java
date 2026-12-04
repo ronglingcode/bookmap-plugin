@@ -10,7 +10,7 @@ import com.bookmap.plugin.rong.miniviteapp.core.algorithms.EntrySizing;
 
 /** Shared risk preference with per-symbol fixed-share selections for chart B/S entries. */
 public final class HotkeyRiskSelection {
-    public static final List<String> ENTRY_METHODS = List.of("1 R", "0.5 R", "0.1 R");
+    public static final List<String> ENTRY_METHODS = EntrySizing.RISK_METHODS;
     private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
     private volatile String entryMethod = "1 R";
     private final Map<String, List<String>> shareMethods = new ConcurrentHashMap<>();
