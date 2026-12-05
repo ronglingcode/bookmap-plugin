@@ -2306,8 +2306,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2367,8 +2366,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2484,8 +2482,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {},
         "vwapCorrection": {
@@ -2543,8 +2540,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2604,8 +2600,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2671,8 +2666,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2717,8 +2711,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2796,8 +2789,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2843,8 +2835,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -2920,8 +2911,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -2982,8 +2972,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3053,8 +3042,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3106,8 +3094,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3196,8 +3183,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3249,8 +3235,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3348,8 +3333,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3401,8 +3385,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3454,8 +3437,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3507,8 +3489,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3572,8 +3553,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3625,8 +3605,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3678,8 +3657,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3731,8 +3709,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -3805,8 +3782,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3858,8 +3834,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3911,8 +3886,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -3983,8 +3957,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4036,8 +4009,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4089,8 +4061,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4142,8 +4113,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4215,8 +4185,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4268,8 +4237,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4365,8 +4333,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -4440,8 +4407,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -4993,7 +4959,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -5054,8 +5019,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -5619,7 +5583,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -5680,8 +5643,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -6114,7 +6076,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -6165,8 +6126,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -6640,7 +6600,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -7403,7 +7362,6 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -8006,7 +7964,6 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -8615,7 +8572,6 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -9094,7 +9050,6 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -10011,8 +9966,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -10653,7 +10607,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -10714,8 +10667,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -11383,7 +11335,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -11444,8 +11395,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -12000,7 +11950,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -12061,8 +12010,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -12605,7 +12553,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -12656,8 +12603,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -13200,7 +13146,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -13251,8 +13196,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -13795,7 +13739,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -13846,8 +13789,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -14403,7 +14345,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -14786,8 +14727,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -14847,8 +14787,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -14937,8 +14876,7 @@
             "analysis": {
               "gap": {
                 "pdc": 10
-              },
-              "watchAreas": []
+              }
             },
             "atr": {
               "average": 1
@@ -15026,8 +14964,7 @@
           "analysis": {
             "gap": {
               "pdc": 10
-            },
-            "watchAreas": []
+            }
           },
           "atr": {
             "average": 1
@@ -15122,8 +15059,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15183,8 +15119,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15244,8 +15179,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15305,8 +15239,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15366,8 +15299,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15427,8 +15359,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15488,8 +15419,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -15548,8 +15478,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -16101,7 +16030,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],
@@ -16162,8 +16090,7 @@
         "analysis": {
           "gap": {
             "pdc": 10
-          },
-          "watchAreas": []
+          }
         },
         "atr": {
           "average": 1
@@ -16736,7 +16663,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           2000
         ],

@@ -82,7 +82,7 @@ public final class EntryHandler {
             ruleContext.addProperty("liquidityScale", Models.number(context, "liquidityScale")
                     * ExtendedEntryRules.nextEntryMultiplier(state, isLong, entry));
         }
-        double multiplier = EntryRulesChecker.checkBasicGlobalEntryRules(ruleContext, isLong, entry) * methodMultiplier;
+        double multiplier = EntryRulesChecker.checkBasicGlobalEntryRules(ruleContext) * methodMultiplier;
         int count = EntrySizing.RISK_PARTIALS;
         if (market) {
             double estimate = Models.number(action, "estimated_entry_price");

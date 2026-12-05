@@ -85,20 +85,16 @@ class EntryExecutionPlanTest {
         String breakout = "previous consolidation breakout on 2026-10-05: open 630.605 inside [621, 631], close 631.75";
         context.addProperty("startupBlockReason", breakout);
         assertEquals("checkRule: startup eligibility: " + breakout, assertThrows(IllegalArgumentException.class,
-                () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage());
+                () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage());
         context.addProperty("startupBlockReason", "");
         context.addProperty("watchlistBlockReason", "more than 4 stocks in watchlist: AMD, AAPL, TSLA, MSFT, NVDA");
         assertEquals("checkRule: more than 4 stocks in watchlist: AMD, AAPL, TSLA, MSFT, NVDA", assertThrows(IllegalArgumentException.class,
-                () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage());
+                () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage());
         context.addProperty("watchlistBlockReason", "");
         context.addProperty("realizedPnl", -4000);
-        assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage()
+        assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage()
                 .contains("realized P&L=-4000.0, daily max loss=4000.0"));
         context.addProperty("realizedPnl", 0);
-        context.add("watchAreas", JsonParser.parseString("[10.1]"));
-        assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage()
-                .contains("entry price 10.0 is near against watch level 10.1"));
-        context.add("watchAreas", new JsonArray());
     }
     @Test void amdWithZeroPremarketVolumeCanBuildEntryWhileOtherStartupRulesStillApply() {
         JsonObject state = entryState(); state.addProperty("symbol", "AMD");
@@ -160,6 +156,17 @@ class EntryExecutionPlanTest {
             }
         }
     }
+    @Test void vwapProximityNoLongerReducesSizeButThinVolumeStillDoes() {
+        for (double vwap : new double[]{9.9, 10, 10.1}) for (double seconds : new double[]{0, 300}) {
+            JsonObject context = entryState().getAsJsonObject("entryContext");
+            context.addProperty("vwap", vwap); context.addProperty("openPrice", 10);
+            context.addProperty("secondsSinceMarketOpen", seconds);
+            assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context));
+            context.add("volumes", JsonParser.parseString("[500000,80000,60000]"));
+            assertEquals(0.5, EntryRulesChecker.checkBasicGlobalEntryRules(context));
+        }
+    }
+
     @Test void commonRulesDoNotAddInputQualityRestrictionsAbsentFromViteApp() {
         var stream = getClass().getResourceAsStream("/direct-entry-fixtures.json"); assertNotNull(stream);
         var fixtures = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray();
@@ -170,10 +177,7 @@ class EntryExecutionPlanTest {
         context.addProperty("atr", -1);
         context.addProperty("dailyMaxLoss", 0); // ViteApp does not block nonnegative PnL.
         context.add("volumes", JsonParser.parseString("[-1, 300000, 250000]"));
-        assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10));
-        var watchAreas = new com.google.gson.JsonArray(); watchAreas.add(Double.NaN);
-        context.add("watchAreas", watchAreas);
-        assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10));
+        assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context));
     }
 
 }
