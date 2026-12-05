@@ -63,7 +63,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -643,7 +642,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1223,7 +1221,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1806,7 +1803,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2389,7 +2385,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2972,7 +2967,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -3555,7 +3549,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -4138,7 +4131,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -4720,7 +4712,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -5300,7 +5291,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -5885,7 +5875,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -6470,7 +6459,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -7056,7 +7044,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -7636,7 +7623,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -8216,7 +8202,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -8796,7 +8781,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -9376,7 +9360,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -9958,7 +9941,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -10538,7 +10520,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -11121,7 +11102,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -11704,7 +11684,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -12287,7 +12266,6 @@
         "openPrice": 10,
         "vwap": 10.1,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [
           20
         ],
@@ -12872,7 +12850,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -13453,7 +13430,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -14035,7 +14011,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -14617,7 +14592,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -15136,7 +15110,7 @@
     }
   },
   {
-    "name": "ATR cap applies before even target split",
+    "name": "legacy ATR quantity cap is ignored",
     "state": {
       "symbol": "AAPL",
       "revision": 1,
@@ -15199,7 +15173,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 27,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -15213,7 +15186,8 @@
         "customStopLong": 9.5,
         "customStopShort": 10.5,
         "fixedQuantity": 0,
-        "availableBuyingPower": 1000000
+        "availableBuyingPower": 1000000,
+        "maxQuantity": 27
       }
     },
     "action": {
@@ -15224,7 +15198,6 @@
     },
     "key": "",
     "error": false,
-    "shares": 27,
     "requests": [
       {
         "method": "POST",
@@ -15240,7 +15213,7 @@
                 "symbol": "AAPL"
               },
               "instruction": "BUY",
-              "quantity": 27
+              "quantity": 1960
             }
           ],
           "orderType": "STOP",
@@ -15261,7 +15234,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15279,7 +15252,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15302,7 +15275,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15320,7 +15293,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15343,7 +15316,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15361,7 +15334,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15384,7 +15357,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15402,7 +15375,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15425,7 +15398,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15443,7 +15416,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15466,7 +15439,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15484,7 +15457,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15507,7 +15480,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15525,7 +15498,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15548,7 +15521,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15566,7 +15539,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 3
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15589,7 +15562,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15607,7 +15580,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15630,7 +15603,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "STOP",
@@ -15648,7 +15621,7 @@
                         "symbol": "AAPL"
                       },
                       "instruction": "SELL",
-                      "quantity": 2
+                      "quantity": 196
                     }
                   ],
                   "orderType": "LIMIT",
@@ -15668,47 +15641,47 @@
       "stopOutPrice": 9.5,
       "multiplier": 1,
       "submitEntryResult": {
-        "totalQuantity": 27,
+        "totalQuantity": 1960,
         "profitTargets": [
           {
             "target": 11.03,
-            "quantity": 2
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 3
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 2
+            "quantity": 196
           },
           {
             "target": 11.54,
-            "quantity": 2
+            "quantity": 196
           }
         ],
         "isSingleOrder": false,
@@ -15780,7 +15753,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -16391,7 +16363,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -16972,7 +16943,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17560,7 +17530,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17650,7 +17619,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17740,7 +17708,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17830,7 +17797,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17920,7 +17886,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [
           10.1
         ],
@@ -18012,7 +17977,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [
           {
@@ -18108,7 +18072,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -18198,7 +18161,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -18289,7 +18251,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [

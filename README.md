@@ -229,3 +229,11 @@ and the private mapping remain under `build/intermediates` and
 - [Standalone setup, data sources and operations](docs/direct-broker-execution.md)
 - [Detailed design and source audit](docs/standalone-native-trading-plan.md)
 - [Progress, verification and resume checkpoint](docs/standalone-native-trading-progress.md)
+
+## ATR configuration
+
+Each stock supplies only `atr: { average: 8.7 }`. ATR remains an input to
+entry rules such as watch-level proximity and VWAP sizing. Adds and reloads
+have no half-ATR distance restriction, and no expected daily range is calculated.
+There is no ATR configuration share-count cap; risk and buying-power sizing
+still apply. Legacy ATR multiplier and quantity-cap fields are ignored.

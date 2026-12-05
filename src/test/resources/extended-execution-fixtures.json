@@ -132,7 +132,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -150,7 +149,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -396,7 +394,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -414,7 +411,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -661,7 +657,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -679,7 +674,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -926,7 +920,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -944,7 +937,6 @@
         "reloadIsLong": false,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -1223,7 +1215,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1241,7 +1232,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -1491,7 +1481,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1509,7 +1498,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -1689,7 +1677,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1707,7 +1694,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -1953,7 +1939,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -1971,7 +1956,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -2151,7 +2135,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2169,7 +2152,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -2349,7 +2331,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2367,7 +2348,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -2556,7 +2536,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2574,7 +2553,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -2754,7 +2732,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -2772,7 +2749,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -2817,203 +2793,6 @@
     "messages": [
       "undefined",
       "already full position, new ratio will be 0.5374999999999999"
-    ]
-  },
-  {
-    "name": "reload after third add respects half daily range",
-    "state": {
-      "symbol": "AAPL",
-      "revision": 1,
-      "observedAt": 1,
-      "quoteObservedAt": 1,
-      "netQuantity": 1000,
-      "currentPrice": 10,
-      "bid": 10,
-      "ask": 10,
-      "batchCount": 10,
-      "splitPartials": false,
-      "hasPlan": false,
-      "coreRuleEnabled": true,
-      "rulesSupported": true,
-      "entries": [],
-      "pairs": [
-        {
-          "LIMIT": {
-            "orderID": "201",
-            "quantity": 250,
-            "orderType": "LIMIT",
-            "price": 12,
-            "isBuy": false
-          },
-          "STOP": {
-            "orderID": "202",
-            "quantity": 250,
-            "orderType": "STOP",
-            "price": 8.9,
-            "isBuy": false
-          },
-          "originalPartial": 1
-        },
-        {
-          "LIMIT": {
-            "orderID": "203",
-            "quantity": 250,
-            "orderType": "LIMIT",
-            "price": 13,
-            "isBuy": false
-          },
-          "STOP": {
-            "orderID": "204",
-            "quantity": 250,
-            "orderType": "STOP",
-            "price": 8.9,
-            "isBuy": false
-          },
-          "originalPartial": 2
-        },
-        {
-          "LIMIT": {
-            "orderID": "205",
-            "quantity": 250,
-            "orderType": "LIMIT",
-            "price": 14,
-            "isBuy": false
-          },
-          "STOP": {
-            "orderID": "206",
-            "quantity": 250,
-            "orderType": "STOP",
-            "price": 8.9,
-            "isBuy": false
-          },
-          "originalPartial": 3
-        },
-        {
-          "LIMIT": {
-            "orderID": "207",
-            "quantity": 250,
-            "orderType": "LIMIT",
-            "price": 15,
-            "isBuy": false
-          },
-          "STOP": {
-            "orderID": "208",
-            "quantity": 250,
-            "orderType": "STOP",
-            "price": 8.9,
-            "isBuy": false
-          },
-          "originalPartial": 4
-        }
-      ],
-      "entryContext": {
-        "observedAt": 1,
-        "definitions": [
-          {
-            "tradebookID": "RangeBoundBidReversal",
-            "isLong": true,
-            "enabled": true,
-            "basePlan": {
-              "planConfigs": {
-                "sizingCount": 10
-              },
-              "coreTarget": 12,
-              "coreCount": 3
-            },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
-          },
-          {
-            "tradebookID": "RangeBoundOfferReversal",
-            "isLong": false,
-            "enabled": true,
-            "basePlan": {
-              "planConfigs": {
-                "sizingCount": 10
-              },
-              "coreTarget": 12,
-              "coreCount": 3
-            },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
-          }
-        ],
-        "attendanceAllowed": true,
-        "watchlistBlockReason": "",
-        "realizedPnl": 0,
-        "dailyMaxLoss": 4000,
-        "riskDollars": 1000,
-        "liquidityScale": 1,
-        "secondsSinceMarketOpen": 300,
-        "openPrice": 10,
-        "vwap": 10,
-        "atr": 1,
-        "maxQuantity": 0,
-        "watchAreas": [],
-        "noTradeZones": [],
-        "volumes": [
-          500000,
-          300000,
-          250000
-        ],
-        "highOfDay": 10.5,
-        "lowOfDay": 9.5,
-        "customEntryPrice": 0,
-        "customStopLong": 9.5,
-        "customStopShort": 10.5,
-        "fixedQuantity": 0,
-        "availableBuyingPower": 1000000,
-        "reloadIsLong": true,
-        "lastExitSize": 0,
-        "crosshairPrice": 10,
-        "todayRange": 1,
-        "allowAddIfBelow": 1000,
-        "maxRiskMultipleWithExistingPosition": 1.2,
-        "activeBasePlan": {
-          "planConfigs": {
-            "sizingCount": 10
-          },
-          "coreTarget": 12,
-          "coreCount": 3
-        },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
-        "premarketHigh": 11,
-        "premarketLow": 9,
-        "longState": {
-          "initialQuantity": 1000,
-          "partialsCount": 10,
-          "addCount": 3,
-          "tradebookID": "RangeBoundBidReversal",
-          "stopTightenPhase": "idle"
-        },
-        "shortState": {
-          "initialQuantity": 1000,
-          "partialsCount": 10,
-          "addCount": 0,
-          "tradebookID": "RangeBoundOfferReversal",
-          "stopTightenPhase": "idle"
-        },
-        "premktHigh": 11,
-        "premktLow": 9
-      },
-      "averagePrice": 10
-    },
-    "action": {
-      "symbol": "AAPL",
-      "keyCode": "KeyA",
-      "shiftKey": true,
-      "price": 10
-    },
-    "requests": [],
-    "error": true,
-    "messages": [
-      "undefined"
     ]
   },
   {
@@ -3080,7 +2859,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -3098,7 +2876,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -3343,7 +3120,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -3361,7 +3137,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -4063,7 +3838,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -4081,7 +3855,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -4791,7 +4564,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -4809,7 +4581,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {
@@ -5023,7 +4794,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -5041,7 +4811,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "addTargetLong": 20,
@@ -5146,7 +4915,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "maxQuantity": 0,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -5164,7 +4932,6 @@
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
-        "todayRange": 1,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
         "activeBasePlan": {

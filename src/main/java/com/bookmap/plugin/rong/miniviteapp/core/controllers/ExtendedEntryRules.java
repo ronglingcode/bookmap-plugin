@@ -58,12 +58,6 @@ public final class ExtendedEntryRules {
         Models.require(pnl - currentRisk >= -limit && pnl > -limit, "checkRule: daily loss limit blocks partial entry; realized P&L=" + pnl + ", existing position risk=" + currentRisk + ", daily max loss=" + limit);
         double totalRisk = currentRisk + entryRisk(state), addedRisk = quantity * Math.abs(price - stop);
         Models.require(!(pnl < 0 && -pnl + addedRisk + totalRisk > limit), "checkRule: partial entry exceeds daily loss budget; realized P&L=" + pnl + ", existing risk=" + totalRisk + ", added risk=" + addedRisk + ", daily max loss=" + limit);
-        double todayRange = Models.number(context, "todayRange");
-        if (Models.number(direction, "addCount") > 2 && todayRange != 0 && Models.number(context, "secondsSinceMarketOpen") >= 0) {
-            Models.require(Double.isFinite(todayRange), "daily-range add input unavailable");
-            double dayStop = Models.number(context, isLong ? "lowOfDay" : "highOfDay");
-            Models.require(Math.abs(price - dayStop) / todayRange < 0.5, "checkRule: partial entry exceeds half daily range; entry=" + price + ", day stop=" + dayStop + ", daily range=" + todayRange);
-        }
         Models.require(state.netQuantity == 0 || (totalRisk + addedRisk) / limit <= 0.52, "checkRule: partial entry exceeds position risk budget; total risk=" + (totalRisk + addedRisk) + ", limit=" + limit * 0.52);
         Models.require(!Models.string(direction, "stopTightenPhase").equals("needs_tighten"), "tighten stop before adding");
     }

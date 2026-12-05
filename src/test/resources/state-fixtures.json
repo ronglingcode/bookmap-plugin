@@ -881,10 +881,7 @@
           }
         },
         {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         1790861400123
       ]
@@ -992,10 +989,7 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -1111,10 +1105,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -1224,10 +1215,7 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -1343,10 +1331,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -1470,10 +1455,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -1583,10 +1565,7 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -1702,10 +1681,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -1825,10 +1801,7 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -1944,10 +1917,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -2065,10 +2035,7 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -2184,10 +2151,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -2314,10 +2278,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -2350,10 +2311,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2419,10 +2377,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2482,10 +2437,7 @@
         "corePlan": "A specific momentum plan with support, risk, invalidation and follow-through rules.",
         "analysis": {},
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2615,10 +2567,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2684,10 +2633,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2754,10 +2700,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2808,10 +2751,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -2903,10 +2843,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -3031,10 +2968,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -3125,10 +3059,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3195,10 +3126,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -3274,10 +3202,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3335,10 +3260,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3437,10 +3359,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -3498,10 +3417,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -3609,10 +3525,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3670,10 +3583,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3731,10 +3641,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3792,10 +3699,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -3865,10 +3769,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -3926,10 +3827,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -3987,10 +3885,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -4048,10 +3943,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -4130,10 +4022,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4191,10 +4080,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4252,10 +4138,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4332,10 +4215,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4393,10 +4273,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4454,10 +4331,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4515,10 +4389,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4596,10 +4467,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4657,10 +4525,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4766,10 +4631,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -4849,10 +4711,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -5124,10 +4983,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -5416,7 +5272,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -5432,7 +5287,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -5485,10 +5339,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -5766,10 +5617,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -6064,7 +5912,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -6080,7 +5927,6 @@
         "reloadIsLong": false,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -6133,10 +5979,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -6578,7 +6421,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -6594,7 +6436,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 0,
           "partialsCount": 10,
@@ -6637,10 +6478,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -6874,10 +6712,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -7126,7 +6961,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -7142,7 +6976,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 10,
           "partialsCount": 5,
@@ -7898,10 +7731,7 @@
             "waitForOfferRetest": "warning"
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -8212,10 +8042,7 @@
           "readOnlyStateBySymbol": {
             "AAPL": {
               "atr": {
-                "average": 1,
-                "mutiplier": 2,
-                "minimumMultipler": 1,
-                "maxQuantity": 1000
+                "average": 1
               }
             }
           }
@@ -8513,10 +8340,7 @@
             "waitForOfferRetest": "warning"
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -8833,10 +8657,7 @@
           "readOnlyStateBySymbol": {
             "AAPL": {
               "atr": {
-                "average": 1,
-                "mutiplier": 2,
-                "minimumMultipler": 1,
-                "maxQuantity": 1000
+                "average": 1
               }
             }
           }
@@ -9134,10 +8955,7 @@
             "waitForOfferRetest": "warning"
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -9622,10 +9440,7 @@
             "waitForOfferRetest": "warning"
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -9898,10 +9713,7 @@
           "readOnlyStateBySymbol": {
             "AAPL": {
               "atr": {
-                "average": 1,
-                "mutiplier": 2,
-                "minimumMultipler": 1,
-                "maxQuantity": 1000
+                "average": 1
               }
             }
           }
@@ -10281,10 +10093,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -10323,10 +10132,7 @@
           }
         },
         {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         1790861400456
       ]
@@ -10529,18 +10335,12 @@
       "readOnlyStateBySymbol": {
         "AAPL": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         },
         "TSLA": {
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           }
         }
       }
@@ -10562,10 +10362,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -10936,18 +10733,12 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           },
           "TSLA": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -11221,7 +11012,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -11237,7 +11027,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -11290,10 +11079,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -11695,18 +11481,12 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           },
           "TSLA": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -11980,7 +11760,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -11996,7 +11775,6 @@
         "reloadIsLong": false,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 0,
           "partialsCount": 10,
@@ -12049,10 +11827,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -12324,10 +12099,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -12619,7 +12391,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -12635,7 +12406,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -12688,10 +12458,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -12963,10 +12730,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -13246,7 +13010,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -13262,7 +13025,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 0,
           "partialsCount": 10,
@@ -13305,10 +13067,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -13580,10 +13339,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -13863,7 +13619,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -13879,7 +13634,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 0,
           "partialsCount": 10,
@@ -13922,10 +13676,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -14197,10 +13948,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -14480,7 +14228,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -14496,7 +14243,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 0,
           "partialsCount": 10,
@@ -14539,10 +14285,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -14814,10 +14557,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -15110,7 +14850,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -15126,7 +14865,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -15501,10 +15239,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -15570,10 +15305,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -15672,10 +15404,7 @@
               "noTradeZones": []
             },
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             },
             "vwapCorrection": {
               "volumeSum": 0,
@@ -15773,10 +15502,7 @@
             "noTradeZones": []
           },
           "atr": {
-            "average": 1,
-            "mutiplier": 2,
-            "minimumMultipler": 1,
-            "maxQuantity": 1000
+            "average": 1
           },
           "vwapCorrection": {
             "volumeSum": 0,
@@ -15881,10 +15607,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -15950,10 +15673,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16019,10 +15739,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16088,10 +15805,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16157,10 +15871,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16226,10 +15937,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16295,10 +16003,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16363,10 +16068,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -16638,10 +16340,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -16930,7 +16629,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -16946,7 +16644,6 @@
         "reloadIsLong": true,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,
@@ -16999,10 +16696,7 @@
           "noTradeZones": []
         },
         "atr": {
-          "average": 1,
-          "mutiplier": 2,
-          "minimumMultipler": 1,
-          "maxQuantity": 1000
+          "average": 1
         },
         "vwapCorrection": {
           "volumeSum": 0,
@@ -17305,10 +16999,7 @@
         "readOnlyStateBySymbol": {
           "AAPL": {
             "atr": {
-              "average": 1,
-              "mutiplier": 2,
-              "minimumMultipler": 1,
-              "maxQuantity": 1000
+              "average": 1
             }
           }
         }
@@ -17591,7 +17282,6 @@
         "openPrice": 10,
         "vwap": 10.5,
         "atr": 1,
-        "maxQuantity": 1000,
         "watchAreas": [],
         "noTradeZones": [],
         "volumes": [
@@ -17607,7 +17297,6 @@
         "reloadIsLong": false,
         "lastExitSize": 10,
         "crosshairPrice": 0,
-        "todayRange": 2,
         "longState": {
           "initialQuantity": 100,
           "partialsCount": 5,

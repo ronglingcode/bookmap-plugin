@@ -18,6 +18,30 @@ class ExtendedExecutionPlanTest {
                 .getResourceAsStream("/extended-execution-fixtures.json"), StandardCharsets.UTF_8)).getAsJsonArray();
     }
     static JsonObject longState() { return fixtures().get(0).getAsJsonObject().getAsJsonObject("state").deepCopy(); }
+    @Test void laterAddsAllowHalfAtrAndLargerDistanceForBothDirections() {
+        for (boolean isLong : new boolean[]{true, false}) for (double distance : new double[]{0.5, 1.0}) {
+            JsonObject json = longState();
+            json.addProperty("netQuantity", isLong ? 1000 : -1000);
+            JsonObject context = json.getAsJsonObject("entryContext");
+            context.addProperty("allowAddIfBelow", 0); // Exercise full validation, bypassing the low-risk override.
+            context.addProperty("atr", 1);
+            context.addProperty("lowOfDay", 10 - distance);
+            context.addProperty("highOfDay", 10 + distance);
+            JsonObject direction = context.getAsJsonObject(isLong ? "longState" : "shortState");
+            direction.addProperty("addCount", 3);
+            for (var item : json.getAsJsonArray("pairs")) {
+                JsonObject pair = item.getAsJsonObject();
+                pair.getAsJsonObject("STOP").addProperty("isBuy", !isLong);
+                pair.getAsJsonObject("STOP").addProperty("price", isLong ? 8.9 : 11.1);
+                pair.getAsJsonObject("LIMIT").addProperty("isBuy", !isLong);
+            }
+            assertDoesNotThrow(() -> ExtendedEntryRules.checkPartial(new Snapshot(json), direction,
+                    isLong, 100, 10, isLong ? 8.9 : 11.1));
+            context.addProperty("realizedPnl", -4000);
+            assertThrows(IllegalArgumentException.class, () -> ExtendedEntryRules.checkPartial(new Snapshot(json), direction,
+                    isLong, 100, 10, isLong ? 8.9 : 11.1)); // Daily loss rule still applies.
+        }
+    }
     @Test void doubleReloadCreatesTwoSeparatelyProtectedPartialsForBothSides() {
         for (var element : fixtures()) {
             var fixture = element.getAsJsonObject();

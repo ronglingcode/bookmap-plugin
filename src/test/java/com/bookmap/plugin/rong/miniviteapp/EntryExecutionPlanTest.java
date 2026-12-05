@@ -51,7 +51,6 @@ class EntryExecutionPlanTest {
             JsonObject context = state.getAsJsonObject("entryContext");
             context.addProperty("customEntryPrice", 10);
             context.addProperty("fixedQuantity", 999);
-            context.addProperty("maxQuantity", 20);
             context.addProperty("liquidityScale", 0.5);
             context.addProperty("availableBuyingPower", 1);
             context.add("fixedShares", JsonParser.parseString("[50,100,75]"));

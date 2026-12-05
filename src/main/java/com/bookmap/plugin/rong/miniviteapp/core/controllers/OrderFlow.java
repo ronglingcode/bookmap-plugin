@@ -32,8 +32,6 @@ public final class OrderFlow {
         double orderStop = selected ? stopPrice : isLong ? RiskManager.minusCents(stopPrice) : RiskManager.addCents(stopPrice);
         int count = requestedShares > 0 ? EntrySizing.FIXED_SHARE_PARTIALS : requestedCount;
         double shares = fixed > 0 ? fixed : RiskManager.calculateTotalShares(orderEntry, riskPrice, multiplier, Models.number(context, "riskDollars"));
-        double cap = Models.number(context, "maxQuantity");
-        if (!(fixed > 0) && cap > 0) shares = Math.min(shares, cap);
         JsonObject walls = action.has("orderbook") ? action.getAsJsonObject("orderbook") : null;
         var targets = TakeProfit.getEntryProfitTargets(shares, orderEntry, fixed > 0 ? orderStop : riskPrice, isLong, walls, count, context);
         double total = 0; for (var element : targets) total += Models.number(element.getAsJsonObject(), "quantity");

@@ -60,7 +60,7 @@ public final class TradingConfig {
         String symbol = string(plan, "symbol");
         if (!plan.has("corePlan") || !plan.get("corePlan").isJsonPrimitive() || !plan.get("corePlan").getAsJsonPrimitive().isString() || string(plan, "corePlan").trim().length() <= 50) return symbol + " core plan must contain more than 50 characters";
         if (!truthy(object(object(plan, "analysis"), "gap").get("pdc"))) return symbol + " missing gap pdc";
-        JsonObject atr = object(plan, "atr"); if (!(number(atr, "average") > 0) || !(number(atr, "mutiplier") > 0) || !(number(atr, "minimumMultipler") > 0)) return symbol + " missing atr";
+        JsonObject atr = object(plan, "atr"); if (!Double.isFinite(number(atr, "average")) || !(number(atr, "average") > 0)) return symbol + " missing atr";
         if (plan.has("rangeBoundReversalPlan")) {
             JsonObject range = object(plan, "rangeBoundReversalPlan"), support = object(range, "support"), resistance = object(range, "resistance");
             String error = areaError(symbol, support, "support zone for range bound reversal", true); if (!error.isEmpty()) return error;
