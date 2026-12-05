@@ -29,11 +29,9 @@ public final class ExtendedHandler {
         else if (!Models.positive(price)) price = Models.number(context, "crosshairPrice");
         Models.require(Models.positive(price), "partial entry price unavailable");
         price = TakeProfit.round(price);
-        if (context.has(EntryAreas.contextKey(isLong))) {
-            double quote = isLong ? state.ask : state.bid;
-            if (shift && Models.positive(quote)) price = isLong ? Math.max(price, quote) : Math.min(price, quote);
-            EntryAreas.check(context, EntryAreas.contextKey(isLong), price, isLong);
-        }
+        double quote = isLong ? state.ask : state.bid;
+        if (shift && Models.positive(quote)) price = isLong ? Math.max(price, quote) : Math.min(price, quote);
+        EntryAreas.check(context, EntryAreas.contextKey(isLong), price, isLong);
         double stop = Models.number(context, isLong ? "customStopLong" : "customStopShort");
         if (Models.bool(context, "selectedStopRequired")) {
             double executable = shift ? isLong ? Math.max(price, state.ask) : Math.min(price, state.bid) : price;

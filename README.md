@@ -237,3 +237,19 @@ entry rules such as watch-level proximity and VWAP sizing. Adds and reloads
 have no half-ATR distance restriction, and no expected daily range is calculated.
 There is no ATR configuration share-count cap; risk and buying-power sizing
 still apply. Legacy ATR multiplier and quantity-cap fields are ignored.
+
+## Entry price policy
+
+`long.entryAreas` and `short.entryAreas` are the sole entry-price boundaries in
+both bots. Missing or empty areas block that direction; endpoints are inclusive.
+An entry must match at least one area, including entries, adds, partial reloads,
+Swap reentries and pending replacements. Market entries check the executable
+quote/estimate; the one-cent order buffer is kept inside the matching area.
+Other risk and entry rules still apply. Execution can slip beyond the validated
+price, and existing working orders are not canceled when areas change.
+
+`analysis.noTradeZones` is removed. To exclude a price interval, leave a gap
+between permitted areas. Setup support/resistance fields and their duplicate
+validation are removed for gap and range-bound reversal plans. Range-bound
+reversal retains its separate `previousConsolidationArea` historical eligibility
+check. Custom chart zones remain under `keyLevels.zones`.

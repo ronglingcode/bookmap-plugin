@@ -1050,7 +1050,7 @@ class NativeExecutionTest {
             var entry = rig.connectEntry(); entry.addProperty("use_market_order", true);
             var market = json("{\"type\":\"execution_market_data\",\"symbol\":\"AAPL\",\"currentPrice\":10.25,\"bid\":10.2,\"ask\":10.3,\"highOfDay\":10.3,\"lowOfDay\":9.4}");
             rig.engine.receive(rig.connection, market); rig.engine.route(entry);
-            assertEquals(10.25, rig.finish().getAsJsonObject("entry").get("entryPrice").getAsDouble());
+            assertEquals(10.3, rig.finish().getAsJsonObject("entry").get("entryPrice").getAsDouble());
             assertEquals("MARKET", rig.bodies.get(0).get("orderType").getAsString());
         }
     }

@@ -63,15 +63,61 @@ class EntryAreasTest {
         }
     }
 
-    @Test void omittedAreasPreserveLegacyBoundaryWhileConfiguredAreasReplaceIt() {
+    @Test void omittedAreasBlockAndConfiguredAreasReplaceLegacyBounds() {
         JsonObject definition = json("{\"entryArea\":{\"low\":100,\"high\":105,\"requireEntryWithinRange\":true}}");
-        assertDoesNotThrow(() -> BookmapWallReversal.checkEntryPrice(definition, 100, true));
+        assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definition, 100, true));
         assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definition, 120, true));
         definition.add("entryAreas", JsonParser.parseString("[{\"low\":110,\"high\":999999}]"));
         assertDoesNotThrow(() -> BookmapWallReversal.checkEntryPrice(definition, 120, true));
         assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definition, 100, true));
         definition.add("entryAreas", new JsonArray());
         assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definition, 120, true));
+    }
+
+    @Test void gapSetupsDoNotRequireLegacySupportResistanceBounds() {
+        for (JsonElement item : fixtures("/state-fixtures.json")) {
+            JsonObject fixture = item.getAsJsonObject();
+            if (!fixture.get("name").getAsString().equals("valid plan with live add target before history loads")) continue;
+            JsonObject plan = fixture.getAsJsonArray("args").get(0).getAsJsonObject().deepCopy();
+            plan.getAsJsonObject("long").getAsJsonObject("gapAndGoPlan").remove("support");
+            plan.getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":20,\"high\":21}]"));
+            assertEquals("", TradingConfig.validateTradingPlan(plan));
+            JsonArray definitions = TradingConfig.createTradebookDefinitions(plan);
+            assertEquals(1, definitions.size());
+            assertDoesNotThrow(() -> BookmapWallReversal.checkEntryPrice(definitions.get(0).getAsJsonObject(), 20, true));
+            assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definitions.get(0).getAsJsonObject(), 10, true));
+            return;
+        }
+        fail("missing valid plan fixture");
+    }
+
+    @Test void rangeReversalUsesDirectionAreasWithoutSupportResistanceOrDisabledEntries() {
+        for (JsonElement item : fixtures("/state-fixtures.json")) {
+            JsonObject fixture = item.getAsJsonObject();
+            if (!fixture.get("name").getAsString().equals("valid plan with live add target before history loads")) continue;
+            JsonObject plan = fixture.getAsJsonArray("args").get(0).getAsJsonObject().deepCopy();
+            JsonObject longPlan = plan.getAsJsonObject("long"), shortPlan = plan.getAsJsonObject("short");
+            JsonObject range = longPlan.getAsJsonObject("gapAndGoPlan").deepCopy();
+            longPlan.remove("gapAndGoPlan"); plan.add("rangeBoundReversalPlan", range);
+            longPlan.add("entryAreas", JsonParser.parseString("[{\"low\":20,\"high\":21}]"));
+            shortPlan.addProperty("enabled", true); shortPlan.addProperty("firstTargetToAdd", "vwap");
+            shortPlan.add("finalTargets", longPlan.get("finalTargets").deepCopy());
+            shortPlan.add("entryAreas", JsonParser.parseString("[{\"low\":30,\"high\":31}]"));
+            assertEquals("", TradingConfig.validateTradingPlan(plan));
+            JsonArray definitions = TradingConfig.createTradebookDefinitions(plan);
+            assertEquals(2, definitions.size());
+            for (JsonElement definition : definitions) {
+                boolean isLong = definition.getAsJsonObject().get("isLong").getAsBoolean();
+                assertDoesNotThrow(() -> BookmapWallReversal.checkEntryPrice(definition.getAsJsonObject(), isLong ? 20 : 30, isLong));
+                assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definition.getAsJsonObject(), 25, isLong));
+            }
+            shortPlan.addProperty("enabled", false);
+            definitions = TradingConfig.createTradebookDefinitions(plan);
+            assertEquals(1, definitions.size());
+            assertTrue(definitions.get(0).getAsJsonObject().get("isLong").getAsBoolean());
+            return;
+        }
+        fail("missing valid plan fixture");
     }
 
     @Test void configuredAreasReachDefinitionsAndDetachedExecutionContext() {

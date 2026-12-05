@@ -99,9 +99,6 @@ class EntryExecutionPlanTest {
         assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage()
                 .contains("entry price 10.0 is near against watch level 10.1"));
         context.add("watchAreas", new JsonArray());
-        context.add("noTradeZones", JsonParser.parseString("[{\"low\":9.9,\"high\":10.1}]"));
-        assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10)).getMessage()
-                .contains("entry price 10.0 is inside no trade zone 9.9 - 10.1"));
     }
     @Test void amdWithZeroPremarketVolumeCanBuildEntryWhileOtherStartupRulesStillApply() {
         JsonObject state = entryState(); state.addProperty("symbol", "AMD");
@@ -176,8 +173,6 @@ class EntryExecutionPlanTest {
         assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10));
         var watchAreas = new com.google.gson.JsonArray(); watchAreas.add(Double.NaN);
         context.add("watchAreas", watchAreas);
-        var zone = new com.google.gson.JsonObject(); zone.addProperty("low", Double.NaN); zone.addProperty("high", 11);
-        var zones = new com.google.gson.JsonArray(); zones.add(zone); context.add("noTradeZones", zones);
         assertEquals(1, EntryRulesChecker.checkBasicGlobalEntryRules(context, true, 10));
     }
 

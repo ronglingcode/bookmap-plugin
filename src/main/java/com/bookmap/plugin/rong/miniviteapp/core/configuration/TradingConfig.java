@@ -19,23 +19,27 @@ public final class TradingConfig {
         JsonPrimitive primitive = value.getAsJsonPrimitive();
         return primitive.isBoolean() ? primitive.getAsBoolean() : primitive.isNumber() ? primitive.getAsDouble() != 0 : !primitive.getAsString().isEmpty();
     }
-    private static void add(JsonArray definitions, String id, boolean isLong, JsonObject base, String areaName) {
-        if (base.size() == 0 || !base.has(areaName)) return;
-        JsonObject definition = new JsonObject(); definition.addProperty("tradebookID", id); definition.addProperty("isLong", isLong); definition.addProperty("enabled", true);
-        definition.add("basePlan", base.deepCopy()); definition.add("entryArea", base.get(areaName).deepCopy()); definitions.add(definition);
+    private static void add(JsonArray definitions, String id, boolean isLong, JsonObject base) {
+        if (base.size() == 0) return;
+        JsonObject definition = new JsonObject();
+        definition.addProperty("tradebookID", id); definition.addProperty("isLong", isLong); definition.addProperty("enabled", true);
+        definition.add("basePlan", base.deepCopy()); definitions.add(definition);
     }
     public static JsonArray createTradebookDefinitions(JsonObject plan) {
-        JsonArray result = new JsonArray(); JsonObject longPlan = object(plan, "long"), shortPlan = object(plan, "short");
-        if (!falseValue(longPlan.get("enabled"))) { add(result, "GapGiveAndGoBookmapReversal", true, object(longPlan, "gapAndGoPlan"), "support"); add(result, "GapDownAndGoUpBookmapReversal", true, object(longPlan, "gapDownAndGoUpPlan"), "support"); }
-        if (!falseValue(shortPlan.get("enabled"))) { add(result, "GapAndCrapOfferStepDownReappear", false, object(shortPlan, "gapAndCrapPlan"), "resistance"); add(result, "GapDownAndGoDownOfferStepDownReappear", false, object(shortPlan, "gapDownAndGoDownPlan"), "resistance"); }
+        JsonArray result = new JsonArray();
+        JsonObject longPlan = object(plan, "long"), shortPlan = object(plan, "short");
+        if (!falseValue(longPlan.get("enabled"))) {
+            add(result, "GapGiveAndGoBookmapReversal", true, object(longPlan, "gapAndGoPlan"));
+            add(result, "GapDownAndGoUpBookmapReversal", true, object(longPlan, "gapDownAndGoUpPlan"));
+        }
+        if (!falseValue(shortPlan.get("enabled"))) {
+            add(result, "GapAndCrapOfferStepDownReappear", false, object(shortPlan, "gapAndCrapPlan"));
+            add(result, "GapDownAndGoDownOfferStepDownReappear", false, object(shortPlan, "gapDownAndGoDownPlan"));
+        }
         if (plan.has("rangeBoundReversalPlan")) {
-            JsonObject range = object(plan, "rangeBoundReversalPlan"), support = object(range, "support").deepCopy(), resistance = object(range, "resistance").deepCopy();
-            double sl = Math.min(number(support, "low"), number(support, "high")), sh = Math.max(number(support, "low"), number(support, "high")), rl = Math.min(number(resistance, "low"), number(resistance, "high")), rh = Math.max(number(resistance, "low"), number(resistance, "high"));
-            if (sl > 0 && sl < sh && rl < rh && sh < rl) {
-                support.addProperty("low", sl); support.addProperty("high", sh); resistance.addProperty("low", rl); resistance.addProperty("high", rh);
-                add(result, "RangeBoundBidReversal", true, range, "support"); result.get(result.size() - 1).getAsJsonObject().add("entryArea", support);
-                add(result, "RangeBoundOfferReversal", false, range, "resistance"); result.get(result.size() - 1).getAsJsonObject().add("entryArea", resistance);
-            }
+            JsonObject range = object(plan, "rangeBoundReversalPlan");
+            if (!falseValue(longPlan.get("enabled"))) add(result, "RangeBoundBidReversal", true, range);
+            if (!falseValue(shortPlan.get("enabled"))) add(result, "RangeBoundOfferReversal", false, range);
         }
         for (JsonElement item : result) {
             JsonObject definition = item.getAsJsonObject();
@@ -43,12 +47,6 @@ public final class TradingConfig {
             definition.add("entryAreas", direction.has("entryAreas") ? direction.get("entryAreas").deepCopy() : new JsonArray());
         }
         return result;
-    }
-    private static String areaError(String symbol, JsonObject area, String name, boolean requireRange) {
-        for (String field : new String[]{"low", "high"}) if (!area.has(field) || !area.get(field).isJsonPrimitive() || !area.get(field).getAsJsonPrimitive().isNumber() || !Double.isFinite(number(area, field))) return symbol + " missing " + name;
-        if (Math.min(number(area, "low"), number(area, "high")) <= 0 || requireRange && number(area, "low") == number(area, "high")) return symbol + " missing " + name;
-        if (area.has("requireEntryWithinRange") && (!area.get("requireEntryWithinRange").isJsonPrimitive() || !area.get("requireEntryWithinRange").getAsJsonPrimitive().isBoolean())) return symbol + " " + name + " requireEntryWithinRange must be a boolean";
-        return "";
     }
     private static final String[][] REASONS = {
         {"gapAndGoPlan", "higherTimeframeSupportReversal", "recentPullback", "nearAboveConsolidationRange", "nearBelowConsolidationRangeTop", "nearPreviousKeyEventLevel", "previousInsideDay", "allTimeHigh"},
@@ -61,12 +59,6 @@ public final class TradingConfig {
         if (!plan.has("corePlan") || !plan.get("corePlan").isJsonPrimitive() || !plan.get("corePlan").getAsJsonPrimitive().isString() || string(plan, "corePlan").trim().length() <= 50) return symbol + " core plan must contain more than 50 characters";
         if (!truthy(object(object(plan, "analysis"), "gap").get("pdc"))) return symbol + " missing gap pdc";
         JsonObject atr = object(plan, "atr"); if (!Double.isFinite(number(atr, "average")) || !(number(atr, "average") > 0)) return symbol + " missing atr";
-        if (plan.has("rangeBoundReversalPlan")) {
-            JsonObject range = object(plan, "rangeBoundReversalPlan"), support = object(range, "support"), resistance = object(range, "resistance");
-            String error = areaError(symbol, support, "support zone for range bound reversal", true); if (!error.isEmpty()) return error;
-            error = areaError(symbol, resistance, "resistance zone for range bound reversal", true); if (!error.isEmpty()) return error;
-            if (Math.max(number(support, "low"), number(support, "high")) >= Math.min(number(resistance, "low"), number(resistance, "high"))) return symbol + " range bound reversal support zone must be below resistance zone";
-        }
         for (String side : new String[]{"long", "short"}) {
             if (!plan.has(side) || !plan.get(side).isJsonObject()) return symbol + " missing " + side + " plan";
             JsonObject direction = plan.getAsJsonObject(side);
@@ -87,8 +79,8 @@ public final class TradingConfig {
             }
             boolean hasTradebook = plan.has("rangeBoundReversalPlan");
             for (String[] reasons : REASONS) if (direction.has(reasons[0])) {
-                String name = reasons[0], area = name.equals("gapAndGoPlan") || name.equals("gapDownAndGoUpPlan") ? "support" : "resistance";
-                JsonObject base = object(direction, name); String error = areaError(symbol, object(base, area), name + " " + area, false); if (!error.isEmpty()) return error;
+                String name = reasons[0];
+                JsonObject base = object(direction, name);
                 boolean reason = false; for (int index = 1; index < reasons.length; index++) if (truthy(base.get(reasons[index]))) reason = true;
                 if (!reason) return symbol + " missing one reason set for " + name; hasTradebook = true;
             }

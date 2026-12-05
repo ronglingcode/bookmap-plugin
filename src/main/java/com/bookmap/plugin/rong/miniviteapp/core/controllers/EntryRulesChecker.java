@@ -30,11 +30,6 @@ public final class EntryRulesChecker {
             Models.require(!(seconds < 60 && open != 0 && nearAgainst(isLong, open, level, atr)), "checkRule: open price " + open + " is near against watch level " + level + ", block entry in first minute; ATR buffer=" + atr * 0.15);
             if (nearAgainst(isLong, entryPrice, vwap, atr) || seconds < 60 && open != 0 && nearAgainst(isLong, open, vwap, atr)) size = initialSize * 0.5;
         }
-        for (var element : context.getAsJsonArray("noTradeZones")) {
-            var zone = element.getAsJsonObject();
-            double low = Models.number(zone, "low"), high = Models.number(zone, "high");
-            Models.require(!(low < entryPrice && high > entryPrice), "checkRule: entry price " + entryPrice + " is inside no trade zone " + low + " - " + high + ", block entry");
-        }
         var volumes = context.getAsJsonArray("volumes");
         if (volumes.size() >= 3) {
             int maxIndex = 0, lastClosed = volumes.size() - 2;

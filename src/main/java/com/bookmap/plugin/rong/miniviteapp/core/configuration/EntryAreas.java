@@ -29,10 +29,9 @@ public final class EntryAreas {
     private static double low(JsonObject area) { return area.get("low").getAsDouble(); }
     private static double high(JsonObject area) { return area.get("high").getAsDouble(); }
 
-    /** Returns false only when no manual policy was supplied (legacy behavior). */
+    /** Missing or empty areas block entries; setup bounds are never a fallback. */
     public static boolean check(JsonObject owner, String key, double price, boolean isLong) {
-        if (!owner.has(key)) return false;
-        JsonElement areas = owner.get(key);
+        JsonElement areas = owner.has(key) ? owner.get(key) : new JsonArray();
         String error = validationError(areas), side = isLong ? "long" : "short";
         Models.require(error.isEmpty(), "invalid " + side + " entryAreas: " + error);
         boolean allowed = false;
@@ -49,7 +48,7 @@ public final class EntryAreas {
     /** Keep the existing one-cent order buffer within the same permitted interval. */
     public static double orderPrice(JsonObject context, boolean isLong, double entry, double buffered) {
         String key = contextKey(isLong);
-        if (!check(context, key, entry, isLong)) return buffered;
+        check(context, key, entry, isLong);
         double result = entry;
         for (JsonElement item : context.getAsJsonArray(key)) {
             JsonObject area = item.getAsJsonObject();
