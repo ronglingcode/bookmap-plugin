@@ -16,7 +16,7 @@ public final class TradeState {
         for (String field : new String[]{"hasValue", "isMarketOrder", "adjustedTargetDueToMaxPullback", "coreTargetReminderShown"}) value.addProperty(field, false);
         value.addProperty("status", "None"); value.addProperty("exitDescription", ""); value.addProperty("stopTightenPhase", "idle");
         JsonObject result = new JsonObject(); result.addProperty("isSingleOrder", false); result.add("profitTargets", new JsonArray()); result.addProperty("totalQuantity", 0); result.addProperty("tradeBookID", ""); value.add("submitEntryResult", result);
-        JsonObject plan = new JsonObject(), configs = new JsonObject(); configs.addProperty("requireReversal", true); plan.add("planConfigs", configs);
+        JsonObject plan = new JsonObject(), configs = new JsonObject(); plan.add("planConfigs", configs);
         for (String field : new String[]{"coreTarget", "coreCount", "runnerCount"}) plan.addProperty(field, 0);
         plan.addProperty("runnerTriggerCondition", ""); value.add("plan", plan);
         value.add("submitTime", timestamp(now)); value.addProperty("isLong", isLong); return value;
