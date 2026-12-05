@@ -45,7 +45,7 @@ public final class OrderFlow {
         plan.requests.add(new Request("POST", null, OrderFactory.createOneEntryWithMultipleExits(state.symbol, isLong, type, total, orderEntry, targets, orderStop)));
         JsonObject basePlan = definition.getAsJsonObject("basePlan").deepCopy();
         if (!basePlan.has("planConfigs") || !basePlan.get("planConfigs").isJsonObject()) basePlan.add("planConfigs", new JsonObject());
-        basePlan.getAsJsonObject("planConfigs").addProperty("sizingCount", count);
+        basePlan.getAsJsonObject("planConfigs").addProperty("sizingCount", targets.size());
         if (!method.isEmpty()) basePlan.addProperty("entryMethod", method);
         JsonObject submit = new JsonObject(); submit.addProperty("totalQuantity", total); submit.add("profitTargets", targets);
         submit.addProperty("isSingleOrder", false); submit.addProperty("tradeBookID", Models.string(definition, "tradebookID"));

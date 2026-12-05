@@ -2279,9 +2279,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2338,9 +2335,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2393,9 +2387,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2450,9 +2441,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2509,9 +2497,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2568,9 +2553,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2618,9 +2600,6 @@
           "firstTargetToAdd": "vwap",
           "finalTargets": [],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2677,9 +2656,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2699,9 +2675,6 @@
         "isLong": true,
         "enabled": true,
         "basePlan": {
-          "planConfigs": {
-            "sizingCount": 5
-          },
           "coreTarget": 13,
           "coreCount": 3,
           "runnerCount": 0,
@@ -2741,9 +2714,6 @@
           "finalTargets": []
         },
         "rangeBoundReversalPlan": {
-          "planConfigs": {
-            "sizingCount": 5
-          },
           "coreTarget": 13,
           "coreCount": 3,
           "runnerCount": 0,
@@ -2798,9 +2768,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -2813,9 +2780,6 @@
           "finalTargets": []
         },
         "rangeBoundReversalPlan": {
-          "planConfigs": {
-            "sizingCount": 5
-          },
           "coreTarget": 13,
           "coreCount": 3,
           "runnerCount": 0,
@@ -2872,9 +2836,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -2932,9 +2893,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3001,9 +2959,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3052,9 +3007,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3082,9 +3034,6 @@
                 }
               ],
               "gapAndCrapPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3139,9 +3088,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3190,9 +3136,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3220,9 +3163,6 @@
               }
             ],
             "gapAndCrapPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3286,9 +3226,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3337,9 +3274,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3388,9 +3322,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3439,9 +3370,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3502,9 +3430,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3553,9 +3478,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3604,9 +3526,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3655,9 +3574,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -3727,9 +3643,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3778,9 +3691,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3829,9 +3739,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3899,9 +3806,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -3950,9 +3854,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4001,9 +3902,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4052,9 +3950,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4123,9 +4018,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4174,9 +4066,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4204,9 +4093,6 @@
                 }
               ],
               "gapAndCrapPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4268,9 +4154,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -4341,9 +4224,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -4830,9 +4710,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -4942,9 +4819,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -5445,9 +5319,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -5557,9 +5428,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -5929,9 +5797,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -6032,9 +5897,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -6443,9 +6305,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -7258,9 +7117,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -7855,9 +7711,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -8459,9 +8312,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -8936,9 +8786,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -9833,9 +9680,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -10407,9 +10251,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -10519,9 +10360,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -10549,9 +10387,6 @@
             }
           ],
           "gapAndCrapPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -11119,9 +10954,6 @@
             "isLong": false,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -11231,9 +11063,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -11723,9 +11552,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -11835,9 +11661,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -12313,9 +12136,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -12416,9 +12236,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -12894,9 +12711,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -12997,9 +12811,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -13475,9 +13286,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -13578,9 +13386,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14071,9 +13876,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -14505,9 +14307,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14564,9 +14363,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14594,9 +14390,6 @@
             }
           ],
           "gapAndCrapPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14651,9 +14444,6 @@
                 }
               ],
               "gapAndGoPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -14681,9 +14471,6 @@
                 }
               ],
               "gapAndCrapPlan": {
-                "planConfigs": {
-                  "sizingCount": 5
-                },
                 "coreTarget": 13,
                 "coreCount": 3,
                 "runnerCount": 0,
@@ -14737,9 +14524,6 @@
               }
             ],
             "gapAndGoPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -14767,9 +14551,6 @@
               }
             ],
             "gapAndCrapPlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -14830,9 +14611,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14889,9 +14667,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -14948,9 +14723,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15007,9 +14779,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15066,9 +14835,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15125,9 +14891,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15183,9 +14946,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15242,9 +15002,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15731,9 +15488,6 @@
             "isLong": true,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,
@@ -15843,9 +15597,6 @@
             }
           ],
           "gapAndGoPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -15873,9 +15624,6 @@
             }
           ],
           "gapAndCrapPlan": {
-            "planConfigs": {
-              "sizingCount": 5
-            },
             "coreTarget": 13,
             "coreCount": 3,
             "runnerCount": 0,
@@ -16351,9 +16099,6 @@
             "isLong": false,
             "enabled": true,
             "basePlan": {
-              "planConfigs": {
-                "sizingCount": 5
-              },
               "coreTarget": 13,
               "coreCount": 3,
               "runnerCount": 0,

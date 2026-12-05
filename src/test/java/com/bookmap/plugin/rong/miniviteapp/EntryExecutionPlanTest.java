@@ -44,6 +44,21 @@ class EntryExecutionPlanTest {
         }
     }
 
+    @Test void dailyPlanWithoutCountUsesTenAndCapturesActualEntryCount() {
+        JsonObject state = entryState();
+        for (var item : state.getAsJsonObject("entryContext").getAsJsonArray("definitions"))
+            item.getAsJsonObject().getAsJsonObject("basePlan").remove("planConfigs");
+        JsonObject action = JsonParser.parseString("{\"tradebook_id\":\"RangeBoundBidReversal\",\"entry_method\":\"1 R\"}").getAsJsonObject();
+        var entry = EntryHandler.handleEntry(new Snapshot(state), action, "");
+        assertEquals(10, entry.entry.getAsJsonObject("basePlan").getAsJsonObject("planConfigs").get("sizingCount").getAsInt());
+        assertEquals(10, entry.entry.getAsJsonObject("submitEntryResult").getAsJsonArray("profitTargets").size());
+        action.addProperty("entry_method", "");
+        state.getAsJsonObject("entryContext").addProperty("fixedQuantity", 5);
+        entry = EntryHandler.handleEntry(new Snapshot(state), action, "");
+        assertEquals(5, entry.entry.getAsJsonObject("submitEntryResult").getAsJsonArray("profitTargets").size());
+        assertEquals(5, entry.entry.getAsJsonObject("basePlan").getAsJsonObject("planConfigs").get("sizingCount").getAsInt());
+    }
+
     @Test void configuredSharesUseTenPartialsForBothSidesAndOrderTypes() {
         for (int quantity : new int[]{50, 100, 75}) for (boolean isLong : new boolean[]{true, false}) for (boolean market : new boolean[]{true, false}) {
             JsonObject state = entryState();

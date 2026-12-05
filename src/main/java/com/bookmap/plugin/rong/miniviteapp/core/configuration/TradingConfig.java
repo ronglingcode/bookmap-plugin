@@ -23,7 +23,8 @@ public final class TradingConfig {
         if (base.size() == 0) return;
         JsonObject definition = new JsonObject();
         definition.addProperty("tradebookID", id); definition.addProperty("isLong", isLong); definition.addProperty("enabled", true);
-        definition.add("basePlan", base.deepCopy()); definitions.add(definition);
+        JsonObject dailyPlan = base.deepCopy(); dailyPlan.remove("planConfigs");
+        definition.add("basePlan", dailyPlan); definitions.add(definition);
     }
     public static JsonArray createTradebookDefinitions(JsonObject plan) {
         JsonArray result = new JsonArray();

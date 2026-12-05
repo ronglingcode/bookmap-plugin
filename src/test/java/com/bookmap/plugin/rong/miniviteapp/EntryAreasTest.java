@@ -82,8 +82,11 @@ class EntryAreasTest {
             plan.getAsJsonObject("long").getAsJsonObject("gapAndGoPlan").remove("support");
             plan.getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":20,\"high\":21}]"));
             assertEquals("", TradingConfig.validateTradingPlan(plan));
+            JsonObject legacyCount = new JsonObject(); legacyCount.addProperty("sizingCount", 2);
+            plan.getAsJsonObject("long").getAsJsonObject("gapAndGoPlan").add("planConfigs", legacyCount);
             JsonArray definitions = TradingConfig.createTradebookDefinitions(plan);
             assertEquals(1, definitions.size());
+            assertFalse(definitions.get(0).getAsJsonObject().getAsJsonObject("basePlan").has("planConfigs"));
             assertDoesNotThrow(() -> BookmapWallReversal.checkEntryPrice(definitions.get(0).getAsJsonObject(), 20, true));
             assertThrows(IllegalArgumentException.class, () -> BookmapWallReversal.checkEntryPrice(definitions.get(0).getAsJsonObject(), 10, true));
             return;

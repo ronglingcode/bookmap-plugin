@@ -256,3 +256,9 @@ check. Custom chart zones remain under `keyLevels.zones`.
 
 The watch-area proximity filter and VWAP-proximity size reductions are removed.
 Volume-based sizing and other risk checks still apply.
+
+Daily plans omit `sizingCount`, `planConfigs`, and `defaultConfigs`. New entries
+start with an internal default of ten partials. Entry controls and existing risk
+sizing rules may adjust the count; the actual count is recorded under the captured
+trade plan's `planConfigs.sizingCount`. Reloads, exits, replacements, and Swap
+continue to use that captured count. Legacy daily count overrides are ignored.

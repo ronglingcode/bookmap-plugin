@@ -55,6 +55,21 @@ class ExtendedExecutionPlanTest {
             assertEquals(single.requests.get(0).body, doubled.requests.get(1).body);
         }
     }
+    @Test void swapPreservesCapturedPartialCountAndDefaultsOldStateToTen() {
+        for (int count : new int[]{0, 5, 10}) {
+            JsonObject state = longState();
+            JsonObject captured = state.getAsJsonObject("entryContext").getAsJsonObject("activeBasePlan");
+            if (count == 0) captured.remove("planConfigs");
+            else {
+                JsonObject configs = new JsonObject(); configs.addProperty("sizingCount", count); captured.add("planConfigs", configs);
+            }
+            Plan entry = ExtendedHandler.swap(new Snapshot(state));
+            int expected = count == 0 ? 10 : count;
+            assertEquals(expected, entry.entry.getAsJsonObject("basePlan").getAsJsonObject("planConfigs").get("sizingCount").getAsInt());
+            assertEquals(expected, entry.entry.getAsJsonObject("submitEntryResult").getAsJsonArray("profitTargets").size());
+        }
+    }
+
     @Test void swapReentryUsesSuppliedLiveWalls() {
         JsonObject action = JsonParser.parseString("{\"orderbook\":{\"effectiveWallThreshold\":5000,\"largeAsks\":[[10.75,6000]]}}").getAsJsonObject();
         Plan plan = ExtendedHandler.swap(new Snapshot(longState()), action);

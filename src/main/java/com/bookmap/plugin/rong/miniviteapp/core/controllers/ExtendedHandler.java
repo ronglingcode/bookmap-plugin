@@ -108,7 +108,8 @@ public final class ExtendedHandler {
         if (Models.bool(context, "selectedStopRequired")) stop = Models.number(context, isLong ? "customStopLong" : "customStopShort");
         JsonObject definition = new JsonObject(); definition.addProperty("tradebookID", "");
         definition.add("basePlan", context.getAsJsonObject("activeBasePlan"));
-        double requested = Models.number(definition.getAsJsonObject("basePlan").getAsJsonObject("planConfigs"), "sizingCount");
+        JsonObject savedConfigs = definition.getAsJsonObject("basePlan").getAsJsonObject("planConfigs");
+        double requested = savedConfigs == null ? 0 : Models.number(savedConfigs, "sizingCount");
         int count = requested > 0 ? (int) requested : state.batchCount;
         Plan reentry = OrderFlow.submitEntry(state, context, definition, action, isLong, false, price, stop, multiplier, count, "");
         reentry.requests.get(0).delayBeforeMs = 500;
