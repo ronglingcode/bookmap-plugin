@@ -2,7 +2,6 @@ package com.bookmap.plugin.rong.miniviteapp;
 
 import com.bookmap.plugin.rong.miniviteapp.core.controllers.KeyboardHandler;
 import com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews;
-import com.bookmap.plugin.rong.miniviteapp.core.controllers.WorkflowHandler;
 import com.bookmap.plugin.rong.miniviteapp.models.Models.Snapshot;
 import com.google.gson.*;
 import java.io.InputStreamReader;
@@ -51,13 +50,6 @@ class ShortTargetAdjustmentTest {
         assertThrows(IllegalArgumentException.class,
                 () -> KeyboardHandler.handleKeyPressed(new Snapshot(state), "Digit0", false, 9.5));
         assertEquals(1, KeyboardHandler.handleKeyPressed(new Snapshot(state), "Digit0", false, 8).requests.size());
-    }
-
-    @Test void resetTargetsWorksWithoutAMarker() {
-        JsonObject state = shortState();
-        state.getAsJsonObject("entryContext").addProperty("lowOfDay", 9);
-        state.getAsJsonObject("entryContext").addProperty("highOfDay", 11);
-        assertFalse(WorkflowHandler.handle(new Snapshot(state), "KeyP", false).requests.isEmpty());
     }
 
     @Test void nativeDisplayIgnoresSavedManualEntryBid() {

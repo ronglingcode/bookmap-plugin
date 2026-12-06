@@ -508,7 +508,19 @@ public class TradeButtonWindow {
         hotkeyPanel.add(createHotkeyButton("Market Out Half", "market_out_half", "KeyG", true));
         hotkeyPanel.add(createHotkeyButton("Swap", "swap", "KeyW"));
         JButton inputs = new JButton("Entry Inputs"); applyHotkeyButtonStyle(inputs); inputs.addActionListener(e -> showManualInputs()); hotkeyPanel.add(inputs);
-        hotkeyPanel.add(createHotkeyButton("Reset Targets", "reset_targets", "KeyP"));
+        hotkeyPanel.add(createHotkeyButton("Target Override", "target_override", "KeyU"));
+        JButton overrideReason = new JButton("Override Reason");
+        applyHotkeyButtonStyle(overrideReason);
+        overrideReason.addActionListener(e -> {
+            Object side = JOptionPane.showInputDialog(frame, "Direction you overrode", "Target Override", JOptionPane.PLAIN_MESSAGE, null, new String[]{"Long", "Short"}, "Long");
+            if (side == null) return;
+            String reason = JOptionPane.showInputDialog(frame, "What changed in the trade?");
+            if (reason == null || reason.isBlank()) return;
+            JsonObject message = new JsonObject(); message.addProperty("type", "target_override_reason");
+            message.addProperty("symbol", symbol); message.addProperty("isLong", side.equals("Long")); message.addProperty("reason", reason);
+            server.dispatchTradingAction(message);
+        });
+        hotkeyPanel.add(overrideReason);
         JButton refreshAccount = new JButton("Refresh Acct");
         applyHotkeyButtonStyle(refreshAccount);
         refreshAccount.setToolTipText("Refresh broker positions, orders and fills for the account");

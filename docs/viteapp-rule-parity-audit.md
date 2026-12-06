@@ -16,7 +16,7 @@ Bookmap must not introduce trading restrictions absent from ViteApp. Changes rem
 
 Attendance, watchlist limits, daily loss, zero liquidity, existing-position risk sizing, partial daily-loss/position-risk budgets, the half-daily-range add restriction, stop-tightening discipline, entry-area boundaries, retest blocking, split-partial requirements, and core-target exit protection remain. Sources: ViteApp controllers/entryRulesChecker.ts, algorithms/riskManager.ts, algorithms/rules.ts, controllers/handler.ts, controllers/coreTargetExitRules.ts, trading/core/controllers/coreTargetRule.ts, tradebooks/bookmapWallReversal.ts, and bookmap/bookmapSocket.ts.
 
-Buying-power half sizing/warnings and profit-reset coverage validation exist in both apps' trading core. No extra insufficient-buying-power veto remains.
+Both apps halve the allocation once and warn when buying power is insufficient.
 
 Native transport/data-contract checks (supported actions, required state, real price units, valid payload numbers, order direction/closing quantity, duplicate broker mutations, and ambiguous broker outcome review) remain. These are execution integrity checks rather than additional strategy/session policy. This audit does not assert that every native adapter check is byte-for-byte identical to browser code.
 

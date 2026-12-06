@@ -10,11 +10,13 @@ import com.bookmap.plugin.rong.miniviteapp.core.controllers.WallOut;
 import com.bookmap.plugin.rong.miniviteapp.core.controllers.BookmapSizeCap;
 import com.bookmap.plugin.rong.miniviteapp.core.controllers.SelectedStop;
 import com.bookmap.plugin.rong.miniviteapp.core.controllers.HoverShareEntry;
+import com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetCommitment;
 import com.bookmap.plugin.rong.miniviteapp.runtime.SymbolCommandQueue;
 import com.bookmap.plugin.rong.miniviteapp.runtime.OpeningReconciliation;
 import com.bookmap.plugin.rong.miniviteapp.models.Models;
 import com.bookmap.plugin.rong.miniviteapp.models.Models.*;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.*;
 import java.util.concurrent.*;
@@ -44,6 +46,8 @@ public final class MiniViteApp implements AutoCloseable {
     private SymbolCommandQueue commands;
     @FunctionalInterface public interface Preparation { void prepare(JsonObject action) throws Exception; }
     private Preparation preparation;
+    private volatile java.util.function.BiConsumer<String, Boolean> openingGuard = (symbol, isLong) -> { };
+    public void setOpeningGuard(java.util.function.BiConsumer<String, Boolean> guard) { openingGuard = Objects.requireNonNull(guard); }
     private java.util.function.LongSupplier clock = System::currentTimeMillis;
     private final OpeningReconciliation openingRecovery = new OpeningReconciliation();
     private final OpeningReconciliation closingRecovery = new OpeningReconciliation();
@@ -69,7 +73,7 @@ public final class MiniViteApp implements AutoCloseable {
     }
     public static int commandPriority(JsonObject action) {
         String key = Models.string(action, "keyCode"); if (key.isEmpty()) key = Models.string(action, "key_code");
-        if (Set.of("KeyC", "KeyF", "SafetyClosePosition").contains(key)) return 0;
+        if (Set.of("KeyC", "KeyF", "CancelTargetLong", "CancelTargetShort", "SafetyClosePosition").contains(key)) return 0;
         if (Set.of("KeyA", "KeyB", "KeyS", "KeyW").contains(key) || EntryHandler.supports(action, key)
                 || action.has("hoverStopPrice") || HoverShareEntry.isChartDigit(action, key)) return 2;
         return 1;
@@ -283,6 +287,8 @@ public final class MiniViteApp implements AutoCloseable {
                         || BookmapSizeCap.liquidityRequired(state.entryContext.getAsJsonObject("bookmapSizeCap")));
             if (cappedOpening) Models.require(!cappedEntryRefreshAfter.containsKey(symbol), "Bookmap size cap: wait for broker account refresh before another entry");
             BookmapSizeCap.apply(state, plan);
+            TargetCommitment.prepareOpening(state, plan);
+            TargetCommitment.guardExits(state, plan);
             for (String warning : plan.warnings) log.accept(symbol, warning);
             if (!key.equals("KeyC")) {
                 double total = plan.requests.stream().filter(request -> request.body != null).mapToDouble(request -> closingQuantity(request.body)).sum();
@@ -426,6 +432,8 @@ public final class MiniViteApp implements AutoCloseable {
         String operation = request.method + (request.orderId.isEmpty() ? " new order" : " order " + request.orderId);
         try {
             accessToken = guard(plan);
+            String side = TargetCommitment.instruction(request.body);
+            if (side.equals("BUY") || side.equals("SELL_SHORT")) openingGuard.accept(state.symbol, side.equals("BUY"));
             if (isProtectedEntry(request) && plan.selectedStopGuard != null) plan.selectedStopGuard.run();
             if (isProtectedEntry(request) && plan.selectedStopCommit != null) plan.selectedStopCommit.run();
             log.detail(state.symbol, "Native " + plan.action + " actionId=" + actionId + " request "
@@ -444,6 +452,7 @@ public final class MiniViteApp implements AutoCloseable {
                     + (response.reason.isEmpty() ? "" : "; " + response.reason));
             if (intent != null) recovery.complete(intent, response.outcome.equals("unknown"));
             JsonObject result = response.toJson(); result.addProperty("attempted", true);
+            if (isProtectedEntry(request) && object(plan.entry, "targetCommitment").size() > 0) result.addProperty("targetOpening", true);
             result.addProperty("commandToSubmitMs", Math.max(0, dispatchedAt - plan.commandCreatedNs) / 1_000_000L);
             result.addProperty("brokerRoundTripMs", Math.max(0, System.nanoTime() - dispatchedAt) / 1_000_000L);
             return result;
@@ -486,7 +495,17 @@ public final class MiniViteApp implements AutoCloseable {
             finished.addProperty("unknownRequestCount", uncertain);
             finished.addProperty("notAttemptedRequestCount", plan.requests.size() - attempted);
             // An accepted entry still needs its trade state if a subsequent old-entry cancellation fails.
-            if (entryAccepted) finished.add("entry", plan.entry);
+            if (entryAccepted || uncertain > 0 && object(plan.entry, "targetCommitment").size() > 0) {
+                JsonObject capture = object(plan.entry, "targetCommitment");
+                if (capture.size() > 0) for (JsonElement item : results) {
+                    JsonObject receipt = item.getAsJsonObject();
+                    // Native entry brackets are submitted as POSTs; the cancellation stages have separate receipts.
+                    if (Models.bool(receipt, "targetOpening") && Models.string(receipt, "outcome").equals("accepted")) {
+                        capture.addProperty("orderId", Models.string(receipt, "newOrderId"));
+                    }
+                }
+                finished.add("entry", plan.entry);
+            }
             int exitPairCount = array(object(plan.entry, "submitEntryResult"), "profitTargets").size();
             log.summary(state.symbol, "Native " + plan.action + " actionId=" + actionId + ": "
                     + (outcome.equals("accepted") ? "broker acknowledged all requests; final order state not confirmed" : outcome)

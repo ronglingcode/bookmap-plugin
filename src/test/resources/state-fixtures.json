@@ -2264,15 +2264,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2294,13 +2294,13 @@
     "result": ""
   },
   {
-    "name": "missing core thesis",
+    "name": "no legacy core note required",
     "kind": "config",
     "method": "validateTradingPlan",
     "args": [
       {
         "symbol": "AAPL",
-        "corePlan": "short",
+        "corePlan": "",
         "analysis": {
           "gap": {
             "pdc": 10
@@ -2319,15 +2319,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2346,7 +2346,7 @@
         }
       }
     ],
-    "result": "AAPL core plan must contain more than 50 characters"
+    "result": ""
   },
   {
     "name": "missing analysis",
@@ -2370,15 +2370,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2423,15 +2423,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2478,15 +2478,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2533,15 +2533,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2569,7 +2569,7 @@
     "result": "AAPL long entryAreas [0] low must be <= high"
   },
   {
-    "name": "missing final targets",
+    "name": "empty final targets leave every partial discretionary",
     "kind": "config",
     "method": "validateTradingPlan",
     "args": [
@@ -2606,7 +2606,165 @@
         }
       }
     ],
-    "result": "AAPL need at least 2 final targets"
+    "result": ""
+  },
+  {
+    "name": "one final target can reserve multiple partials",
+    "kind": "config",
+    "method": "validateTradingPlan",
+    "args": [
+      {
+        "symbol": "AAPL",
+        "corePlan": "A specific momentum plan with support, risk, invalidation and follow-through rules.",
+        "analysis": {
+          "gap": {
+            "pdc": 10
+          }
+        },
+        "atr": {
+          "average": 1
+        },
+        "vwapCorrection": {
+          "volumeSum": 0,
+          "tradingSum": 0
+        },
+        "marketCapInMillions": 10000,
+        "long": {
+          "enabled": true,
+          "finalTargets": [
+            {
+              "partialCount": 5,
+              "rrr": 0,
+              "level": 12,
+              "atr": 0,
+              "text": "first"
+            }
+          ],
+          "gapAndGoPlan": {
+            "coreTarget": 13,
+            "coreCount": 3,
+            "runnerCount": 0,
+            "runnerTriggerCondition": "",
+            "recentPullback": 10
+          }
+        },
+        "short": {
+          "enabled": false,
+          "finalTargets": []
+        }
+      }
+    ],
+    "result": ""
+  },
+  {
+    "name": "more than two final targets can reserve partials",
+    "kind": "config",
+    "method": "validateTradingPlan",
+    "args": [
+      {
+        "symbol": "AAPL",
+        "corePlan": "A specific momentum plan with support, risk, invalidation and follow-through rules.",
+        "analysis": {
+          "gap": {
+            "pdc": 10
+          }
+        },
+        "atr": {
+          "average": 1
+        },
+        "vwapCorrection": {
+          "volumeSum": 0,
+          "tradingSum": 0
+        },
+        "marketCapInMillions": 10000,
+        "long": {
+          "enabled": true,
+          "finalTargets": [
+            {
+              "level": 11,
+              "partialCount": 1
+            },
+            {
+              "level": 12,
+              "partialCount": 2
+            },
+            {
+              "level": 13,
+              "partialCount": 1
+            }
+          ],
+          "gapAndGoPlan": {
+            "coreTarget": 13,
+            "coreCount": 3,
+            "runnerCount": 0,
+            "runnerTriggerCondition": "",
+            "recentPullback": 10
+          }
+        },
+        "short": {
+          "enabled": false,
+          "finalTargets": []
+        }
+      }
+    ],
+    "result": ""
+  },
+  {
+    "name": "overcommitted final targets",
+    "kind": "config",
+    "method": "validateTradingPlan",
+    "args": [
+      {
+        "symbol": "AAPL",
+        "corePlan": "A specific momentum plan with support, risk, invalidation and follow-through rules.",
+        "analysis": {
+          "gap": {
+            "pdc": 10
+          }
+        },
+        "atr": {
+          "average": 1
+        },
+        "vwapCorrection": {
+          "volumeSum": 0,
+          "tradingSum": 0
+        },
+        "marketCapInMillions": 10000,
+        "long": {
+          "enabled": true,
+          "finalTargets": [
+            {
+              "level": 11,
+              "partialCount": 1
+            },
+            {
+              "level": 12,
+              "partialCount": 2
+            },
+            {
+              "level": 13,
+              "partialCount": 1
+            },
+            {
+              "level": 14,
+              "partialCount": 7
+            }
+          ],
+          "gapAndGoPlan": {
+            "coreTarget": 13,
+            "coreCount": 3,
+            "runnerCount": 0,
+            "runnerTriggerCondition": "",
+            "recentPullback": 10
+          }
+        },
+        "short": {
+          "enabled": false,
+          "finalTargets": []
+        }
+      }
+    ],
+    "result": "AAPL long finalTargets reserve more than ten partials"
   },
   {
     "name": "tradebook definitions",
@@ -2634,15 +2792,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2745,15 +2903,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -2812,15 +2970,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -2868,15 +3026,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -2933,15 +3091,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -2980,15 +3138,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3006,15 +3164,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3059,15 +3217,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3106,15 +3264,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3132,15 +3290,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3194,15 +3352,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3241,15 +3399,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3288,15 +3446,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3335,15 +3493,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3394,15 +3552,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3441,15 +3599,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3488,15 +3646,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3535,15 +3693,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -3603,15 +3761,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3650,15 +3808,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3697,15 +3855,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3763,15 +3921,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3810,15 +3968,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3857,15 +4015,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3904,15 +4062,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3971,15 +4129,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -3999,7 +4157,7 @@
           },
           {
             "symbol": "TSLA",
-            "corePlan": "",
+            "corePlan": "A specific momentum plan with support, risk, invalidation and follow-through rules.",
             "analysis": {
               "gap": {
                 "pdc": 10
@@ -4018,15 +4176,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -4041,22 +4199,7 @@
             },
             "short": {
               "enabled": true,
-              "finalTargets": [
-                {
-                  "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
-                  "atr": 0,
-                  "text": "first"
-                },
-                {
-                  "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
-                  "atr": 0,
-                  "text": "second"
-                }
-              ],
+              "finalTargets": null,
               "gapAndCrapPlan": {
                 "coreTarget": 13,
                 "coreCount": 3,
@@ -4074,7 +4217,7 @@
         "activeProfileName": "schwab"
       }
     ],
-    "error": "TSLA core plan must contain more than 50 characters"
+    "error": "TSLA short finalTargets must be a list"
   },
   {
     "name": "missing selected plan",
@@ -4104,15 +4247,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -4173,15 +4316,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -4683,6 +4826,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -4732,9 +4877,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -4764,15 +4907,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -5288,6 +5431,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": -10,
@@ -5337,9 +5482,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -5369,15 +5512,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -5762,6 +5905,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -5802,9 +5947,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -5834,15 +5977,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -6266,6 +6409,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -6315,62 +6460,9 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
-  },
-  {
-    "name": "reset clips final target to remaining position",
-    "kind": "workflow",
-    "method": "profitResetTargets",
-    "args": [
-      [
-        {
-          "quantity": 10,
-          "target": 11
-        },
-        {
-          "quantity": 10,
-          "target": 12
-        },
-        {
-          "quantity": 10,
-          "target": 13
-        }
-      ],
-      15
-    ],
-    "result": [
-      {
-        "quantity": 10,
-        "target": 13
-      },
-      {
-        "quantity": 5,
-        "target": 12
-      }
-    ]
-  },
-  {
-    "name": "reset insufficient targets",
-    "kind": "workflow",
-    "method": "profitResetTargets",
-    "args": [
-      [
-        {
-          "quantity": 10,
-          "target": 11
-        },
-        {
-          "quantity": 10,
-          "target": 12
-        }
-      ],
-      25
-    ],
-    "error": "Captured targets do not cover the current position"
   },
   {
     "name": "discipline idle 0",
@@ -7050,15 +7142,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -7390,6 +7482,14 @@
           {
             "price": 10.5,
             "label": "key"
+          },
+          {
+            "price": 12,
+            "label": "Long target: first"
+          },
+          {
+            "price": 14,
+            "label": "Long target: second"
           }
         ],
         "zones": [
@@ -7643,15 +7743,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -7990,6 +8090,14 @@
           {
             "price": 10.5,
             "label": "key"
+          },
+          {
+            "price": 12,
+            "label": "Long target: first"
+          },
+          {
+            "price": 14,
+            "label": "Long target: second"
           }
         ],
         "zones": [
@@ -8243,15 +8351,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -8480,6 +8588,14 @@
           {
             "price": 10.5,
             "label": "key"
+          },
+          {
+            "price": 12,
+            "label": "Long target: first"
+          },
+          {
+            "price": 14,
+            "label": "Long target: second"
           }
         ],
         "zones": [
@@ -8716,15 +8832,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -9018,6 +9134,14 @@
           {
             "price": 10.5,
             "label": "key"
+          },
+          {
+            "price": 12,
+            "label": "Long target: first"
+          },
+          {
+            "price": 14,
+            "label": "Long target: second"
           }
         ],
         "zones": [
@@ -9609,15 +9733,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -10204,6 +10328,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -10253,9 +10379,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -10285,15 +10409,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -10311,15 +10435,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -10902,6 +11026,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": -10,
@@ -10951,9 +11077,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -10983,15 +11107,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -11496,6 +11620,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -11545,9 +11671,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -11577,15 +11701,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -12076,6 +12200,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -12116,9 +12242,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -12148,15 +12272,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -12647,6 +12771,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -12687,9 +12813,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -12719,15 +12843,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -13218,6 +13342,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -13258,9 +13384,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -13290,15 +13414,15 @@
           "finalTargets": [
             {
               "partialCount": 5,
-              "rrr": 1,
-              "level": 0,
+              "rrr": 0,
+              "level": 12,
               "atr": 0,
               "text": "first"
             },
             {
               "partialCount": 5,
-              "rrr": 2,
-              "level": 0,
+              "rrr": 0,
+              "level": 14,
               "atr": 0,
               "text": "second"
             }
@@ -13804,6 +13928,8 @@
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -13853,9 +13979,7 @@
         "premarketHigh": 11,
         "premarketLow": 8,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "allowAddIfBelow": 1000,
-        "longEntryAreas": [],
-        "shortEntryAreas": []
+        "allowAddIfBelow": 1000
       }
     }
   },
@@ -14209,15 +14333,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -14235,15 +14359,15 @@
               "finalTargets": [
                 {
                   "partialCount": 5,
-                  "rrr": 1,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 12,
                   "atr": 0,
                   "text": "first"
                 },
                 {
                   "partialCount": 5,
-                  "rrr": 2,
-                  "level": 0,
+                  "rrr": 0,
+                  "level": 14,
                   "atr": 0,
                   "text": "second"
                 }
@@ -14287,15 +14411,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -14313,15 +14437,15 @@
             "finalTargets": [
               {
                 "partialCount": 5,
-                "rrr": 1,
-                "level": 0,
+                "rrr": 0,
+                "level": 12,
                 "atr": 0,
                 "text": "first"
               },
               {
                 "partialCount": 5,
-                "rrr": 2,
-                "level": 0,
+                "rrr": 0,
+                "level": 14,
                 "atr": 0,
                 "text": "second"
               }
@@ -14345,313 +14469,6 @@
         "snapMode": true
       }
     }
-  },
-  {
-    "name": "fallback reset: long uses current price and day low",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      103,
-      10,
-      9,
-      11,
-      10
-    ],
-    "result": {
-      "stopLoss": 9,
-      "targets": [
-        {
-          "target": 12,
-          "quantity": 11
-        },
-        {
-          "target": 12,
-          "quantity": 11
-        },
-        {
-          "target": 12,
-          "quantity": 11
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        },
-        {
-          "target": 12,
-          "quantity": 10
-        }
-      ]
-    }
-  },
-  {
-    "name": "fallback reset: short uses current price and day high",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      -53,
-      10,
-      9,
-      11,
-      10
-    ],
-    "result": {
-      "stopLoss": 11,
-      "targets": [
-        {
-          "target": 8,
-          "quantity": 6
-        },
-        {
-          "target": 8,
-          "quantity": 6
-        },
-        {
-          "target": 8,
-          "quantity": 6
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        },
-        {
-          "target": 8,
-          "quantity": 5
-        }
-      ]
-    }
-  },
-  {
-    "name": "fallback reset: small position avoids zero quantity pairs",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      3,
-      10,
-      9,
-      11,
-      10
-    ],
-    "result": {
-      "stopLoss": 9,
-      "targets": [
-        {
-          "target": 12,
-          "quantity": 1
-        },
-        {
-          "target": 12,
-          "quantity": 1
-        },
-        {
-          "target": 12,
-          "quantity": 1
-        }
-      ]
-    }
-  },
-  {
-    "name": "fallback reset: fractional remainder preserved",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      3.5,
-      10,
-      9,
-      11,
-      10
-    ],
-    "result": {
-      "stopLoss": 9,
-      "targets": [
-        {
-          "target": 12,
-          "quantity": 1.5
-        },
-        {
-          "target": 12,
-          "quantity": 1
-        },
-        {
-          "target": 12,
-          "quantity": 1
-        }
-      ]
-    }
-  },
-  {
-    "name": "fallback reset: prices rounded to cents",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      50,
-      10.123,
-      9.456,
-      11.456,
-      10
-    ],
-    "result": {
-      "stopLoss": 9.46,
-      "targets": [
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        },
-        {
-          "target": 11.45,
-          "quantity": 5
-        }
-      ]
-    }
-  },
-  {
-    "name": "fallback reset: flat reset blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      0,
-      10,
-      9,
-      11,
-      10
-    ],
-    "error": "No position for profit reset"
-  },
-  {
-    "name": "fallback reset: missing current price blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      50,
-      0,
-      9,
-      11,
-      10
-    ],
-    "error": "Profit reset fallback requires current price and a day stop on the protective side"
-  },
-  {
-    "name": "fallback reset: missing day low blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      50,
-      10,
-      0,
-      11,
-      10
-    ],
-    "error": "Profit reset fallback requires current price and a day stop on the protective side"
-  },
-  {
-    "name": "fallback reset: zero risk long blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      50,
-      10,
-      10,
-      11,
-      10
-    ],
-    "error": "Profit reset fallback requires current price and a day stop on the protective side"
-  },
-  {
-    "name": "fallback reset: wrong side short stop blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      -50,
-      10,
-      9,
-      9.5,
-      10
-    ],
-    "error": "Profit reset fallback requires current price and a day stop on the protective side"
-  },
-  {
-    "name": "fallback reset: nonpositive short target blocked",
-    "kind": "workflow",
-    "method": "fallbackProfitReset",
-    "args": [
-      -50,
-      10,
-      9,
-      16,
-      10
-    ],
-    "error": "Invalid profit reset fallback target"
   },
   {
     "name": "planned targets visible while flat and merge shared levels",
@@ -14887,9 +14704,9 @@
     "result": [
       {
         "type": "trade_button_config",
-        "priceUnit": "real",
         "symbol": "NVDA",
-        "timestamp": 1790861400000.0,
+        "timestamp": 1790861400000,
+        "priceUnit": "real",
         "tradebooks": [
           {
             "id": "NVDA:GapGiveAndGoBookmapReversal",
@@ -14947,48 +14764,48 @@
       },
       {
         "type": "key_levels_config",
-        "priceUnit": "real",
         "symbol": "NVDA",
-        "timestamp": 1790861400000.0,
+        "timestamp": 1790861400000,
+        "priceUnit": "real",
         "levels": [
           {
             "price": 175.73,
             "label": "daily level / Long midpoint check / Short midpoint check"
           },
           {
-            "price": 174.0,
+            "price": 174,
             "label": "Short midpoint check"
           }
         ],
         "zones": [],
-        "premarket": {
-          "high": 0.0,
-          "low": 0.0
-        },
+        "bookmapPatternsToMonitor": [],
         "waitForBidRetest": "no",
         "waitForOfferRetest": "no",
-        "bookmapPatternsToMonitor": []
+        "premarket": {
+          "high": 0,
+          "low": 0
+        }
       },
       {
         "type": "exit_order_pairs_config",
-        "priceUnit": "real",
         "symbol": "NVDA",
-        "timestamp": 1790861400000.0,
+        "timestamp": 1790861400000,
+        "priceUnit": "real",
         "pairs": []
       },
       {
         "type": "account_state",
-        "priceUnit": "real",
         "symbol": "NVDA",
-        "timestamp": 1790861400000.0,
+        "timestamp": 1790861400000,
+        "priceUnit": "real",
         "openOrders": [],
         "executions": []
       },
       {
         "type": "core_plan_config",
-        "priceUnit": "real",
         "symbol": "NVDA",
-        "timestamp": 1790861400000.0,
+        "timestamp": 1790861400000,
+        "priceUnit": "real",
         "hasActiveTrade": false,
         "reminderRequested": false,
         "requestId": "",
@@ -15086,5 +14903,855 @@
         "error": ""
       }
     ]
+  },
+  {
+    "name": "empty target list builds ten momentum partials",
+    "kind": "targets",
+    "method": "allocateTargetPartials",
+    "args": [
+      [],
+      103,
+      100,
+      98,
+      true,
+      [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ]
+    ],
+    "result": [
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      }
+    ]
+  },
+  {
+    "name": "one target can reserve all ten",
+    "kind": "targets",
+    "method": "allocateTargetPartials",
+    "args": [
+      [
+        {
+          "level": 110,
+          "partialCount": 10
+        }
+      ],
+      103,
+      100,
+      98,
+      true,
+      []
+    ],
+    "result": [
+      {
+        "quantity": 11,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 11,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 11,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      }
+    ]
+  },
+  {
+    "name": "three target rows including a duplicate level",
+    "kind": "targets",
+    "method": "allocateTargetPartials",
+    "args": [
+      [
+        {
+          "level": 110,
+          "partialCount": 1
+        },
+        {
+          "level": 120,
+          "partialCount": 2
+        },
+        {
+          "level": 110,
+          "partialCount": 1
+        }
+      ],
+      103,
+      100,
+      98,
+      true,
+      [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ]
+    ],
+    "result": [
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 120,
+        "stop": 98,
+        "rowIndex": 1
+      },
+      {
+        "quantity": 10,
+        "target": 120,
+        "stop": 98,
+        "rowIndex": 1
+      },
+      {
+        "quantity": 10,
+        "target": 110,
+        "stop": 98,
+        "rowIndex": 2
+      },
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 11,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      },
+      {
+        "quantity": 10,
+        "target": 105,
+        "stop": 98
+      }
+    ]
+  },
+  {
+    "name": "fill credit ignores adds and duplicates and favors the farther row",
+    "kind": "targets",
+    "method": "creditOriginalFills",
+    "args": [
+      [
+        {
+          "level": 110,
+          "partialCount": 1
+        },
+        {
+          "level": 120,
+          "partialCount": 2
+        },
+        {
+          "level": 110,
+          "partialCount": 1
+        }
+      ],
+      [
+        {
+          "quantity": 10,
+          "target": 110,
+          "stop": 98,
+          "rowIndex": 0
+        },
+        {
+          "quantity": 10,
+          "target": 120,
+          "stop": 98,
+          "rowIndex": 1
+        },
+        {
+          "quantity": 10,
+          "target": 120,
+          "stop": 98,
+          "rowIndex": 1
+        },
+        {
+          "quantity": 10,
+          "target": 110,
+          "stop": 98,
+          "rowIndex": 2
+        },
+        {
+          "quantity": 11,
+          "target": 105,
+          "stop": 98
+        },
+        {
+          "quantity": 11,
+          "target": 105,
+          "stop": 98
+        },
+        {
+          "quantity": 11,
+          "target": 105,
+          "stop": 98
+        },
+        {
+          "quantity": 10,
+          "target": 105,
+          "stop": 98
+        },
+        {
+          "quantity": 10,
+          "target": 105,
+          "stop": 98
+        },
+        {
+          "quantity": 10,
+          "target": 105,
+          "stop": 98
+        }
+      ],
+      100,
+      true,
+      [
+        {
+          "lot": "add",
+          "executionId": "add-profit",
+          "price": 122,
+          "quantity": 20
+        },
+        {
+          "lot": "original",
+          "executionId": "original-partial",
+          "price": 119,
+          "quantity": 6
+        },
+        {
+          "lot": "original",
+          "executionId": "original-partial",
+          "price": 119,
+          "quantity": 6
+        },
+        {
+          "lot": "original",
+          "executionId": "below-threshold",
+          "price": 108.49,
+          "quantity": 10
+        },
+        {
+          "lot": "original",
+          "executionId": "at-threshold",
+          "price": 108.5,
+          "quantity": 12
+        }
+      ]
+    ],
+    "result": [
+      {
+        "rowIndex": 0,
+        "threshold": 108.5,
+        "required": 10,
+        "credited": 10,
+        "remaining": 0
+      },
+      {
+        "rowIndex": 1,
+        "threshold": 117,
+        "required": 20,
+        "credited": 6,
+        "remaining": 14
+      },
+      {
+        "rowIndex": 2,
+        "threshold": 108.5,
+        "required": 10,
+        "credited": 2,
+        "remaining": 8
+      }
+    ]
+  },
+  {
+    "name": "one short target leaves nine momentum partials",
+    "kind": "targets",
+    "method": "allocateTargetPartials",
+    "args": [
+      [
+        {
+          "level": 90,
+          "partialCount": 1
+        }
+      ],
+      100,
+      100,
+      102,
+      false,
+      [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ]
+    ],
+    "result": [
+      {
+        "quantity": 10,
+        "target": 90,
+        "stop": 102,
+        "rowIndex": 0
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      },
+      {
+        "quantity": 10,
+        "target": 95,
+        "stop": 102
+      }
+    ]
+  },
+  {
+    "name": "short floor excludes a fill one cent too high",
+    "kind": "targets",
+    "method": "creditOriginalFills",
+    "args": [
+      [
+        {
+          "level": 90,
+          "partialCount": 1
+        }
+      ],
+      [
+        {
+          "quantity": 10,
+          "target": 90,
+          "stop": 102,
+          "rowIndex": 0
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        },
+        {
+          "quantity": 10,
+          "target": 95,
+          "stop": 102
+        }
+      ],
+      100,
+      false,
+      [
+        {
+          "lot": "original",
+          "executionId": "high",
+          "price": 91.51,
+          "quantity": 10
+        },
+        {
+          "lot": "original",
+          "executionId": "eligible",
+          "price": 91.5,
+          "quantity": 4
+        }
+      ]
+    ],
+    "result": [
+      {
+        "rowIndex": 0,
+        "threshold": 91.5,
+        "required": 10,
+        "credited": 4,
+        "remaining": 6
+      }
+    ]
+  },
+  {
+    "name": "takeProfit at 108.5",
+    "kind": "targets",
+    "method": "targetPartialPriceAllowed",
+    "args": [
+      {
+        "action": "takeProfit",
+        "isLong": true,
+        "originalTarget": 110,
+        "currentPrice": 98,
+        "proposedPrice": 108.5,
+        "threshold": 108.5
+      }
+    ],
+    "result": true
+  },
+  {
+    "name": "moveTarget at 108.5",
+    "kind": "targets",
+    "method": "targetPartialPriceAllowed",
+    "args": [
+      {
+        "action": "moveTarget",
+        "isLong": true,
+        "originalTarget": 110,
+        "currentPrice": 110,
+        "proposedPrice": 108.5,
+        "threshold": 108.5
+      }
+    ],
+    "result": false
+  },
+  {
+    "name": "moveStop at 108.5",
+    "kind": "targets",
+    "method": "targetPartialPriceAllowed",
+    "args": [
+      {
+        "action": "moveStop",
+        "isLong": true,
+        "originalTarget": 110,
+        "currentPrice": 98,
+        "proposedPrice": 108.5,
+        "threshold": 108.5
+      }
+    ],
+    "result": false
+  },
+  {
+    "name": "moveStop at 110",
+    "kind": "targets",
+    "method": "targetPartialPriceAllowed",
+    "args": [
+      {
+        "action": "moveStop",
+        "isLong": true,
+        "originalTarget": 110,
+        "currentPrice": 98,
+        "proposedPrice": 110,
+        "threshold": 108.5
+      }
+    ],
+    "result": false
+  },
+  {
+    "name": "moveStop at 110.01",
+    "kind": "targets",
+    "method": "targetPartialPriceAllowed",
+    "args": [
+      {
+        "action": "moveStop",
+        "isLong": true,
+        "originalTarget": 110,
+        "currentPrice": 98,
+        "proposedPrice": 110.01,
+        "threshold": 108.5
+      }
+    ],
+    "result": true
+  },
+  {
+    "name": "T adjusts all eligible original and later partials",
+    "kind": "targets",
+    "method": "selectTargetBatch",
+    "args": [
+      [
+        {
+          "pairId": "pair-1"
+        },
+        {
+          "pairId": "pair-2"
+        },
+        {
+          "pairId": "pair-3",
+          "reservedChange": {
+            "action": "moveStop",
+            "isLong": true,
+            "originalTarget": 110,
+            "currentPrice": 98,
+            "proposedPrice": 106,
+            "threshold": 108.5
+          }
+        },
+        {
+          "pairId": "pair-4"
+        },
+        {
+          "pairId": "pair-5"
+        },
+        {
+          "pairId": "pair-6"
+        },
+        {
+          "pairId": "pair-7"
+        },
+        {
+          "pairId": "pair-8"
+        },
+        {
+          "pairId": "pair-9"
+        },
+        {
+          "pairId": "pair-10",
+          "reservedChange": {
+            "action": "moveStop",
+            "isLong": true,
+            "originalTarget": 110,
+            "currentPrice": 98,
+            "proposedPrice": 106,
+            "threshold": 108.5
+          }
+        },
+        {
+          "pairId": "pair-11"
+        },
+        {
+          "pairId": "pair-12"
+        },
+        {
+          "pairId": "pair-13"
+        },
+        {
+          "pairId": "pair-14"
+        },
+        {
+          "pairId": "pair-15"
+        },
+        {
+          "pairId": "pair-16"
+        },
+        {
+          "pairId": "pair-17"
+        },
+        {
+          "pairId": "pair-18"
+        },
+        {
+          "pairId": "pair-19"
+        },
+        {
+          "pairId": "pair-20"
+        }
+      ],
+      false
+    ],
+    "result": {
+      "selected": [
+        "pair-1",
+        "pair-2",
+        "pair-4",
+        "pair-5",
+        "pair-6",
+        "pair-7",
+        "pair-8",
+        "pair-9",
+        "pair-11",
+        "pair-12",
+        "pair-13",
+        "pair-14",
+        "pair-15",
+        "pair-16",
+        "pair-17",
+        "pair-18",
+        "pair-19",
+        "pair-20"
+      ],
+      "blocked": [
+        "pair-3",
+        "pair-10"
+      ]
+    }
+  },
+  {
+    "name": "G halves the eligible pairs after filtering",
+    "kind": "targets",
+    "method": "selectTargetBatch",
+    "args": [
+      [
+        {
+          "pairId": "pair-1"
+        },
+        {
+          "pairId": "pair-2"
+        },
+        {
+          "pairId": "pair-3",
+          "reservedChange": {
+            "action": "moveStop",
+            "isLong": true,
+            "originalTarget": 110,
+            "currentPrice": 98,
+            "proposedPrice": 106,
+            "threshold": 108.5
+          }
+        },
+        {
+          "pairId": "pair-4"
+        },
+        {
+          "pairId": "pair-5"
+        },
+        {
+          "pairId": "pair-6"
+        },
+        {
+          "pairId": "pair-7"
+        },
+        {
+          "pairId": "pair-8"
+        },
+        {
+          "pairId": "pair-9"
+        },
+        {
+          "pairId": "pair-10",
+          "reservedChange": {
+            "action": "moveStop",
+            "isLong": true,
+            "originalTarget": 110,
+            "currentPrice": 98,
+            "proposedPrice": 106,
+            "threshold": 108.5
+          }
+        },
+        {
+          "pairId": "pair-11"
+        },
+        {
+          "pairId": "pair-12"
+        },
+        {
+          "pairId": "pair-13"
+        },
+        {
+          "pairId": "pair-14"
+        },
+        {
+          "pairId": "pair-15"
+        },
+        {
+          "pairId": "pair-16"
+        },
+        {
+          "pairId": "pair-17"
+        },
+        {
+          "pairId": "pair-18"
+        },
+        {
+          "pairId": "pair-19"
+        },
+        {
+          "pairId": "pair-20"
+        }
+      ],
+      true
+    ],
+    "result": {
+      "selected": [
+        "pair-1",
+        "pair-2",
+        "pair-4",
+        "pair-5",
+        "pair-6",
+        "pair-7",
+        "pair-8",
+        "pair-9",
+        "pair-11"
+      ],
+      "blocked": [
+        "pair-3",
+        "pair-10"
+      ]
+    }
   }
 ]

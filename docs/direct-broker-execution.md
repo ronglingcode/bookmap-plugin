@@ -26,7 +26,6 @@ The earlier flag-based rollout is historical; this document supersedes it.
 | Other numpad digits | Market out the indexed partial; 0 means tenth. |
 | Top-row digits | While flat with no exit pairs, 1–5 select the corresponding configured fixed-share button and enter at market with hover as stop. Pending entries block this shortcut. While held/with exit pairs, keep existing stop/limit adjustment behavior; Digit1 uses the first smallest pair, remaining digits are positional. |
 | G / H / T | Move half / half / all exit pairs at hover price; Shift+G/H markets out the first half, rounding pair count up. |
-| P / Reset Targets | Cancel current exit legs and rebuild captured profit targets with the captured stop. Reverse target order as in the browser, cap to actual remaining position and reject insufficient captured coverage. If capture, targets or stop are missing, use the day low for longs/day high for shorts and 2R from current price, splitting remaining shares across the normal batch count. Validate fallback prices before canceling exits. |
 | Z | Select a single-use stop at hover price for the next entry; expires after 30 seconds. Draws a thin Stop line and never changes working stops. |
 | Space | Clear manual entry and stop prices; preserve fixed quantity, matching browser price-line clearing. |
 | Entry Inputs dialog | Set custom entry and fixed share quantity locally. Every opening action requires a fresh stop selected with Z. |
@@ -69,12 +68,7 @@ one-cent entry adjustment and fixed-quantity stop adjustment, rather than
 moving with VWAP or depth after a fill. Smaller risk-method entries keep their
 bracket count, use at most count minus one nearest distinct levels at 10%
 each, and keep the remaining allocation at 3R. A single-bracket entry stays
-at 3R. Reset Targets restores the captured prices. When captured state, targets or
-stop are missing, both apps instead use the day low (long) or day high (short) as
-the stop and `currentPrice + 2 * (currentPrice - stop)` as the target, rounded to
-cents. All fallback partials share that target and together cover only the
-remaining position. Missing prices, a stop on the wrong side of current price,
-or a nonpositive target block the action before any exit cancellation.
+at 3R.
 
 Core protection is a separate optional trading rule, controlled by
 `tradingPolicy.coreTargetEnabled` (false by default, matching the browser feature

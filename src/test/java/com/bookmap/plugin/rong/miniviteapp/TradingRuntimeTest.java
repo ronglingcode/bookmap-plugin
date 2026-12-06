@@ -85,7 +85,7 @@ class TradingRuntimeTest {
         assertTrue(sockets.stream().allMatch(socket -> socket.closed));
     }
     @Test void everyOrderCompletionAndManualRefreshSchedulesRepeatedAccountReads() throws Exception {
-        for (String action : new String[]{"market_out_half", "cancel_breakout_entries", "swap", "adjust_batch_exits", "reset_profit_targets", "market_out_partial", "adjust_exit", "wall_reversal_entry", "manual"})
+        for (String action : new String[]{"market_out_half", "cancel_breakout_entries", "swap", "adjust_batch_exits", "market_out_partial", "adjust_exit", "wall_reversal_entry", "manual"})
             for (String outcome : new String[]{"accepted", "partial", "unknown"}) {
                 AtomicLong now = new AtomicLong(Instant.parse("2026-10-07T13:32:00Z").toEpochMilli());
                 AtomicInteger reads = new AtomicInteger(); List<Task> tasks = new ArrayList<>();
@@ -173,6 +173,7 @@ class TradingRuntimeTest {
         configData.getAsJsonArray("plans").get(0).getAsJsonObject().getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":9,\"high\":100}]"));
         AtomicLong now = new AtomicLong(Instant.parse("2026-10-01T13:32:00Z").toEpochMilli()); AtomicInteger refreshes = new AtomicInteger(), accountReads = new AtomicInteger(), writes = new AtomicInteger(), mutations = new AtomicInteger(), audits = new AtomicInteger();
         AtomicBoolean limited = new AtomicBoolean(); AtomicReference<String> positionData = new AtomicReference<>("[]"), orderData = new AtomicReference<>("[]");
+        AtomicReference<JsonObject> lastOpeningRequest = new AtomicReference<>();
         AtomicInteger httpCalls = new AtomicInteger();
         List<String> canceledOrders = new CopyOnWriteArrayList<>();
         AtomicReference<JsonObject> secrets = new AtomicReference<>(json("{\"appKey\":\"fake-app\",\"secret\":\"fake-secret\",\"access_token\":\"expired\",\"refresh_token\":\"fake-refresh\",\"expires_at\":0,\"accountHashValue\":\"fake-account\"}"));
@@ -189,7 +190,7 @@ class TradingRuntimeTest {
             if (path.endsWith("/accounts")) { accountReads.incrementAndGet(); if (limited.get()) return new HttpPort.Response(429, "", Map.of("Retry-After", "60")); return new HttpPort.Response(200, "[{\"securitiesAccount\":" + account + "}]"); }
             if (path.endsWith("/accounts/fake-account")) return new HttpPort.Response(200, "{\"securitiesAccount\":" + account + "}");
             if (path.endsWith("/orders")) {
-                if (method.equals("POST")) { mutations.incrementAndGet(); return new HttpPort.Response(201, "", Map.of("Location", "https://fake.invalid/orders/123")); }
+                if (method.equals("POST")) { mutations.incrementAndGet(); lastOpeningRequest.set(json(body)); return new HttpPort.Response(201, "", Map.of("Location", "https://fake.invalid/orders/123")); }
                 String date = com.bookmap.plugin.rong.miniviteapp.core.marketdata.MarketClock.marketTime(now.get()).date;
                 assertEquals("fromEnteredTime=" + date + "T04:00:00.000Z&toEnteredTime=" + java.time.LocalDate.parse(date).plusDays(1) + "T04:00:00.000Z&maxResults=500", uri.getQuery(),
                         "Startup, account refresh and cancellation reads must request only today's orders");
@@ -247,6 +248,12 @@ class TradingRuntimeTest {
             assertEquals(0, runtime.selectedStop().get("price").getAsDouble(), "Entry consumes the selected stop");
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2); while (emitted.stream().noneMatch(event -> event.has("outcome")) && System.nanoTime() < deadline) Thread.sleep(5);
             assertEquals(1, mutations.get(), logs.toString()); assertTrue(emitted.stream().anyMatch(event -> event.has("outcome") && event.get("outcome").getAsString().equals("accepted")), emitted.toString());
+            JsonArray submittedTargets = lastOpeningRequest.get().getAsJsonArray("childOrderStrategies");
+            assertEquals(10, submittedTargets.size());
+            assertEquals(12, submittedTargets.get(0).getAsJsonObject().getAsJsonArray("childOrderStrategies").get(1).getAsJsonObject().get("price").getAsDouble());
+            assertEquals(14, submittedTargets.get(9).getAsJsonObject().getAsJsonArray("childOrderStrategies").get(1).getAsJsonObject().get("price").getAsDouble());
+            assertEquals("123", runtime.view("AAPL", "test").getAsJsonObject("state").getAsJsonObject("stateBySymbol").getAsJsonObject("AAPL")
+                    .getAsJsonObject("breakoutTradeStateForLong").getAsJsonObject("targetCommitment").get("orderId").getAsString());
             runtime.pendingPersistence().get(2, TimeUnit.SECONDS); assertEquals(2, writes.get());
             runtime.dispatch(json("{\"type\":\"manual_inputs\",\"symbol\":\"AAPL\",\"customEntryPrice\":11,\"fixedQuantity\":20}")); assertEquals(20, runtime.manualInputs("AAPL").get("fixedQuantity").getAsInt()); runtime.dispatch(json("{\"symbol\":\"AAPL\",\"keyCode\":\"Space\"}")); assertEquals(json("{\"fixedQuantity\":20}"), runtime.manualInputs("AAPL"));
             for (int i = 0; i < 10; i++) runtime.refreshAccount(); assertEquals(3, accountReads.get());

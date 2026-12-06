@@ -126,7 +126,7 @@ class ChartHoverHotkeyHandlerTest {
         assertTrue(ChartHoverHotkeyHandler.isPriceIndependentHotkey("w"));
         assertEquals("KeyW", ChartHoverHotkeyHandler.toViteKeyCode("w"));
 
-        for (String key : new String[]{"p", "m", "space", "numpad1", "numpad0"}) {
+        for (String key : new String[]{"m", "space", "numpad1", "numpad0"}) {
             assertTrue(ChartHoverHotkeyHandler.isChartHotkey(key));
             assertTrue(ChartHoverHotkeyHandler.isPriceIndependentHotkey(key));
         }
@@ -135,6 +135,8 @@ class ChartHoverHotkeyHandlerTest {
         assertFalse(ChartHoverHotkeyHandler.isPriceIndependentHotkey("b"));
         assertFalse(ChartHoverHotkeyHandler.isChartHotkey("q"));
         assertFalse(ChartHoverHotkeyHandler.isPriceIndependentHotkey("q"));
+        assertFalse(ChartHoverHotkeyHandler.isChartHotkey("p"));
+        assertFalse(ChartHoverHotkeyHandler.isPriceIndependentHotkey("p"));
         assertFalse(ChartHoverHotkeyHandler.isPriceIndependentHotkey("1"));
     }
 

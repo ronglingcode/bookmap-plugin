@@ -911,16 +911,13 @@ class NativeExecutionTest {
             }
         }
     }
-    @Test void swapAndTargetResetRunConcurrentStagesAndPreserveEntryCapture() throws Exception {
-        for (String key : new String[]{"KeyW", "KeyP"}) for (boolean fail : new boolean[]{false, true}) {
+    @Test void swapRunsConcurrentStagesAndPreservesEntryCapture() throws Exception {
+        String key = "KeyW";
+        for (boolean fail : new boolean[]{false, true}) {
             JsonObject state = ExtendedExecutionPlanTest.longState();
-            if (key.equals("KeyP")) {
-                state.addProperty("netQuantity", 50);
-                state.getAsJsonObject("entryContext").add("activeTrade", WorkflowExecutionTest.active());
-            }
-            int firstCount = state.getAsJsonArray("pairs").size() * (key.equals("KeyP") ? 2 : 1);
+            int firstCount = state.getAsJsonArray("pairs").size();
             CountDownLatch firstEntered = new CountDownLatch(firstCount), releaseFirst = new CountDownLatch(1);
-            CountDownLatch secondEntered = new CountDownLatch(key.equals("KeyP") ? 2 : 1), releaseSecond = new CountDownLatch(1);
+            CountDownLatch secondEntered = new CountDownLatch(1), releaseSecond = new CountDownLatch(1);
             AtomicInteger laterRequests = new AtomicInteger();
             CompletableFuture<JsonObject> finished = new CompletableFuture<>();
             Api api = new Api((uri, method, headers, body) -> {
@@ -952,8 +949,8 @@ class NativeExecutionTest {
                 } finally { releaseFirst.countDown(); releaseSecond.countDown(); }
                 JsonObject result = finished.get(3, TimeUnit.SECONDS);
                 assertEquals(fail ? "rejected" : "accepted", result.get("outcome").getAsString());
-                assertEquals(!fail && key.equals("KeyW"), result.has("entry"));
-                assertEquals(fail ? 0 : key.equals("KeyP") ? 2 : 1, laterRequests.get());
+                assertEquals(!fail, result.has("entry"));
+                assertEquals(fail ? 0 : 1, laterRequests.get());
                 assertEquals(fail ? firstCount : firstCount + laterRequests.get(), result.get("attemptedRequestCount").getAsInt());
             }
         }

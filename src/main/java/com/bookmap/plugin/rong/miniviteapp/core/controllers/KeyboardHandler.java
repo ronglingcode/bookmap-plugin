@@ -8,13 +8,19 @@ import com.bookmap.plugin.rong.miniviteapp.models.Models.Snapshot;
 public final class KeyboardHandler {
     private KeyboardHandler() { }
     public static boolean supports(String code, boolean shift) {
-        return WorkflowHandler.supports(code) || code.equals("SafetyClosePosition") || code.equals("KeyC") || code.equals("KeyF") || code.equals("KeyM")
+        return WorkflowHandler.supports(code) || code.equals("SafetyClosePosition") || code.equals("CancelTargetLong") || code.equals("CancelTargetShort") || code.equals("KeyC") || code.equals("KeyF") || code.equals("KeyM")
                 || code.matches("Numpad[0-9]") || code.matches("Digit[0-9]")
                 || code.equals("KeyG") || code.equals("KeyH") || code.equals("KeyT");
     }
     public static Plan handleKeyPressed(Snapshot state, String code, boolean shift, double price) {
         Models.require(supports(code, shift), "unsupported native action: " + code);
         if (WorkflowHandler.supports(code)) return WorkflowHandler.handle(state, code, shift);
+        if (code.equals("CancelTargetLong") || code.equals("CancelTargetShort")) {
+            Plan plan = new Plan("target_override_cancel"); boolean longSide = code.equals("CancelTargetLong");
+            state.entries.stream().filter(order -> order.hasSide && order.isBuy == longSide)
+                    .forEach(order -> com.bookmap.plugin.rong.miniviteapp.libraries.broker.Broker.cancelOrders(plan, order));
+            return plan;
+        }
         if (Double.isFinite(price)) price = Math.round(price * 100) / 100.0;
         if (code.equals("KeyC")) return Handler.cancelKeyPressed(state);
         if (code.equals("KeyF")) return Handler.flattenPostionKeyPressed(state);

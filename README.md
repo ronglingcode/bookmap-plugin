@@ -79,8 +79,11 @@ is blocked at startup and during entry validation.
   reconnecting streams, Firestore trading-state persistence and local action logs.
 
 The execution routing flag and ViteApp fallback are removed. All supported trade
-operations run natively. The optional core-target rule is a separate trading policy,
-configured with `tradingPolicy.coreTargetEnabled` in the local JSON (default false).
+operations run natively. `finalTargets` reserve part of the original entry.
+T and G skip ineligible reserved exits. Use **Target Override** or **U** to release
+the exits and lock the symbol and direction for the Eastern trading day. Use
+**Override Reason** separately to record the decision. See the
+[implementation handoff](../Backtest/docs/target-partial-enforcement-plan.md).
 
 ## Architecture
 

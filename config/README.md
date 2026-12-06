@@ -46,7 +46,6 @@ must be writable for token renewal. Use the latest JSON when switching computers
 | `schwab.redirectUrl` | Your registered OAuth callback URL; template uses https://127.0.0.1 |
 | `schwab.accountId` | Preserved for compatibility; requests use accountHashValue |
 | `schwab.token_type` | Preserved from the provisioning file; broker requests use Bearer tokens |
-| `tradingPolicy.coreTargetEnabled` | Optional core-target exit protection, default false |
 
 To choose another location, set Java property
 `-Dbmtrader.secrets=C:\absolute\path\secrets.json`. Keep the real JSON outside

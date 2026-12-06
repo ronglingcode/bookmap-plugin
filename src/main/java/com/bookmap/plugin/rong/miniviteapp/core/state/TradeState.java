@@ -29,6 +29,7 @@ public final class TradeState {
         value.add("entryPrice", entry.get("entryPrice")); value.add("stopLossPrice", entry.get("stopOutPrice")); value.add("riskLevel", entry.get("stopOutPrice"));
         value.add("initialQuantity", entry.getAsJsonObject("submitEntryResult").get("totalQuantity")); value.addProperty("status", "Pending");
         value.add("isMarketOrder", entry.get("useMarketOrder")); value.add("submitEntryResult", entry.get("submitEntryResult").deepCopy()); value.add("plan", entry.get("basePlan").deepCopy()); value.add("sizeMultipler", entry.get("multiplier"));
+        if (entry.has("targetCommitment")) value.add("targetCommitment", entry.get("targetCommitment").deepCopy());
         double price = entry.get("entryPrice").getAsDouble(), stop = entry.get("stopOutPrice").getAsDouble(); value.addProperty("maxPullbackAllowed", Math.round((price + (isLong ? -1 : 1) * 0.75 * Math.abs(price - stop)) * 100) / 100.0); return value;
     }
     public TradeState(String date, double balance, long now, JsonObject restored) {
@@ -57,4 +58,17 @@ public final class TradeState {
         if (symbol(symbol).has("activeBasePlan")) { symbol(symbol).getAsJsonObject("activeBasePlan").addProperty("coreTarget", target); symbol(symbol).getAsJsonObject("activeBasePlan").addProperty("coreCount", count); }
     }
     public synchronized JsonObject snapshot() { return state.deepCopy(); }
+
+    public synchronized boolean targetLocked(String symbol, boolean isLong) {
+        return symbol(symbol).has(isLong ? "targetOverrideLong" : "targetOverrideShort");
+    }
+
+    public synchronized void targetOverride(String symbol, boolean isLong, String reason, long now) {
+        String key = isLong ? "targetOverrideLong" : "targetOverrideShort";
+        JsonObject value = symbol(symbol);
+        if (!value.has(key)) {
+            JsonObject override = new JsonObject(); override.addProperty("timestamp", now); value.add(key, override);
+        }
+        if (!reason.isBlank()) value.getAsJsonObject(key).addProperty("reason", reason.strip());
+    }
 }

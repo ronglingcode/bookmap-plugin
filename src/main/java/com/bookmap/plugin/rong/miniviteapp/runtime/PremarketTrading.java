@@ -197,7 +197,7 @@ public final class PremarketTrading implements AutoCloseable {
                     synchronized (this) { stopSymbols.add(symbol); }
                 }
                 if (fixedPrice > 0) { check(); post(symbol, limitOrder(symbol, quantity, fixedPrice, buy, closing)); }
-                else submit(symbol, quantity, buy, closing, operation.endsWith("now"), offset);
+                else submit(symbol, quantity, buy, closing, operation.endsWith("now"), offset, false);
                 finish(symbol);
             }
         } catch (Exception error) { failed(symbol, error); }
@@ -232,11 +232,11 @@ public final class PremarketTrading implements AutoCloseable {
             Integer stopDirection; synchronized (this) { stopDirection = stopExits.get(symbol); }
             require(stopDirection == null || net == 0 || (net > 0 ? 1 : -1) == stopDirection, "position direction changed; local stop exit stopped for broker review");
             if (net == 0) log.accept(symbol, "Premarket Flatten: broker position is flat; working orders canceled");
-            else submit(symbol, Math.abs(net), net < 0, true, true, offset);
+            else submit(symbol, Math.abs(net), net < 0, true, true, offset, true);
             finish(symbol);
         } catch (Exception error) { failed(symbol, error); }
     }
-    private void submit(String symbol, double quantity, boolean buy, boolean closing, boolean aggressive, double offset) throws Exception {
+    private void submit(String symbol, double quantity, boolean buy, boolean closing, boolean aggressive, double offset, boolean safetyClose) throws Exception {
         check(); JsonObject quote = quotes.apply(symbol);
         double bid = number(quote, "bid"), ask = number(quote, "ask");
         require(Double.isFinite(bid) && Double.isFinite(ask) && bid > 0 && ask >= bid, "live bid/ask unavailable");
@@ -246,6 +246,7 @@ public final class PremarketTrading implements AutoCloseable {
         if (aggressive) price = BigDecimal.valueOf(price).setScale(price >= 1 ? 2 : 4, buy ? RoundingMode.CEILING : RoundingMode.FLOOR).doubleValue();
         require(Double.isFinite(price) && price > 0, "invalid limit price");
         JsonObject payload = limitOrder(symbol, quantity, price, buy, closing);
+        if (safetyClose) payload.addProperty("targetSafetyClose", true);
         check();
         post(symbol, payload);
     }

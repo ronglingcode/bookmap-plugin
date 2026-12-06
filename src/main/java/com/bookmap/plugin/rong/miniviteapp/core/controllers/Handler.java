@@ -20,16 +20,14 @@ public final class Handler {
         requireExits(state); Models.require(state.splitPartials, "partial execution requires split protective orders");
         int index = indexForKey(state, key);
         ExitPair pair = state.pairs.get(index);
-        CoreTargetExitRules.check(state, pair, state.currentPrice, true);
-        Plan plan = new Plan("market_out_partial"); Broker.instantOutOneExitPair(plan, pair); return plan;
+        Plan plan = new Plan("market_out_partial"); closePartial(state, plan, pair); return plan;
     }
     public static Plan keyGPressedWithShift(Snapshot state) {
         requireExits(state); Models.require(state.splitPartials, "partial execution requires split protective orders");
         Plan plan = new Plan("market_out_half");
-        for (var pair : state.pairs.subList(0, (state.pairs.size() + 1) / 2)) {
-            CoreTargetExitRules.check(state, pair, state.currentPrice, true);
-            Broker.instantOutOneExitPair(plan, pair);
-        }
+        List<ExitPair> eligible = TargetCommitment.active(state) ? state.pairs.stream().filter(pair -> canClose(state, pair)).collect(java.util.stream.Collectors.toList()) : state.pairs;
+        for (var pair : eligible.subList(0, (eligible.size() + 1) / 2)) closePartial(state, plan, pair);
+        if (TargetCommitment.active(state)) plan.warnings.add("Target rule: skipped " + (state.pairs.size() - eligible.size()) + " partial(s)");
         return plan;
     }
     public static Plan marketOutPartials(Snapshot state, int count) {
@@ -37,10 +35,10 @@ public final class Handler {
         Models.require(count > 0, "invalid exit partial count");
         Plan plan = new Plan("market_out_partial");
         List<ExitPair> remaining = new java.util.ArrayList<>(state.pairs);
+        if (TargetCommitment.active(state)) remaining.removeIf(pair -> !canClose(state, pair));
         for (int i = 0; i < count && !remaining.isEmpty(); i++) {
             ExitPair pair = remaining.remove(ExitPairSelection.getFirstSmallestQuantityExitPairIndex(remaining));
-            CoreTargetExitRules.check(state, pair, state.currentPrice, true);
-            Broker.instantOutOneExitPair(plan, pair);
+            closePartial(state, plan, pair);
         }
         return plan;
     }
@@ -73,10 +71,27 @@ public final class Handler {
         requireExits(state); boolean stop = isStopLeg(state, price);
         Models.require(state.splitPartials || stop, "target adjustment requires split protective orders");
         Plan plan = new Plan("adjust_batch_exits");
-        List<ExitPair> pairs = key.equals("KeyT") ? state.pairs : state.pairs.subList(0, (state.pairs.size() + 1) / 2);
+        List<ExitPair> eligible = state.pairs;
+        if (TargetCommitment.active(state)) {
+            double submitted = adjustmentPrice(state, price, stop);
+            var action = stop ? TargetPartials.Action.MOVE_STOP : TargetPartials.Action.MOVE_TARGET;
+            eligible = state.pairs.stream().filter(pair -> pair.stop != null && pair.limit != null
+                    && Models.positive(submitted) && TargetCommitment.allows(state, pair, submitted, action)).collect(java.util.stream.Collectors.toList());
+            plan.warnings.add("Target rule: skipped " + (state.pairs.size() - eligible.size()) + " partial(s)");
+        }
+        List<ExitPair> pairs = key.equals("KeyT") ? eligible : eligible.subList(0, (eligible.size() + 1) / 2);
         adjust(state, plan, pairs, price, stop); return plan;
     }
     private static void adjust(Snapshot state, Plan plan, List<ExitPair> pairs, double inputPrice, boolean stop) {
+        if (TargetCommitment.active(state)) {
+            double submitted = adjustmentPrice(state, inputPrice, stop);
+            var action = stop ? TargetPartials.Action.MOVE_STOP : TargetPartials.Action.MOVE_TARGET;
+            for (var pair : pairs) {
+                Models.require(Models.positive(submitted) && TargetCommitment.allows(state, pair, submitted, action), "Target commitment blocks this adjustment");
+                Broker.replaceExitPairWithNewPrice(plan, pair, submitted, stop);
+            }
+            return;
+        }
         double price = Math.round(inputPrice * 100) / 100.0; // Helper.roundPrice for equities
         // The TS handlers check the proposed price and OrderFlow checks the clamped price again.
         for (var pair : pairs) checkAdjustment(state, pair, price, stop);
@@ -85,6 +100,27 @@ public final class Handler {
             checkAdjustment(state, pair, price, stop);
             Broker.replaceExitPairWithNewPrice(plan, pair, price, stop);
         }
+    }
+
+    private static double adjustmentPrice(Snapshot state, double price, boolean stop) {
+        double rounded = Math.round(price * 100) / 100.0;
+        return !stop ? rounded : state.netQuantity > 0 ? Math.min(rounded, Math.floor(state.bid * 100) / 100) : Math.max(rounded, Math.ceil(state.ask * 100) / 100);
+    }
+
+    private static boolean canClose(Snapshot state, ExitPair pair) {
+        double executable = state.netQuantity > 0 ? state.bid : state.ask;
+        return TargetCommitment.allows(state, pair, executable, TargetPartials.Action.TAKE_PROFIT);
+    }
+
+    private static void closePartial(Snapshot state, Plan plan, ExitPair pair) {
+        if (TargetCommitment.reserved(state, pair)) {
+            Models.require(canClose(state, pair), "Target commitment blocks this exit");
+            double threshold = TargetCommitment.rule(state, pair).get("threshold").getAsDouble();
+            Broker.replaceExitPairWithNewPrice(plan, pair, threshold, false);
+            return;
+        }
+        if (!TargetCommitment.active(state)) CoreTargetExitRules.check(state, pair, state.currentPrice, true);
+        Broker.instantOutOneExitPair(plan, pair);
     }
     private static void checkAdjustment(Snapshot state, ExitPair pair, double price, boolean stop) {
         Order leg = stop ? pair.stop : pair.limit;

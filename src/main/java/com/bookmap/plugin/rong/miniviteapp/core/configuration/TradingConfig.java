@@ -1,6 +1,7 @@
 package com.bookmap.plugin.rong.miniviteapp.core.configuration;
 
 import com.google.gson.*;
+import com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetPartials;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,7 +58,6 @@ public final class TradingConfig {
     };
     public static String validateTradingPlan(JsonObject plan) {
         String symbol = string(plan, "symbol");
-        if (!plan.has("corePlan") || !plan.get("corePlan").isJsonPrimitive() || !plan.get("corePlan").getAsJsonPrimitive().isString() || string(plan, "corePlan").trim().length() <= 50) return symbol + " core plan must contain more than 50 characters";
         if (!truthy(object(object(plan, "analysis"), "gap").get("pdc"))) return symbol + " missing gap pdc";
         JsonObject atr = object(plan, "atr"); if (!Double.isFinite(number(atr, "average")) || !(number(atr, "average") > 0)) return symbol + " missing atr";
         for (String side : new String[]{"long", "short"}) {
@@ -68,13 +68,8 @@ public final class TradingConfig {
                 if (!error.isEmpty()) return symbol + " " + side + " entryAreas " + error;
             }
             if (falseValue(direction.get("enabled"))) continue;
-            if (!direction.has("finalTargets") || !direction.get("finalTargets").isJsonArray() || direction.getAsJsonArray("finalTargets").size() < 2) return symbol + " need at least 2 final targets";
-            JsonArray targets = direction.getAsJsonArray("finalTargets");
-            for (int index = 0; index < targets.size(); index++) {
-                JsonObject value = targets.get(index).getAsJsonObject(); if (!truthy(value.get("partialCount"))) return symbol + " missing partial count for final target[" + index + "]";
-                if (!truthy(value.get("text"))) return symbol + " missing text for final target[" + index + "]";
-                if (!truthy(value.get("rrr")) && !truthy(value.get("level")) && !truthy(value.get("atr"))) return symbol + " missing atr,rrr,level for final target[" + index + "]";
-            }
+            String targetError = TargetPartials.validationError(direction.get("finalTargets"));
+            if (!targetError.isEmpty()) return symbol + " " + side + " " + targetError;
             boolean hasTradebook = plan.has("rangeBoundReversalPlan");
             for (String[] reasons : REASONS) if (direction.has(reasons[0])) {
                 String name = reasons[0];

@@ -54,6 +54,7 @@ public final class TradingRuntime implements AutoCloseable {
     private final IsolatedEvents events;
     private final MiniViteApp execution;
     private final PremarketTrading premarket;
+    private final Set<String> targetCancellationAttempts = new HashSet<>();
     private volatile BooleanSupplier premarketEnabled = () -> false;
     private volatile java.util.function.Function<String, JsonObject> premarketQuotes = symbol -> new JsonObject();
     private boolean planStateLoaded;
@@ -110,7 +111,6 @@ public final class TradingRuntime implements AutoCloseable {
         stateWriter = new CoalescingStateWriter(work.persistence, scheduler, firestore::setTradingState, error -> failure("", "State persistence; retry pending", error));
         massiveKey = string(object(sections, "massive"), "apiKey"); massive = new com.bookmap.plugin.rong.miniviteapp.libraries.massive.Api(http, () -> massiveKey);
         market = new MarketLoader(massive, executor, now);
-        if (object(sections, "tradingPolicy").has("coreTargetEnabled")) policy.addProperty("coreTargetEnabled", bool(object(sections, "tradingPolicy"), "coreTargetEnabled"));
         execution = new MiniViteApp(new Api(authenticatedReads, this.events::detail), (connection, message) -> executionEvent(message), this.events, String::trim);
         execution.requireSelectedStop(selectedStop);
         Api ordersApi = new Api(authenticatedReads, this.events::detail);
@@ -143,6 +143,23 @@ public final class TradingRuntime implements AutoCloseable {
                 return premarketRead(() -> {
                     String hash = accountHash(), token = oauth.accessToken(false);
                     requirePremarketMutation(true);
+                    String instruction = com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetCommitment.instruction(order);
+                    String symbol = string(object(array(order, "orderLegCollection").get(0).getAsJsonObject(), "instrument"), "symbol");
+                    if (Set.of("BUY", "SELL_SHORT").contains(instruction)) requireTargetEntry(symbol, instruction.equals("BUY"));
+                    synchronized (lock) {
+                        double net = number(object(object(account, "positions"), symbol), "netQuantity");
+                        boolean opens = Set.of("BUY", "SELL_SHORT").contains(instruction);
+                        boolean isLong = instruction.equals("BUY");
+                        JsonObject plan = selectedPlan(symbol);
+                        if (opens && (net == 0 || (net > 0) != isLong) && !array(object(plan, isLong ? "long" : "short"), "finalTargets").isEmpty())
+                            throw new IllegalArgumentException("Use a regular-session bracket entry for reserved targets");
+                        if (net != 0 && !Set.of("BUY", "SELL_SHORT").contains(instruction) && !bool(order, "targetSafetyClose")) {
+                            JsonObject capture = state == null ? new JsonObject() : object(state.direction(symbol, net > 0), "targetCommitment");
+                            if (capture.size() > 0 && !state.targetLocked(symbol, net > 0))
+                                throw new IllegalArgumentException("Use Target Override before a premarket discretionary close of reserved shares");
+                        }
+                    }
+                    order.remove("targetSafetyClose");
                     var result = ordersApi.mutate(hash, token, new com.bookmap.plugin.rong.miniviteapp.models.Models.Request("POST", null, order));
                     requireAccepted(result); return result.newOrderId;
                 });
@@ -150,6 +167,14 @@ public final class TradingRuntime implements AutoCloseable {
         }, work.broker, scheduler, now, () -> !stopped && premarketEnabled.getAsBoolean(),
                 symbol -> premarketQuotes.apply(symbol), this.events::log, this::refreshAccountWithFollowups);
         execution.enableRecovery(this::prepareExecution, now);
+        execution.setOpeningGuard(this::requireTargetEntry);
+    }
+
+    private void requireTargetEntry(String symbol, boolean isLong) {
+        synchronized (lock) {
+            if (state != null && state.targetLocked(symbol, isLong))
+                throw new IllegalArgumentException("Target Override blocks new " + (isLong ? "long" : "short") + " exposure today");
+        }
     }
     private void prepareExecution(JsonObject action) throws Exception {
         if (stopped) throw new IllegalStateException("Native runtime stopped");
@@ -195,6 +220,7 @@ public final class TradingRuntime implements AutoCloseable {
             ledger = TradeLedger.projectTradeLedger(object(projected, "executions"), number(policy, "dailyMaxLoss"));
         }
         execution.observeBrokerOrders(orders);
+        cancelLateTargetEntries(projected, date);
         if (MarketClock.isExtendedTradingTime(now.getAsLong())) {
             observe("Premarket order observation", () -> premarket.observeOrders(orders));
             if (premarketEnabled.getAsBoolean())
@@ -557,6 +583,7 @@ public final class TradingRuntime implements AutoCloseable {
             input.getAsJsonObject("entryContext").addProperty("startupBlockReason", reason);
             }
             input.getAsJsonObject("entryContext").addProperty("bookmapAccountReadStartedAt", accountReadStartedAt);
+            addTargetInputs(symbol, plan, input);
         }
         var capProvider = entrySizeCapProvider;
         if (capProvider != null) {
@@ -568,6 +595,26 @@ public final class TradingRuntime implements AutoCloseable {
             input.getAsJsonObject("entryContext").add("bookmapSizeCap", cap);
         }
         JsonObject update = message("execution_state"); JsonArray symbols = new JsonArray(); symbols.add(input); update.add("symbols", symbols); execution.receive(this, update);
+    }
+    private void addTargetInputs(String symbol, JsonObject plan, JsonObject input) {
+        JsonObject context = input.getAsJsonObject("entryContext");
+        context.addProperty("longTargetLockout", state.targetLocked(symbol, true));
+        context.addProperty("shortTargetLockout", state.targetLocked(symbol, false));
+        if (plan != null) for (String direction : new String[]{"long", "short"})
+            context.add(direction + "TargetRows", array(object(plan, direction), "finalTargets").deepCopy());
+        double net = number(input, "netQuantity");
+        if (net != 0 && !state.targetLocked(symbol, net > 0)) {
+            JsonObject capture = object(state.direction(symbol, net > 0), "targetCommitment");
+            if (capture.size() > 0) {
+                JsonObject targetPolicy = com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetCommitment.project(capture, array(account, "rawOrders"), array(input, "pairs"));
+                if (targetPolicy.has("origins") && !targetPolicy.get("origins").equals(capture.get("origins"))) {
+                    capture.add("origins", targetPolicy.get("origins").deepCopy()); capture.addProperty("originsComplete", true);
+                    persistState();
+                }
+                context.add("targetPolicy", targetPolicy);
+            }
+        }
+        input.addProperty("coreRuleEnabled", false);
     }
     private JsonObject exitInputs(String symbol) {
         JsonObject result = message("exit_inputs"), position = object(object(account, "positions"), symbol); boolean isLong = number(position, "netQuantity") > 0; JsonObject active = state.direction(symbol, isLong);
@@ -582,9 +629,16 @@ public final class TradingRuntime implements AutoCloseable {
             JsonObject prices = loaded.metrics(); context.addProperty("lowOfDay", number(prices, "lowOfDay")); context.addProperty("highOfDay", number(prices, "highOfDay"));
         }
         result.add("entryContext", context);
-        result.add("entries", array(object(account, "entryOrders"), symbol).deepCopy()); JsonArray pairs = com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.sortedExitPairs(array(object(account, "exitPairs"), symbol)); int index = 0; for (JsonElement item : pairs) item.getAsJsonObject().addProperty("originalPartial", Math.max(0, number(policy, "batchCount") - pairs.size()) + ++index); result.add("pairs", pairs); return result;
+        result.add("entries", array(object(account, "entryOrders"), symbol).deepCopy()); JsonArray pairs = com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.sortedExitPairs(array(object(account, "exitPairs"), symbol)); int index = 0; for (JsonElement item : pairs) item.getAsJsonObject().addProperty("originalPartial", Math.max(0, number(policy, "batchCount") - pairs.size()) + ++index); result.add("pairs", pairs); addTargetInputs(symbol, selectedPlan(symbol), result); return result;
     }
     public boolean dispatch(JsonObject action) {
+        String overrideType = string(action, "type"), overrideKey = string(action, "keyCode");
+        if (overrideType.equals("target_override") || overrideType.equals("target_override_reason") || overrideKey.equals("KeyU")) {
+            String symbol = string(action, "symbol");
+            try { overrideTargets(symbol, string(action, "reason"), overrideType.equals("target_override_reason"), bool(action, "isLong")); }
+            catch (RuntimeException error) { failure(symbol, "Target Override", error); }
+            return true;
+        }
         if (premarket.dispatch(action)) return true;
         if (premarket.chartDigit(action)) return true;
         if (stopped) return false; String symbol = string(action, "symbol").trim(), type = string(action, "type"), key = string(action, "keyCode"); if (key.isEmpty()) key = string(action, "key_code");
@@ -608,8 +662,7 @@ public final class TradingRuntime implements AutoCloseable {
                 events.log(symbol, "Manual account refresh requested");
                 refreshAccountWithFollowups(); return true;
             }
-            if (type.equals("core_plan_update")) { for (String field : new String[]{"coreTarget", "coreCount"}) if (!action.has(field) || !action.get(field).isJsonPrimitive() || !action.getAsJsonPrimitive(field).isNumber() || !Double.isFinite(action.get(field).getAsDouble())) throw new IllegalArgumentException("Invalid core plan input: " + field); synchronized (lock) { if (!bool(policy, "coreTargetEnabled") || state == null || number(object(object(account, "positions"), symbol), "netQuantity") == 0) throw new IllegalArgumentException("No active core plan"); boolean isLong = number(object(object(account, "positions"), symbol), "netQuantity") > 0; state.updateCorePlan(symbol, isLong, Math.round(number(action, "coreTarget") * 100) / 100.0, number(action, "coreCount")); }
-                persistState(); JsonObject view = view(symbol, "command_state"); view.addProperty("requestId", string(action, "requestId")); view.addProperty("updateStatus", "success"); events.message(view); return true; }
+            if (type.equals("core_plan_update")) throw new IllegalArgumentException("Use finalTargets and Target Override");
             if (key.equals("KeyZ")) { selectedStop.select(symbol, number(action, "price")); return true; }
             if (type.equals("manual_inputs") || key.equals("Space")) {
                 synchronized (lock) { JsonObject value = manual.computeIfAbsent(symbol, stock -> new JsonObject());
@@ -621,9 +674,66 @@ public final class TradingRuntime implements AutoCloseable {
             if (key.equals("KeyC")) {
                 selectedStop.clear();
             }
+            if (key.equals("KeyF")) {
+                boolean changed = false;
+                synchronized (lock) {
+                    double net = number(object(object(account, "positions"), symbol), "netQuantity");
+                    JsonObject capture = state == null ? new JsonObject() : object(state.direction(symbol, net > 0), "targetCommitment");
+                    JsonObject status = com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetCommitment.project(capture,
+                            array(account, "rawOrders"), array(object(account, "exitPairs"), symbol));
+                    if (state != null && net != 0 && !state.targetLocked(symbol, net > 0) && bool(status, "active")) {
+                        state.targetOverride(symbol, net > 0, "Manual flatten", now.getAsLong()); changed = true;
+                    }
+                }
+                if (changed) persistState();
+            }
             if (!string(action, "retest_warning").isEmpty()) events.notify(symbol, string(action, "retest_warning"));
             return execution.route(action);
         } catch (RuntimeException error) { failure(symbol, "Native command", error); if (type.equals("core_plan_update")) { JsonObject view = view(symbol, "command_state"); view.addProperty("requestId", string(action, "requestId")); view.addProperty("updateStatus", "error"); view.addProperty("error", error.getMessage()); events.message(view); } return true; }
+    }
+
+    private void overrideTargets(String symbol, String reason, boolean reasonOnly, boolean reasonSide) {
+        boolean isLong;
+        synchronized (lock) {
+            if (stopped || state == null || account == null) throw new IllegalArgumentException("Account unavailable");
+            double net = number(object(object(account, "positions"), symbol), "netQuantity");
+            isLong = reasonOnly ? reasonSide : net > 0;
+            if (reasonOnly ? !state.targetLocked(symbol, isLong) : net == 0) throw new IllegalArgumentException("No trade to override");
+            state.targetOverride(symbol, isLong, reason, now.getAsLong());
+            if (!reasonOnly) for (JsonElement item : array(object(account, "entryOrders"), symbol)) {
+                JsonObject order = item.getAsJsonObject();
+                if (bool(order, "isBuy") == isLong) targetCancellationAttempts.add(MarketClock.marketTime(now.getAsLong()).date + ":" + string(order, "orderID"));
+            }
+        }
+        persistState();
+        if (reasonOnly) {
+            events.log(symbol, "Target Override reason (" + (isLong ? "long" : "short") + "): " + reason.strip());
+            return;
+        }
+        publishInputs(symbol);
+        queueTargetCancellation(symbol, isLong);
+        events.log(symbol, "Target Override: exits unlocked; new " + (isLong ? "long" : "short") + " orders blocked for the Eastern trading day" + (reason.isBlank() ? "" : " · " + reason));
+    }
+
+    private void queueTargetCancellation(String symbol, boolean isLong) {
+        JsonObject cancel = message("hotkey"); cancel.addProperty("symbol", symbol);
+        cancel.addProperty("keyCode", isLong ? "CancelTargetLong" : "CancelTargetShort");
+        execution.route(cancel);
+    }
+
+    private void cancelLateTargetEntries(JsonObject observed, String date) {
+        Map<String, Set<Boolean>> late = new HashMap<>();
+        synchronized (lock) {
+            if (state == null || stopped) return;
+            targetCancellationAttempts.removeIf(key -> !key.startsWith(date + ":"));
+            for (var entry : object(observed, "entryOrders").entrySet()) for (JsonElement item : entry.getValue().getAsJsonArray()) {
+                String symbol = entry.getKey(); JsonObject order = item.getAsJsonObject(); boolean isLong = bool(order, "isBuy");
+                String id = string(order, "orderID");
+                if (!id.isEmpty() && state.targetLocked(symbol, isLong) && targetCancellationAttempts.add(date + ":" + id))
+                    late.computeIfAbsent(symbol, ignored -> new HashSet<>()).add(isLong);
+            }
+        }
+        late.forEach((symbol, directions) -> directions.forEach(isLong -> queueTargetCancellation(symbol, isLong)));
     }
     public JsonObject manualInputs(String symbol) { synchronized (lock) { return manual.getOrDefault(symbol, new JsonObject()).deepCopy(); } }
     /** On-demand journaling read; never replace or lock the live account cache during I/O. */
@@ -661,6 +771,22 @@ public final class TradingRuntime implements AutoCloseable {
             boolean changed; synchronized (lock) { JsonObject plan = config == null ? null : selectedPlan(symbol); changed = state != null && state.acceptEntry(symbol, object(result, "entry"), object(plan, "atr"), now.getAsLong()); }
             if (changed) persistState();
         }
+        if (string(result, "type").equals("execution_result")) {
+            boolean changed = false;
+            synchronized (lock) {
+                boolean isLong = number(object(object(account, "positions"), symbol), "netQuantity") > 0;
+                JsonObject capture = state == null ? new JsonObject() : object(state.direction(symbol, isLong), "targetCommitment");
+                if (capture.size() > 0) for (JsonElement item : array(result, "results")) {
+                    JsonObject receipt = item.getAsJsonObject();
+                    String oldId = string(receipt, "orderId"), newId = string(receipt, "newOrderId");
+                    if (!oldId.isEmpty() && !newId.isEmpty() && string(receipt, "method").equals("PUT") && string(receipt, "outcome").equals("accepted")) {
+                        if (!capture.has("replacements")) capture.add("replacements", new JsonObject());
+                        capture.getAsJsonObject("replacements").addProperty(oldId, newId); changed = true;
+                    }
+                }
+            }
+            if (changed) persistState();
+        }
         events.message(result.deepCopy());
         if (string(result, "type").equals("execution_result")) {
             observe("Execution input publication", () -> publishInputs(symbol));
@@ -680,7 +806,7 @@ public final class TradingRuntime implements AutoCloseable {
         if (changed) persistState(); notices.forEach(value -> events.notify(value[0], value[1]));
     }
     private void accountNotifications() {
-        List<String[]> notices = new ArrayList<>(); List<JsonObject> coreReminders = new ArrayList<>(); boolean changed = false;
+        List<String[]> notices = new ArrayList<>();
         synchronized (lock) { if (stopped || state == null || account == null) return;
             Set<String> symbols = new HashSet<>(config.symbols); symbols.addAll(object(account, "positions").keySet());
             for (String symbol : symbols) {
@@ -693,14 +819,9 @@ public final class TradingRuntime implements AutoCloseable {
                 if (unitRisk <= 0 && (net != 0 || pending != 0)) notices.add(new String[]{symbol, "Risk in R unavailable: configured dollar value of 1R invalid"});
                 if (unitRisk > 0 && Double.isFinite(risk) && risk / unitRisk > 1.2) notices.add(new String[]{symbol, "Estimated position risk from cached account exceeds 1.2 R: " + PositionRisk.formatR(risk / unitRisk)});
                 if (unitRisk > 0 && Double.isFinite(pending) && pending / unitRisk > 1.2) notices.add(new String[]{symbol, "Estimated pending entry risk from cached account exceeds 1.2 R: " + PositionRisk.formatR(pending / unitRisk)});
-                JsonObject active = state.direction(symbol, net > 0); if (net != 0 && bool(policy, "coreTargetEnabled") && bool(active, "hasValue") && !bool(active, "coreTargetReminderShown")) {
-                    JsonObject view = view(symbol, "command_state"); for (JsonObject projected : com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.project(view)) if (string(projected, "type").equals("core_plan_config") && number(projected, "partialsTaken") >= 3) {
-                        active.addProperty("coreTargetReminderShown", true); changed = true; view.addProperty("reminderRequested", true); coreReminders.add(view); notices.add(new String[]{symbol, "Cached exit-pair count indicates at least three partials taken; review the core target plan"});
-                    }
-                }
             }
         }
-        if (changed) persistState(); coreReminders.forEach(events::message); notices.forEach(value -> events.notify(value[0], value[1]));
+        notices.forEach(value -> events.notify(value[0], value[1]));
     }
     private void priceNotifications(String symbol) {
         var loaded = market.getState(symbol); if (loaded == null) return; JsonObject prices = loaded.snapshot(); List<String> notices = new ArrayList<>(); boolean persist = false; long time = now.getAsLong();
