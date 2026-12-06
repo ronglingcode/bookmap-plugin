@@ -80,7 +80,7 @@ public final class EntryHandler {
         if (allowExposure) {
             ruleContext = context.deepCopy();
             ruleContext.addProperty("liquidityScale", Models.number(context, "liquidityScale")
-                    * ExtendedEntryRules.nextEntryMultiplier(state, isLong, entry));
+                    * ExtendedEntryRules.nextEntryMultiplier(state, isLong));
         }
         double multiplier = EntryRulesChecker.checkBasicGlobalEntryRules(ruleContext) * methodMultiplier;
         int count = EntrySizing.RISK_PARTIALS;

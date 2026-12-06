@@ -170,7 +170,6 @@ class TradingRuntimeTest {
         JsonObject config = null, saved = null;
         for (JsonElement item : fixtures) { JsonObject f = item.getAsJsonObject(); if (f.get("name").getAsString().equals("stock selections config")) config = f.getAsJsonArray("args").get(0).getAsJsonObject(); if (f.get("name").getAsString().equals("new state and accepted entry")) saved = f.getAsJsonObject("result"); }
         final JsonObject configData = config.deepCopy(), savedState = saved;
-        configData.getAsJsonArray("plans").get(0).getAsJsonObject().getAsJsonObject("long").addProperty("firstTargetToAdd", "-1");
         configData.getAsJsonArray("plans").get(0).getAsJsonObject().getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":9,\"high\":100}]"));
         AtomicLong now = new AtomicLong(Instant.parse("2026-10-01T13:32:00Z").toEpochMilli()); AtomicInteger refreshes = new AtomicInteger(), accountReads = new AtomicInteger(), writes = new AtomicInteger(), mutations = new AtomicInteger(), audits = new AtomicInteger();
         AtomicBoolean limited = new AtomicBoolean(); AtomicReference<String> positionData = new AtomicReference<>("[]"), orderData = new AtomicReference<>("[]");

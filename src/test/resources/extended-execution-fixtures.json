@@ -160,9 +160,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -436,9 +433,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -713,9 +707,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -990,9 +981,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -1299,9 +1287,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -1579,9 +1564,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -1789,9 +1771,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -2065,9 +2044,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -2275,9 +2251,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -2485,9 +2458,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -2704,9 +2674,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -2914,9 +2881,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -3055,9 +3019,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -3330,9 +3291,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -4062,9 +4020,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -4802,9 +4757,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -5039,9 +4991,6 @@
         "crosshairPrice": 10,
         "allowAddIfBelow": 1000,
         "maxRiskMultipleWithExistingPosition": 1.2,
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {
@@ -5181,9 +5130,6 @@
           "coreTarget": 12,
           "coreCount": 3
         },
-        "addTargetLong": 20,
-        "addTargetShort": 1,
-        "isGappedUp": true,
         "premarketHigh": 11,
         "premarketLow": 9,
         "longState": {

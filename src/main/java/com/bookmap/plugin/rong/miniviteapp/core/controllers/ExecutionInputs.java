@@ -43,11 +43,6 @@ public final class ExecutionInputs {
         result.addProperty("addCount", TradeLedger.addedPartialStack(openTrade, number(saved, "initialQuantity")).size()); result.add("tradebookID", object(saved, "submitEntryResult").get("tradeBookID"));
         result.addProperty("stopTightenPhase", saved.has("stopTightenPhase") ? saved.get("stopTightenPhase").getAsString() : "idle"); return result;
     }
-    private static double reference(JsonObject value, JsonObject market) {
-        if (!value.has("firstTargetToAdd") || value.get("firstTargetToAdd").isJsonNull()) return 0;
-        String target = value.get("firstTargetToAdd").getAsString(); if (target.equals("vwap") || target.equals("premarketHigh") || target.equals("premarketLow")) return number(market, target);
-        return number(value, "firstTargetToAdd");
-    }
     public static JsonObject create(String symbol, JsonObject plan, JsonObject market, JsonObject quote, JsonObject account, JsonObject ledger,
             TradeState state, JsonArray watchlist, JsonObject markets, JsonObject manual, long now, long revision, JsonObject policy) {
         JsonObject position = object(object(account, "positions"), symbol); double net = number(position, "netQuantity"); boolean isLong = net > 0;
@@ -82,7 +77,7 @@ public final class ExecutionInputs {
         context.addProperty("reloadIsLong", reloadIsLong(symbol, net, account, trades));
         double lastExit = 0; for (int index = trades.size() - 1; index >= 0; index--) { JsonArray exits = array(trades.get(index).getAsJsonObject(), "exits"); if (exits.size() > 0) { lastExit = number(exits.get(exits.size() - 1).getAsJsonObject(), "quantity"); break; } } context.addProperty("lastExitSize", lastExit);
         context.add("longState", direction(symbol, true, state, openTrade, policy)); context.add("shortState", direction(symbol, false, state, openTrade, policy));
-        if (state.symbol(symbol).has("activeBasePlan")) context.add("activeBasePlan", state.symbol(symbol).get("activeBasePlan").deepCopy()); context.addProperty("isGappedUp", number(market, "openPrice") > number(object(analysis, "gap"), "pdc"));
-        context.addProperty("addTargetLong", reference(object(plan, "long"), market)); context.addProperty("addTargetShort", reference(object(plan, "short"), market)); result.add("entryContext", context); return result;
+        if (state.symbol(symbol).has("activeBasePlan")) context.add("activeBasePlan", state.symbol(symbol).get("activeBasePlan").deepCopy());
+        result.add("entryContext", context); return result;
     }
 }

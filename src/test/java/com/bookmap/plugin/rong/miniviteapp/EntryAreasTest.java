@@ -77,7 +77,7 @@ class EntryAreasTest {
     @Test void gapSetupsDoNotRequireLegacySupportResistanceBounds() {
         for (JsonElement item : fixtures("/state-fixtures.json")) {
             JsonObject fixture = item.getAsJsonObject();
-            if (!fixture.get("name").getAsString().equals("valid plan with live add target before history loads")) continue;
+            if (!fixture.get("name").getAsString().equals("valid plan without an add-price threshold")) continue;
             JsonObject plan = fixture.getAsJsonArray("args").get(0).getAsJsonObject().deepCopy();
             plan.getAsJsonObject("long").getAsJsonObject("gapAndGoPlan").remove("support");
             plan.getAsJsonObject("long").add("entryAreas", JsonParser.parseString("[{\"low\":20,\"high\":21}]"));
@@ -97,13 +97,13 @@ class EntryAreasTest {
     @Test void rangeReversalUsesDirectionAreasWithoutSupportResistanceOrDisabledEntries() {
         for (JsonElement item : fixtures("/state-fixtures.json")) {
             JsonObject fixture = item.getAsJsonObject();
-            if (!fixture.get("name").getAsString().equals("valid plan with live add target before history loads")) continue;
+            if (!fixture.get("name").getAsString().equals("valid plan without an add-price threshold")) continue;
             JsonObject plan = fixture.getAsJsonArray("args").get(0).getAsJsonObject().deepCopy();
             JsonObject longPlan = plan.getAsJsonObject("long"), shortPlan = plan.getAsJsonObject("short");
             JsonObject range = longPlan.getAsJsonObject("gapAndGoPlan").deepCopy();
             longPlan.remove("gapAndGoPlan"); plan.add("rangeBoundReversalPlan", range);
             longPlan.add("entryAreas", JsonParser.parseString("[{\"low\":20,\"high\":21}]"));
-            shortPlan.addProperty("enabled", true); shortPlan.addProperty("firstTargetToAdd", "vwap");
+            shortPlan.addProperty("enabled", true);
             shortPlan.add("finalTargets", longPlan.get("finalTargets").deepCopy());
             shortPlan.add("entryAreas", JsonParser.parseString("[{\"low\":30,\"high\":31}]"));
             assertEquals("", TradingConfig.validateTradingPlan(plan));

@@ -23,17 +23,9 @@ public final class ExtendedEntryRules {
         return risk;
     }
 
-    public static double nextEntryMultiplier(Snapshot state, boolean isLong, double entryPrice) {
+    public static double nextEntryMultiplier(Snapshot state, boolean isLong) {
         if (state.netQuantity == 0 || (state.netQuantity > 0) != isLong) return 1;
         JsonObject context = state.entryContext;
-        double threshold = Models.number(context, isLong ? "addTargetLong" : "addTargetShort");
-        if (threshold < 0) {
-            boolean gapUp = Models.bool(context, "isGappedUp");
-            threshold = Models.number(context, isLong ? (gapUp ? "premarketHigh" : "vwap")
-                    : (gapUp ? "vwap" : "premarketLow"));
-        }
-        Models.require(Double.isFinite(threshold), "heavier-position threshold unavailable");
-        if (isLong ? entryPrice >= threshold : entryPrice <= threshold) return 1;
         double riskDollars = Models.number(context, "riskDollars");
         double cap = Models.number(context, "maxRiskMultipleWithExistingPosition");
         Models.require(Models.positive(riskDollars) && Models.positive(cap), "existing-position sizing inputs unavailable");

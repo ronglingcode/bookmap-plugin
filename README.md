@@ -262,3 +262,7 @@ start with an internal default of ten partials. Entry controls and existing risk
 sizing rules may adjust the count; the actual count is recorded under the captured
 trade plan's `planConfigs.sizingCount`. Reloads, exits, replacements, and Swap
 continue to use that captured count. Legacy daily count overrides are ignored.
+
+`firstTargetToAdd` is removed. Same-direction entries use the remaining
+existing-position risk budget; reaching a price level no longer bypasses that
+risk limit. Entry areas and the other entry/risk checks still apply.
