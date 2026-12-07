@@ -66,6 +66,8 @@ public class TradeButtonWindow {
     private static final Color WAITING_SHORT_TRADEBOOK_BUTTON_COLOR = new Color(139, 92, 92);
     private static final Color TRADEBOOK_BUTTON_TEXT_COLOR = Color.WHITE;
     private static final Color HOTKEY_BUTTON_HOVER_COLOR = new Color(222, 235, 255);
+    private static final Color ENTRY_LOCKOUT_BUTTON_COLOR = new Color(170, 35, 35);
+    private static final Color ENTRY_LOCKOUT_BUTTON_HOVER_COLOR = new Color(195, 45, 45);
     private static final Color MODE_BREAKOUT_BACKGROUND = new Color(38, 139, 88);
     private static final Color MODE_MARKET_BACKGROUND = new Color(190, 121, 28);
     private static final Color MODE_TEXT_COLOR = Color.WHITE;
@@ -499,6 +501,10 @@ public class TradeButtonWindow {
         hotkeyPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
         hotkeyPanel.add(createHotkeyButton("Cancel Entry", "cancel", "KeyC"));
         hotkeyPanel.add(createHotkeyButton("Flatten", "flatten", "KeyF"));
+        JButton flattenEligible = createHotkeyButton("Flatten Eligible", "flatten_eligible", "FlattenEligible");
+        flattenEligible.setToolTipText("Close all partials allowed by the exit rules; keep protected core partials without locking future entries");
+        hotkeyPanel.add(flattenEligible);
+        hotkeyPanel.add(new JLabel());
         hotkeyPanel.add(createHotkeyButton("Add Partial 1", "add_partial", "KeyA", true));
         hotkeyPanel.add(createHotkeyButton("Add Partial 2", "add_2_partials", "KeyA", true));
         hotkeyPanel.add(createHotkeyButton("Market Out 1", "market_out_1_partial", "KeyM"));
@@ -570,7 +576,15 @@ public class TradeButtonWindow {
         JButton button = new JButton("Market Out Half".equals(label)
                 ? "<html><center>Market Out<br>Half</center></html>" : label);
         button.getAccessibleContext().setAccessibleName(label);
-        applyHotkeyButtonStyle(button);
+        boolean locksFutureEntries = keyCode.equals("KeyF") || keyCode.equals("KeyU");
+        applyHotkeyButtonStyle(button, locksFutureEntries);
+        if (locksFutureEntries) {
+            String warning = keyCode.equals("KeyF")
+                    ? "Flattening a trade with active target commitments blocks new entries for this symbol and direction for the rest of the Eastern trading day"
+                    : "Release target protection and block new entries for this symbol and direction for the rest of the Eastern trading day";
+            button.setToolTipText(warning);
+            button.getAccessibleContext().setAccessibleDescription(warning);
+        }
         button.addActionListener(e -> sendHotkeyButtonMessage(id, label, keyCode, shiftKey));
         ButtonGestureTrace.attach(button, label, this::recordButtonGesture);
         return button;
@@ -802,8 +816,19 @@ public class TradeButtonWindow {
     }
 
     private void applyHotkeyButtonStyle(JButton button) {
+        applyHotkeyButtonStyle(button, false);
+    }
+
+    private void applyHotkeyButtonStyle(JButton button, boolean locksFutureEntries) {
         button.setMargin(new Insets(2, 4, 2, 4));
-        applyButtonHoverStyle(button, button.getBackground(), HOTKEY_BUTTON_HOVER_COLOR);
+        if (locksFutureEntries) {
+            button.setForeground(Color.WHITE);
+            button.setFont(button.getFont().deriveFont(Font.BOLD));
+            button.setBorderPainted(false);
+            applyButtonHoverStyle(button, ENTRY_LOCKOUT_BUTTON_COLOR, ENTRY_LOCKOUT_BUTTON_HOVER_COLOR);
+        } else {
+            applyButtonHoverStyle(button, button.getBackground(), HOTKEY_BUTTON_HOVER_COLOR);
+        }
     }
 
     private void applyButtonHoverStyle(JButton button, Color baseColor, Color hoverColor) {

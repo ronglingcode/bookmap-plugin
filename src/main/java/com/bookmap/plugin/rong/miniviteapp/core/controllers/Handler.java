@@ -129,6 +129,28 @@ public final class Handler {
                 : (state.netQuantity > 0 ? price < leg.price : price > leg.price);
         CoreTargetExitRules.check(state, pair, price, earlier);
     }
+    public static Plan flattenEligiblePartials(Snapshot state) {
+        requireExits(state);
+        Models.require(state.splitPartials, "partial execution requires split protective orders");
+        Models.require(state.pairs.stream().mapToDouble(ExitPair::quantity).sum() <= Math.abs(state.netQuantity),
+                "exit quantity exceeds position; reconcile first");
+        Plan plan = new Plan("flatten_eligible");
+        int selected = 0;
+        for (var pair : state.pairs) {
+            if (TargetCommitment.active(state)) {
+                if (!canClose(state, pair)) continue;
+            } else {
+                // Legacy core protection must skip ineligible partials, too.
+                try { CoreTargetExitRules.check(state, pair, state.currentPrice, true); }
+                catch (IllegalArgumentException blocked) { continue; }
+            }
+            closePartial(state, plan, pair);
+            selected++;
+        }
+        plan.warnings.add("Flatten Eligible: selected " + selected + " partial(s); kept "
+                + (state.pairs.size() - selected) + " protected partial(s)");
+        return plan;
+    }
     public static Plan flattenPostionKeyPressed(Snapshot state) {
         Models.require(state.netQuantity != 0 && state.rulesSupported, "missing position or unsupported flatten rules");
         for (var pair : state.pairs) Models.require(pair.marketLeg().isBuy == (state.netQuantity < 0),

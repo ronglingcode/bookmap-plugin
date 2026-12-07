@@ -19,7 +19,7 @@ Cairo's price/candle feed continues independently.
    `node scripts/importSecrets.mjs ..\secrets\storeSecrets.js`.
    See [credential setup](config/README.md).
 3. In Bookmap, open API Plugins Configuration, add
-   `build/libs/lingrong1988_bmtrader_1.54.jar`, and attach bmtrader to a chart.
+   `build/libs/lingrong1988_bmtrader_1.56.jar`, and attach bmtrader to a chart.
 4. The first attachment starts the trading runtime; the final detachment stops it.
    Check the bmtrader Logs window for startup errors. Settings offer
    **Restart Native Trading / Reload Secrets**, **Open Schwab Authorization**,
@@ -84,6 +84,17 @@ T and G skip ineligible reserved exits. Use **Target Override** or **U** to rele
 the exits and lock the symbol and direction for the Eastern trading day. Use
 **Override Reason** separately to record the decision. See the
 [implementation handoff](../Backtest/docs/target-partial-enforcement-plan.md).
+
+**Flatten Eligible** closes every partial currently permitted by the exit rules,
+leaving protected core partials and their stops intact. Eligible reserved partials
+use a limit at their target-completion threshold to preserve the minimum exit
+price. The button does not apply Target Override or lock future entries. It acts
+only on existing exit pairs; pending entries and uncovered shares are left alone.
+The original **Flatten** / **F** behavior is unchanged, including the daily
+direction lockout when flattening a trade with active target commitments.
+**Flatten** and **Target Override** have red backgrounds with bold white text,
+including on hover, to identify actions that can lock future entries. Their
+tooltips explain the daily symbol/direction lockout.
 
 ## Architecture
 
@@ -220,7 +231,7 @@ TypeScript fixtures check Java parity; fake services cover standalone startup,
 renewal, requests, persistence and teardown. No live orders or real Firestore writes
 are sent by these checks.
 
-Share only `build/libs/lingrong1988_bmtrader_1.54.jar`. Unobfuscated intermediates
+Share only `build/libs/lingrong1988_bmtrader_1.56.jar`. Unobfuscated intermediates
 and the private mapping remain under `build/intermediates` and
 `build/private/obfuscation`. Obfuscation does not prevent reverse engineering.
 

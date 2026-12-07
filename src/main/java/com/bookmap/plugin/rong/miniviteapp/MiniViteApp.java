@@ -73,7 +73,7 @@ public final class MiniViteApp implements AutoCloseable {
     }
     public static int commandPriority(JsonObject action) {
         String key = Models.string(action, "keyCode"); if (key.isEmpty()) key = Models.string(action, "key_code");
-        if (Set.of("KeyC", "KeyF", "CancelTargetLong", "CancelTargetShort", "SafetyClosePosition").contains(key)) return 0;
+        if (Set.of("KeyC", "KeyF", "FlattenEligible", "CancelTargetLong", "CancelTargetShort", "SafetyClosePosition").contains(key)) return 0;
         if (Set.of("KeyA", "KeyB", "KeyS", "KeyW").contains(key) || EntryHandler.supports(action, key)
                 || action.has("hoverStopPrice") || HoverShareEntry.isChartDigit(action, key)) return 2;
         return 1;

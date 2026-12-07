@@ -75,7 +75,7 @@ public final class TargetCommitment {
                 String type = string(request.body, "orderType");
                 boolean permitted = type.equals("STOP") && allows(state, pair, number(request.body, "stopPrice"), TargetPartials.Action.MOVE_STOP)
                         || type.equals("LIMIT") && (allows(state, pair, number(request.body, "price"), TargetPartials.Action.MOVE_TARGET)
-                        || Set.of("market_out_partial", "market_out_half").contains(plan.action) && allows(state, pair, number(request.body, "price"), TargetPartials.Action.TAKE_PROFIT));
+                        || Set.of("market_out_partial", "market_out_half", "flatten_eligible").contains(plan.action) && allows(state, pair, number(request.body, "price"), TargetPartials.Action.TAKE_PROFIT));
                 Models.require(permitted, "Target commitment protects this exit; use Override to release it");
             }
         }

@@ -13,6 +13,28 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NativeExecutionTest {
+    @Test void flattenEligibleButtonRoutesOnlyPermittedExitsWithoutAnOverride() throws Exception {
+        for (boolean isLong : new boolean[]{true, false}) try (var rig = new Rig()) {
+            rig.state = FlattenEligibleTest.state(isLong); rig.connect();
+            JsonObject command = action("FlattenEligible");
+            command.addProperty("type", "custom_button_click");
+            command.addProperty("button_id", "hotkey:flatten_eligible");
+            assertEquals(0, MiniViteApp.commandPriority(command));
+            rig.engine.route(command);
+            JsonObject result = rig.finish();
+            assertEquals("accepted", result.get("outcome").getAsString(), rig.logs.toString());
+            assertEquals("flatten_eligible", result.get("action").getAsString());
+            assertTrue(rig.events.stream().filter(event -> event.get("type").getAsString().equals("execution_started"))
+                    .noneMatch(event -> event.get("clearPending").getAsBoolean()));
+            assertEquals(1, rig.mutations.get());
+            assertEquals("MARKET", rig.bodies.get(0).get("orderType").getAsString());
+            assertEquals(isLong ? "SELL" : "BUY_TO_COVER", rig.bodies.get(0).getAsJsonArray("orderLegCollection").get(0).getAsJsonObject().get("instruction").getAsString());
+            assertTrue(rig.requests.stream().allMatch(request -> request.endsWith("/limit1")), rig.requests.toString());
+            com.bookmap.plugin.rong.miniviteapp.core.controllers.TargetCommitment.requireNoLock(
+                    new com.bookmap.plugin.rong.miniviteapp.models.Models.Snapshot(rig.state), isLong);
+        }
+    }
+
     @Test void brokenLogsAndDisplayCannotPreventSubmissionOrChangeBrokerOutcome() throws Exception {
         AtomicInteger mutations = new AtomicInteger(); List<JsonObject> results = new CopyOnWriteArrayList<>();
         var api = new Api((uri, method, headers, body) -> {
