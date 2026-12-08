@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.List;
 
 public final class EntrySizing {
-    public static final List<String> RISK_METHODS = List.of("0.1 R", "0.2 R", "0.4 R", "1 R");
+    public static final List<String> RISK_METHODS = List.of("0.1 R", "0.2 R");
     public static final int RISK_PARTIALS = 10;
     public static final int FIXED_SHARE_PARTIALS = 10;
     private EntrySizing() { }

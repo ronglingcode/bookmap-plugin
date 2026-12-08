@@ -18,21 +18,21 @@ class HotkeyRiskPanelTest {
             server.setTradingDispatch(action -> dispatches.incrementAndGet());
             HotkeyRiskSelection selection = server.getHotkeyRiskSelection();
             HotkeyRiskPanel panel = new HotkeyRiskPanel(selection, "AAPL");
-            var config = com.google.gson.JsonParser.parseString("{\"type\":\"trade_button_config\",\"symbol\":\"AAPL\",\"tradebooks\":[{\"id\":\"AAPL:RangeBoundBidReversal\",\"label\":\"Reversal\",\"tradebookId\":\"RangeBoundBidReversal\",\"sideIsLong\":true,\"entryMethods\":[\"1 R\",\"50 sh\",\"100 sh\"]}]}").getAsJsonObject();
+            var config = com.google.gson.JsonParser.parseString("{\"type\":\"trade_button_config\",\"symbol\":\"AAPL\",\"tradebooks\":[{\"id\":\"AAPL:RangeBoundBidReversal\",\"label\":\"Reversal\",\"tradebookId\":\"RangeBoundBidReversal\",\"sideIsLong\":true,\"entryMethods\":[\"0.1 R\",\"50 sh\",\"100 sh\"]}]}").getAsJsonObject();
             server.acceptLocalMessage(config);
-            assertEquals(List.of("0.1 R", "0.2 R", "0.4 R", "1 R", "50 sh", "100 sh"),
+            assertEquals(List.of("0.1 R", "0.2 R", "50 sh", "100 sh"),
                     radios(panel).stream().map(JRadioButton::getText).collect(java.util.stream.Collectors.toList()));
-            radios(panel).get(5).doClick();
+            radios(panel).get(3).doClick();
             assertSelection(panel, "100 sh");
             assertEquals("100 sh", selection.getEntryMethod("AAPL"));
-            assertEquals("1 R", selection.getEntryMethod("MSFT"));
+            assertEquals("0.1 R", selection.getEntryMethod("MSFT"));
             HotkeyRiskPanel rebuilt = new HotkeyRiskPanel(selection, "AAPL");
             assertSelection(rebuilt, "100 sh");
-            config.getAsJsonArray("tradebooks").get(0).getAsJsonObject().add("entryMethods", com.google.gson.JsonParser.parseString("[\"1 R\"]"));
+            config.getAsJsonArray("tradebooks").get(0).getAsJsonObject().add("entryMethods", com.google.gson.JsonParser.parseString("[\"0.1 R\"]"));
             server.acceptLocalMessage(config);
-            assertEquals(4, radios(panel).size());
-            assertSelection(panel, "1 R");
-            assertSelection(rebuilt, "1 R");
+            assertEquals(2, radios(panel).size());
+            assertSelection(panel, "0.1 R");
+            assertSelection(rebuilt, "0.1 R");
             assertThrows(IllegalArgumentException.class, () -> selection.setEntryMethod("AAPL", "100 sh"));
             assertEquals(0, dispatches.get());
             panel.dispose(); rebuilt.dispose();
@@ -58,7 +58,7 @@ class HotkeyRiskPanelTest {
             HotkeyRiskSelection selection = server.getHotkeyRiskSelection();
             HotkeyRiskPanel first = new HotkeyRiskPanel(selection);
             HotkeyRiskPanel second = new HotkeyRiskPanel(selection);
-            assertSelection(first, "1 R");
+            assertSelection(first, "0.1 R");
             for (JRadioButton radio : radios(first)) {
                 radio.doClick();
                 assertSelection(first, radio.getText());
@@ -67,12 +67,12 @@ class HotkeyRiskPanelTest {
             }
             first.dispose();
             HotkeyRiskPanel rebuilt = new HotkeyRiskPanel(selection);
-            assertSelection(rebuilt, "1 R");
-            radios(second).get(1).doClick();
             assertSelection(rebuilt, "0.2 R");
-            assertSelection(first, "1 R"); // Disposed panels no longer subscribe.
+            radios(second).get(0).doClick();
+            assertSelection(rebuilt, "0.1 R");
+            assertSelection(first, "0.2 R"); // Disposed panels no longer subscribe.
             assertEquals(0, dispatches.get());
-            assertEquals("1 R", new SignalWebSocketServer(0, 90).getHotkeyRiskSelection().getEntryMethod());
+            assertEquals("0.1 R", new SignalWebSocketServer(0, 90).getHotkeyRiskSelection().getEntryMethod());
             second.dispose();
             rebuilt.dispose();
         });
@@ -81,7 +81,8 @@ class HotkeyRiskPanelTest {
     @Test void unsupportedRiskCannotReplaceTheCurrentSelection() {
         HotkeyRiskSelection selection = new HotkeyRiskSelection();
         selection.setEntryMethod("0.2 R");
-        assertThrows(IllegalArgumentException.class, () -> selection.setEntryMethod("2 R"));
+        for (String removed : List.of("0.4 R", "1 R", "2 R"))
+            assertThrows(IllegalArgumentException.class, () -> selection.setEntryMethod(removed));
         assertEquals("0.2 R", selection.getEntryMethod());
     }
 }

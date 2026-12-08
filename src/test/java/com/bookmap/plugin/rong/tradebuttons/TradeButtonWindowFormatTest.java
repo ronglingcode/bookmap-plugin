@@ -14,13 +14,13 @@ import com.bookmap.plugin.rong.SignalWebSocketServer;
 class TradeButtonWindowFormatTest {
     @Test void riskAndShareButtonsUseTwoColumns() {
         var panel = new javax.swing.JPanel(new java.awt.GridLayout(0, 1, 0, 6));
-        TradeButtonWindow.appendEntryRows(panel, Arrays.asList(new JButton("0.1 R"), new JButton("0.2 R"), new JButton("0.4 R"), new JButton("1 R")), 2);
+        TradeButtonWindow.appendEntryRows(panel, Arrays.asList(new JButton("0.1 R"), new JButton("0.2 R")), 2);
         TradeButtonWindow.appendEntryRows(panel, Arrays.asList(new JButton("100 sh"), new JButton("200 sh"), new JButton("300 sh")), 2);
         panel.setSize(245, 240); panel.doLayout();
-        assertEquals(4, panel.getComponentCount());
-        assertEquals("1 R", ((JButton)((javax.swing.JPanel)panel.getComponent(1)).getComponent(1)).getText());
-        assertEquals("100 sh", ((JButton)((javax.swing.JPanel)panel.getComponent(2)).getComponent(0)).getText());
-        assertEquals("300 sh", ((JButton)((javax.swing.JPanel)panel.getComponent(3)).getComponent(0)).getText());
+        assertEquals(3, panel.getComponentCount());
+        assertEquals("0.2 R", ((JButton)((javax.swing.JPanel)panel.getComponent(0)).getComponent(1)).getText());
+        assertEquals("100 sh", ((JButton)((javax.swing.JPanel)panel.getComponent(1)).getComponent(0)).getText());
+        assertEquals("300 sh", ((JButton)((javax.swing.JPanel)panel.getComponent(2)).getComponent(0)).getText());
         for (int index = 0; index < panel.getComponentCount(); index++) {
             var row = (javax.swing.JPanel) panel.getComponent(index); row.doLayout();
             assertEquals(2, row.getComponentCount());

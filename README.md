@@ -19,7 +19,7 @@ Cairo's price/candle feed continues independently.
    `node scripts/importSecrets.mjs ..\secrets\storeSecrets.js`.
    See [credential setup](config/README.md).
 3. In Bookmap, open API Plugins Configuration, add
-   `build/libs/lingrong1988_bmtrader_1.56.jar`, and attach bmtrader to a chart.
+   `build/libs/lingrong1988_bmtrader_1.57.jar`, and attach bmtrader to a chart.
 4. The first attachment starts the trading runtime; the final detachment stops it.
    Check the bmtrader Logs window for startup errors. Settings offer
    **Restart Native Trading / Reload Secrets**, **Open Schwab Authorization**,
@@ -36,6 +36,9 @@ is blocked at startup and during entry validation.
 
 ## Features
 
+- Entry risk buttons offer **0.1R** and **0.2R**. Chart B/S entries default to
+  **0.1R**. Set a stock's `fixedShares` to `[]` to hide its fixed-share buttons;
+  a populated list adds buttons in the configured order.
 - Flat-position chart keys **1–5** enter at market using the corresponding
   fixed-share button and the hovered price as stop, in one action. Held-position
   number keys still adjust exits; adds continue to use Z.

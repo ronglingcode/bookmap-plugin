@@ -38,7 +38,7 @@ class EntryExecutionPlanTest {
         for (boolean empty : new boolean[]{false, true}) {
             if (empty) view.getAsJsonObject("plan").add("fixedShares", new JsonArray());
             var config = com.bookmap.plugin.rong.miniviteapp.core.controllers.NativeViews.project(view).get(0);
-            var expected = JsonParser.parseString("[\"0.1 R\",\"0.2 R\",\"0.4 R\",\"1 R\"]").getAsJsonArray();
+            var expected = JsonParser.parseString("[\"0.1 R\",\"0.2 R\"]").getAsJsonArray();
             if (!empty) { expected.add("100 sh"); expected.add("50 sh"); }
             assertEquals(expected, config.getAsJsonArray("tradebooks").get(0).getAsJsonObject().getAsJsonArray("entryMethods"));
         }
@@ -127,7 +127,7 @@ class EntryExecutionPlanTest {
         var stream = getClass().getResourceAsStream("/direct-entry-fixtures.json"); assertNotNull(stream);
         var fixture = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray().get(0).getAsJsonObject();
         for (boolean isLong : new boolean[]{true, false}) for (boolean market : new boolean[]{true, false}) {
-            for (double risk : new double[]{0.1, 0.2, 0.4, 1}) {
+            for (double risk : new double[]{0.1, 0.2}) {
                 var action = fixture.getAsJsonObject("action").deepCopy();
                 action.addProperty("entry_method", risk + " R");
                 action.addProperty("use_market_order", market);

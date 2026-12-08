@@ -12,7 +12,7 @@ import com.bookmap.plugin.rong.miniviteapp.core.algorithms.EntrySizing;
 public final class HotkeyRiskSelection {
     public static final List<String> ENTRY_METHODS = EntrySizing.RISK_METHODS;
     private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
-    private volatile String entryMethod = "1 R";
+    private volatile String entryMethod = ENTRY_METHODS.get(0);
     private final Map<String, List<String>> shareMethods = new ConcurrentHashMap<>();
     private final Map<String, String> shareSelections = new ConcurrentHashMap<>();
 
