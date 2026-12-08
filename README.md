@@ -19,22 +19,45 @@ Cairo's price/candle feed continues independently.
    `node scripts/importSecrets.mjs ..\secrets\storeSecrets.js`.
    See [credential setup](config/README.md).
 3. In Bookmap, open API Plugins Configuration, add
-   `build/libs/lingrong1988_bmtrader_1.57.jar`, and attach bmtrader to a chart.
+   `build/libs/lingrong1988_bmtrader_1.60.jar`, and attach bmtrader to a chart.
 4. The first attachment starts the trading runtime; the final detachment stops it.
    Check the bmtrader Logs window for startup errors. Settings offer
    **Restart Native Trading / Reload Secrets**, **Open Schwab Authorization**,
    and **Import Schwab Callback URL**.
 
 Run either ViteApp or Bookmap trading at a time; each owns its own vendor streams.
-If the local secrets file is missing when attaching the addon, it silently stays
-inactive: no windows, indicators, connections or trading services start. After
+If the local secrets file is missing when attaching the addon, an **Entries
+unavailable** notice explains the missing file; indicators, connections and
+trading services stay inactive. After
 creating the file, disable and re-enable the addon to activate it.
 The native runtime supports the active `schwab` and `momentumSimple` equity
-profiles and up to four selected stocks trading at the same time. Each selected
-stock requires its own valid trading plan; a watchlist with more than four stocks
-is blocked at startup and during entry validation.
+profiles with no configured watchlist-size limit. Each selected stock still
+requires its own valid trading plan. All selected stocks are loaded and shown in
+the entry-check report; there is no four-stock rejection or truncation.
 
 ## Features
+
+- v1.60 removes the watchlist stock-count limit from regular/extended-hours
+  configuration loading, entry checks and readiness warnings.
+
+- **Entry check** opens automatically when the live plugin loads or a chart is
+  attached. It checks all selected stocks, including those without an open chart,
+  refreshes as data arrives and shows known normal-entry blocks plus action-specific
+  price/target/stop/hotkey/add/swap requirements. Reopen it with **Entry Check** in
+  the Trade window. Submission-dependent capacity, network and broker checks are
+  disclosed separately, without claiming they can pass in advance.
+- A persistent **Normal Entry Blockers** panel in the Trade window shows saved
+  startup eligibility, missing plans/entry areas, disabled directions, daily loss,
+  existing-position risk-budget, Target Override, retest and Bookmap liquidity blocks before an entry click.
+  It refreshes with runtime state and sits beside the separate Bookmap liquidity
+  status. It does not promise order acceptance; price, stop, size and broker checks
+  still apply. [Full entry-blocking rules and Dec. 8 META investigation](docs/entry-blockers.md).
+- v1.59 removes the configured-market-cap, implied-market-cap and 900K/4x
+  premarket-volume stock-eligibility filters for every ticker. Range-consolidation
+  validation and the separate live liquidity rules remain. Market cap/premarket
+  data used in those live liquidity calculations are unchanged. This native policy
+  intentionally differs from ViteApp's older startup eligibility implementation;
+  the shared Java startup fixtures were updated for the native policy.
 
 - Entry risk buttons offer **0.1R** and **0.2R**. Chart B/S entries default to
   **0.1R**. Set a stock's `fixedShares` to `[]` to hide its fixed-share buttons;

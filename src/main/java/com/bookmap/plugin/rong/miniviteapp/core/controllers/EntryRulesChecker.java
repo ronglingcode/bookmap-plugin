@@ -9,8 +9,6 @@ public final class EntryRulesChecker {
     public static void checkEligibility(JsonObject context) {
         String startup = Models.string(context, "startupBlockReason");
         Models.require(startup.isEmpty(), "checkRule: startup eligibility: " + startup);
-        String watchlist = Models.string(context, "watchlistBlockReason");
-        Models.require(watchlist.isEmpty(), "checkRule: " + watchlist);
     }
     public static double checkBasicGlobalEntryRules(JsonObject context) {
         Models.require(Models.bool(context, "attendanceAllowed"), "checkRule: attendance blocks entry");

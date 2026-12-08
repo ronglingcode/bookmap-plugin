@@ -61,6 +61,12 @@ class TradingRuntimeTest {
             CompletableFuture<Void> first = runtime.start(); assertSame(first, runtime.start());
             while (!queued.isEmpty()) queued.remove(0).run(); first.join();
             assertSame(first, runtime.start()); assertEquals(2, sockets.size());
+            assertTrue(runtime.entryReadiness("NOT_SELECTED").getAsJsonArray("common").toString().contains("No valid selected trading plan"));
+            var eligibilityField = TradingRuntime.class.getDeclaredField("eligibility"); eligibilityField.setAccessible(true);
+            @SuppressWarnings("unchecked") Map<String, String> eligibility = (Map<String, String>) eligibilityField.get(runtime);
+            eligibility.put("AAPL", "previous consolidation breakout");
+            assertTrue(runtime.entryReadiness("AAPL").getAsJsonArray("common").toString().contains("previous consolidation breakout"),
+                    "A saved startup block is visible without submitting any order");
             runtime.attachSymbol("AMD");
             assertEquals(2, sockets.size(), "Attaching an unrelated regular-session chart cannot restart strategy streams");
             runtime.dispatch(json("{\"type\":\"manual_inputs\",\"symbol\":\"AAPL\",\"fixedQuantity\":20}"));
@@ -160,6 +166,9 @@ class TradingRuntimeTest {
             assertTrue(runtime.view("PCVX", "test").has("account"));
             assertFalse(runtime.view("PCVX", "test").has("plan"));
             assertTrue(logs.stream().anyMatch(value -> value.contains("Normal trading plan unavailable")));
+            assertTrue(runtime.entryReadinessSymbols().contains("PCVX"));
+            assertTrue(runtime.entryReadiness("PCVX").getAsJsonArray("common").toString().contains("missing gap pdc"),
+                    "Load report exposes the exact invalid-plan reason before an entry is attempted");
             runtime.dispatch(json("{\"symbol\":\"PCVX\",\"keyCode\":\"KeyB\"}"));
             runtime.pendingCommands().get(2, TimeUnit.SECONDS);
             assertTrue(emitted.stream().anyMatch(value -> value.get("type").getAsString().equals("execution_blocked")));

@@ -312,6 +312,31 @@ public class SignalWebSocketServer extends WebSocketServer {
     private java.util.function.Function<String, JsonObject> manualInputs = symbol -> new JsonObject();
     public void setManualInputs(java.util.function.Function<String, JsonObject> inputs) { manualInputs = inputs; }
     public JsonObject getManualInputs(String symbol) { return manualInputs.apply(symbol); }
+    private volatile java.util.function.Function<String, JsonObject> entryReadiness = symbol -> new JsonObject();
+    public void setEntryReadiness(java.util.function.Function<String, JsonObject> provider) { entryReadiness = provider; }
+    private volatile Runnable openEntryCheck = () -> {};
+    public void setOpenEntryCheck(Runnable open) { openEntryCheck = open; }
+    public void openEntryCheck() { openEntryCheck.run(); }
+    public JsonObject getEntryReadiness(String symbol) {
+        JsonObject result = entryReadiness.apply(symbol).deepCopy();
+        if (!result.has("common")) return result;
+        JsonObject cap = entrySizeCap(symbol);
+        if (!com.bookmap.plugin.rong.miniviteapp.core.marketdata.MarketClock.marketTime(liquidityClock.getAsLong()).date.equals(getString(cap, "sessionDate")))
+            cap.addProperty("available", false);
+        if (BookmapSizeCap.mode(cap) == BookmapSizeCap.Mode.STRICT && !BookmapSizeCap.liquidityQualified(cap)) {
+            String reason = !cap.get("available").getAsBoolean() ? "session evidence unavailable / loading"
+                    : "qualifying executed shares " + (long) BookmapSizeCap.qualifyingSize(cap) + " < required " + cap.get("requiredOrderSize").getAsLong();
+            result.getAsJsonArray("common").add("Bookmap STRICT liquidity: " + reason + "; requirement ends at 09:35 ET");
+        }
+        EntryRetestState retest = getEntryRetestState(symbol);
+        for (boolean isLong : new boolean[]{true, false}) {
+            String side = isLong ? "long" : "short";
+            if (retest.isEntryRetestBlocked(isLong)) result.getAsJsonArray(side).add("Wait for " + (isLong ? "bid" : "offer") + " retest");
+            else if (retest.isEntryRetestPending(isLong) && result.has("checks"))
+                result.getAsJsonArray("checks").add(side + " retest warning is advisory; it does not block entry.");
+        }
+        return result;
+    }
     private java.util.function.BiConsumer<String, String> retestNotification = PluginLog::action;
     public void setRetestNotification(java.util.function.BiConsumer<String, String> notification) { retestNotification = notification; }
 

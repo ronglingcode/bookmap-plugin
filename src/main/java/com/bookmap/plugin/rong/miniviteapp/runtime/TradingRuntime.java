@@ -82,6 +82,9 @@ public final class TradingRuntime implements AutoCloseable {
     private Runnable accountRetry;
     private final Set<Long> accountFollowups = new HashSet<>();
     private String lastNativeOrdersLog, lastNativeFillsLog;
+    private final Set<String> configuredSelections = new LinkedHashSet<>();
+    private final Map<String, String> planProblems = new HashMap<>();
+    private String startupProblem = "", configurationWarning = "";
     private final FreshRead<Void> brokerObservations = new FreshRead<>();
     public TradingRuntime(HttpPort http, CredentialPort credentials, JsonObject sections, SocketPort sockets, SocketPort.Scheduler scheduler,
             Executor executor, LongSupplier now, Events events) {
@@ -272,7 +275,8 @@ public final class TradingRuntime implements AutoCloseable {
                 TradingConfig.Result regularConfig = null;
                 if (regular) {
                     if (massiveKey.isBlank()) throw new IllegalArgumentException("Massive API key missing from local secrets");
-                    regularConfig = TradingConfig.readTradingConfig(firestore.fetchConfigData());
+                    JsonObject rawConfig = firestore.fetchConfigData(); observeSelectedPlans(rawConfig);
+                    regularConfig = TradingConfig.readTradingConfig(rawConfig);
                     validateProfile(regularConfig.profile);
                 }
                 String token = oauth.accessToken(false), date = MarketClock.marketTime(now.getAsLong()).date;
@@ -288,7 +292,7 @@ public final class TradingRuntime implements AutoCloseable {
                 synchronized (lock) {
                     if (stopped) return; config = regular ? regularConfig : TradingConfig.emptyConfig("momentumSimple"); account = projected; accountReadStartedAt = readStartedAt; ledger = TradeLedger.projectTradeLedger(object(projected, "executions"), number(policy, "dailyMaxLoss"));
                     state = new TradeState(date, number(projected, "currentBalance"), now.getAsLong(), restored);
-                    planStateLoaded = regular;
+                    planStateLoaded = regular; startupProblem = "";
                 }
                 if (regular) startStreamsAndHistory();
                 publishToken(); publishAccount(); checkStopLossProtection();
@@ -436,10 +440,8 @@ public final class TradingRuntime implements AutoCloseable {
         market.load(symbol, MarketClock.marketTime(now.getAsLong()).date, number(plan, "marketCapInMillions"), number(correction, "volumeSum"), number(correction, "tradingSum"))
             .whenComplete((loaded, error) -> {
                 if (stopped) return; if (error != null) { events.status("massiveHistory", "failed"); failure(symbol, "Market history", error); return; }
-                double shares = 0; try { shares = massive.getSharesOutstanding(symbol); } catch (Exception referenceError) { failure(symbol, "Shares reference (using zero fallback)", referenceError); }
-                if (stopped) return;
-                String reason = plan.size() == 0 ? "no valid trading plan" : StartupEligibility.evaluate(plan, number(loaded.state.metrics(), "currentPrice"), shares, object(loaded.history, "premarketDollarCollection"), array(loaded.history, "dailyBars"));
-                loaded.history.addProperty("sharesOutstanding", shares);
+                String reason = plan.size() == 0 ? "no valid trading plan" : StartupEligibility.evaluate(plan, array(loaded.history, "dailyBars"));
+                events.detail(symbol, "Startup setup eligibility: " + (reason.isEmpty() ? "passed" : reason));
                 synchronized (lock) { if ((!chartSymbols.contains(symbol) && selectedPlan(symbol) == null) || !string(loaded.state.snapshot(), "date").equals(MarketClock.marketTime(now.getAsLong()).date)) return; histories.put(symbol, loaded.history); eligibility.put(symbol, reason); dirty.add(symbol); }
                 events.minuteBarsLoaded(symbol, string(loaded.state.snapshot(), "date"), loaded.todayBars);
                 events.status("massiveHistory", "ready");
@@ -520,7 +522,7 @@ public final class TradingRuntime implements AutoCloseable {
         if (stopped || !configReading.compareAndSet(false, true)) return;
         service(executor, configReading, "Config refresh", () -> {
             try {
-                JsonObject rawConfig = firestore.fetchConfigData();
+                JsonObject rawConfig = firestore.fetchConfigData(); observeSelectedPlans(rawConfig);
                 TradingConfig.Result loaded = MarketClock.isRegularTradingTime(now.getAsLong())
                         ? TradingConfig.readTradingConfig(rawConfig)
                         : TradingConfig.readAvailableTradingConfig(rawConfig, reason -> events.log("", "Normal trading plan unavailable: " + reason));
@@ -535,8 +537,8 @@ public final class TradingRuntime implements AutoCloseable {
                     if (!first && !loaded.profile.equals(config.profile)) throw new IllegalArgumentException("Profile changed; restart native runtime to load its trade state");
                     restart = rollover || !loaded.symbols.equals(config.symbols); previous = streams; removed = new ArrayList<>(config.symbols); removed.removeAll(loaded.symbols); config = loaded;
                     if (rollover || first) { state = new TradeState(date, number(account, "currentBalance"), now.getAsLong(), restored); histories.clear(); eligibility.clear(); selectedStop.clear(); reminders.clear(); }
-                    planStateLoaded = true;
-                    for (String symbol : loaded.symbols) if (histories.containsKey(symbol)) { JsonObject history = histories.get(symbol); eligibility.put(symbol, StartupEligibility.evaluate(loaded.plan(symbol), price(symbol), number(history, "sharesOutstanding"), object(history, "premarketDollarCollection"), array(history, "dailyBars"))); }
+                    planStateLoaded = true; configurationWarning = "";
+                    for (String symbol : loaded.symbols) if (histories.containsKey(symbol)) { JsonObject history = histories.get(symbol); eligibility.put(symbol, StartupEligibility.evaluate(loaded.plan(symbol), array(history, "dailyBars"))); }
                 }
                 if (rollover) for (String symbol : loaded.symbols) market.forget(symbol);
                 removed.forEach(symbol -> { execution.unregister(symbol); synchronized (lock) { if (MarketClock.isRegularTradingTime(now.getAsLong()) || !chartSymbols.contains(symbol)) { market.forget(symbol); histories.remove(symbol); } eligibility.remove(symbol); manual.remove(symbol); } events.message(view(symbol, "account_ready")); });
@@ -564,6 +566,92 @@ public final class TradingRuntime implements AutoCloseable {
         var loaded = market.getState(symbol); if (loaded != null) value.add("market", loaded.snapshot()); return value;
     }
     public JsonObject premarketStop(String symbol) { return stopped ? new JsonObject() : premarket.stopView(symbol); }
+    private void observeSelectedPlans(JsonObject raw) {
+        synchronized (lock) {
+            configuredSelections.clear(); planProblems.clear();
+            for (JsonElement item : array(raw, "stockSelections")) {
+                if (!item.isJsonPrimitive() || !item.getAsJsonPrimitive().isString()) continue;
+                String symbol = item.getAsString(); configuredSelections.add(symbol);
+                JsonObject plan = null;
+                for (JsonElement candidate : array(raw, "plans"))
+                    if (candidate.isJsonObject() && symbol.equals(string(candidate.getAsJsonObject(), "symbol"))) { plan = candidate.getAsJsonObject(); break; }
+                try {
+                    String error = plan == null ? symbol + " missing trading plan" : TradingConfig.validateTradingPlan(plan);
+                    if (!error.isEmpty()) planProblems.put(symbol, error);
+                } catch (RuntimeException error) { planProblems.put(symbol, symbol + " malformed trading plan"); }
+            }
+        }
+    }
+    public Set<String> entryReadinessSymbols() {
+        synchronized (lock) {
+            Set<String> symbols = new LinkedHashSet<>(configuredSelections);
+            if (config != null) symbols.addAll(config.symbols);
+            symbols.addAll(chartSymbols);
+            return symbols;
+        }
+    }
+    /** Same saved eligibility and account state used by entry enforcement, available before a click. */
+    public JsonObject entryReadiness(String symbol) {
+        // Read executor state before taking the runtime lock; command callbacks take them in that order.
+        boolean capped = entrySizeCapProvider != null &&
+                (com.bookmap.plugin.rong.miniviteapp.core.controllers.BookmapSizeCap.ACTIVE_MODE == com.bookmap.plugin.rong.miniviteapp.core.controllers.BookmapSizeCap.Mode.NORMAL_1R
+                || MarketClock.marketTime(now.getAsLong()).minutesSinceMarketOpen < 5);
+        JsonArray executionBlocks = execution.knownOpeningBlockers(symbol, capped);
+        synchronized (lock) {
+            JsonObject context = new JsonObject();
+            context.addProperty("runtimeReady", !stopped && account != null && state != null && config != null);
+            context.addProperty("runtimeProblem", startupProblem);
+            context.addProperty("configurationWarning", configurationWarning);
+            context.addProperty("planProblem", planProblems.getOrDefault(symbol, ""));
+            context.addProperty("extendedControls", premarketEnabled.getAsBoolean() && MarketClock.isExtendedTradingTime(now.getAsLong()));
+            JsonObject plan = config == null ? null : selectedPlan(symbol);
+            var loaded = market.getState(symbol);
+            boolean marketReady = loaded != null && string(loaded.sessionLevels(), "sessionDate").equals(MarketClock.marketTime(now.getAsLong()).date);
+            context.addProperty("marketReady", marketReady);
+            if (plan != null) context.addProperty("startupBlockReason", marketReady
+                    ? eligibility.getOrDefault(symbol, "startup eligibility pending") : "Market history / startup eligibility pending");
+            JsonObject metrics = marketReady ? loaded.metrics() : new JsonObject();
+            if (marketReady) context.addProperty("liquidityScale", number(metrics, "liquidityScale"));
+            for (String field : new String[]{"currentPrice", "highOfDay", "lowOfDay"}) context.addProperty(field, number(metrics, field));
+            context.addProperty("bid", number(quotes.get(symbol), "bidPrice"));
+            context.addProperty("ask", number(quotes.get(symbol), "askPrice"));
+            context.addProperty("customEntryPrice", number(manual.get(symbol), "customEntryPrice"));
+            JsonObject stop = selectedStop.view();
+            context.addProperty("selectedStopReady", symbol.equals(string(stop, "symbol")) && number(stop, "remainingSeconds") > 0);
+            context.addProperty("selectedStopPrice", number(stop, "price"));
+            context.addProperty("chartEntryCutoff", MarketClock.marketTime(now.getAsLong()).minutesSinceMarketOpen >= 30);
+            context.addProperty("realizedPnl", number(ledger, "realizedPnL"));
+            context.addProperty("dailyMaxLoss", number(policy, "dailyMaxLoss"));
+            context.addProperty("pendingEntryCount", array(object(account, "entryOrders"), symbol).size());
+            JsonObject position = object(object(account, "positions"), symbol);
+            double net = number(position, "netQuantity"); context.addProperty("netQuantity", net);
+            if (net != 0) {
+                double risk = PositionRisk.calculate(net, number(position, "averagePrice"), array(object(account, "exitPairs"), symbol),
+                        number(metrics, "lowOfDay"), number(metrics, "highOfDay"));
+                context.addProperty("positionRiskAvailable", Double.isFinite(risk));
+                if (Double.isFinite(risk)) context.addProperty("positionRisk", risk);
+                context.addProperty("riskDollars", number(policy, "riskDollars"));
+                context.addProperty("maxRiskMultipleWithExistingPosition", number(policy, "maxRiskMultipleWithExistingPosition"));
+                context.addProperty("partialGateActive", !Double.isFinite(risk) || risk >= number(policy, "allowAddIfBelow"));
+                JsonObject direction = state == null ? new JsonObject() : state.direction(symbol, net > 0);
+                context.addProperty("needsStopTighten", string(direction, "stopTightenPhase").equals("needs_tighten"));
+                double pendingRisk = 0;
+                for (JsonElement item : array(object(account, "entryOrders"), symbol)) {
+                    JsonObject pending = item.getAsJsonObject();
+                    pendingRisk += PositionRisk.pendingRisk(bool(pending, "isBuy"), number(pending, "price"), number(pending, "exitStopPrice"), number(pending, "quantity"));
+                }
+                context.addProperty("pendingRiskAvailable", Double.isFinite(pendingRisk));
+                context.addProperty("swapInputsReady", state != null && state.symbol(symbol).has("activeBasePlan")
+                        && number(direction, "initialQuantity") > 0 && number(policy, "riskDollars") > 0
+                        && number(metrics, "highOfDay") > number(metrics, "lowOfDay") && number(metrics, "lowOfDay") > 0);
+            }
+            for (String side : new String[]{"long", "short"})
+                context.addProperty(side + "TargetLockout", state != null && state.targetLocked(symbol, side.equals("long")));
+            JsonObject result = com.bookmap.plugin.rong.miniviteapp.core.controllers.EntryReadiness.evaluate(plan, context);
+            executionBlocks.forEach(result.getAsJsonArray("common")::add);
+            return result;
+        }
+    }
     private volatile java.util.function.Function<String, JsonObject> entrySizeCapProvider;
     public void setEntrySizeCapProvider(java.util.function.Function<String, JsonObject> provider) { entrySizeCapProvider = provider; }
     public void setAutoCloseUnprotectedPositions(BooleanSupplier enabled) {
@@ -872,6 +960,11 @@ public final class TradingRuntime implements AutoCloseable {
         if (stopped) return; String reason;
         try { JsonObject value = credentials.loadSchwab(); reason = ExecutionDiagnostics.describe(error, string(value, "access_token"), string(value, "refresh_token"), string(value, "accountHashValue"), massiveKey); }
         catch (Exception ignored) { reason = error.getClass().getSimpleName(); }
+        synchronized (lock) {
+            if (operation.equals("Native startup")) startupProblem = "Native startup failed: " + reason;
+            if (operation.startsWith("Optional plan refresh")) configurationWarning = "Plan refresh failed; last loaded configuration remains active: " + reason;
+            if (operation.equals("Market history")) eligibility.put(symbol, "Market history failed: " + reason);
+        }
         events.log(symbol, operation + " failed: " + reason);
     }
     private void observe(String operation, Runnable action) {

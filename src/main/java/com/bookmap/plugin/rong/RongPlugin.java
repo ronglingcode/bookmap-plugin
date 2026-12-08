@@ -138,7 +138,13 @@ public class RongPlugin implements CustomModuleAdapter,
     @Override
     public void initialize(String alias, InstrumentInfo info, Api api, InitialState initialState) {
         runMode = BookmapRunMode.detect(observationConfig.sourceMode);
-        if (!LocalCredentials.fileExists() && !observationConfig.observerOnly && runMode != BookmapRunMode.REPLAY) return;
+        if (!LocalCredentials.fileExists() && !observationConfig.observerOnly && runMode != BookmapRunMode.REPLAY) {
+            if (api != null && info != null && !SymbolUtils.cleanSymbol(alias).isEmpty())
+                com.bookmap.plugin.rong.tradebuttons.EntryReadinessWindow.showUnavailable(
+                        "Entries are unavailable: local secrets file is missing at " + LocalCredentials.defaultPath()
+                        + ". Create the file, then disable and re-enable the addon.");
+            return;
+        }
         boolean nativeExecution = runMode == BookmapRunMode.LIVE && !observationConfig.observerOnly;
         this.rawAlias = alias;
         patternMonitorSnapshotComplete = false;

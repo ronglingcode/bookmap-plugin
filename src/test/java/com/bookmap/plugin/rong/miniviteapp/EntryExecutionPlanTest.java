@@ -95,7 +95,7 @@ class EntryExecutionPlanTest {
         return JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/direct-entry-fixtures.json"), StandardCharsets.UTF_8))
                 .getAsJsonArray().get(0).getAsJsonObject().getAsJsonObject("state").deepCopy();
     }
-    @Test void entryRulesPreserveStartupAndWatchlistReasonsAndShowPriceAndRiskValues() {
+    @Test void entryRulesPreserveStartupAndRiskRulesButIgnoreRetiredWatchlistReasons() {
         JsonObject context = entryState().getAsJsonObject("entryContext");
         String breakout = "previous consolidation breakout on 2026-10-05: open 630.605 inside [621, 631], close 631.75";
         context.addProperty("startupBlockReason", breakout);
@@ -103,15 +103,14 @@ class EntryExecutionPlanTest {
                 () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage());
         context.addProperty("startupBlockReason", "");
         context.addProperty("watchlistBlockReason", "more than 4 stocks in watchlist: AMD, AAPL, TSLA, MSFT, NVDA");
-        assertEquals("checkRule: more than 4 stocks in watchlist: AMD, AAPL, TSLA, MSFT, NVDA", assertThrows(IllegalArgumentException.class,
-                () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage());
+        assertDoesNotThrow(() -> EntryRulesChecker.checkBasicGlobalEntryRules(context));
         context.addProperty("watchlistBlockReason", "");
         context.addProperty("realizedPnl", -4000);
         assertTrue(assertThrows(IllegalArgumentException.class, () -> EntryRulesChecker.checkBasicGlobalEntryRules(context)).getMessage()
                 .contains("realized P&L=-4000.0, daily max loss=4000.0"));
         context.addProperty("realizedPnl", 0);
     }
-    @Test void amdWithZeroPremarketVolumeCanBuildEntryWhileOtherStartupRulesStillApply() {
+    @Test void anyTickerWithZeroPremarketVolumeCanBuildEntry() {
         JsonObject state = entryState(); state.addProperty("symbol", "AMD");
         JsonObject plan = JsonParser.parseString("{\"symbol\":\"AMD\",\"marketCapInMillions\":10000}").getAsJsonObject();
         JsonObject stats = JsonParser.parseString("{\"lastDayShares\":0,\"previousDaysSharesAverage\":1000000}").getAsJsonObject();
@@ -121,7 +120,7 @@ class EntryExecutionPlanTest {
         JsonObject action = JsonParser.parseString("{\"tradebook_id\":\"RangeBoundBidReversal\",\"entry_method\":\"1 R\"}").getAsJsonObject();
         assertEquals(1, EntryHandler.handleEntry(new Snapshot(state), action, "").requests.size());
         plan.addProperty("symbol", "AAPL");
-        assertEquals("premarket shares below 0.9M and 4x prior average", StartupEligibility.evaluate(plan, 10, 100000000, stats, new JsonArray()));
+        assertEquals("", StartupEligibility.evaluate(plan, 10, 100000000, stats, new JsonArray()));
     }
     @Test void allRiskButtonsUseTenPartialsForBothSidesAndOrderTypes() {
         var stream = getClass().getResourceAsStream("/direct-entry-fixtures.json"); assertNotNull(stream);

@@ -3894,7 +3894,7 @@
     "error": "AMD missing trading plans"
   },
   {
-    "name": "watchlist attention limit",
+    "name": "fifth selected stock still requires a valid plan",
     "kind": "config",
     "method": "readTradingConfig",
     "args": [
@@ -4099,7 +4099,7 @@
         "activeProfileName": "schwab"
       }
     ],
-    "error": "more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA"
+    "error": "NVDA missing trading plans"
   },
   {
     "name": "second selected stock still requires a valid plan",
@@ -13381,7 +13381,7 @@
     }
   },
   {
-    "name": "five stocks block execution inputs",
+    "name": "five stocks allow execution inputs",
     "kind": "inputs",
     "args": [
       "AAPL",
@@ -13922,7 +13922,7 @@
         "attendanceAllowed": true,
         "longEntryAreas": [],
         "shortEntryAreas": [],
-        "watchlistBlockReason": "more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA",
+        "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
         "dailyMaxLoss": 4000,

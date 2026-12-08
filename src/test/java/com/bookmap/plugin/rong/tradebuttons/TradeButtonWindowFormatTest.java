@@ -12,6 +12,16 @@ import org.junit.jupiter.api.Test;
 import com.bookmap.plugin.rong.SignalWebSocketServer;
 
 class TradeButtonWindowFormatTest {
+    @Test void persistentEntryWarningShowsSidesAndNeverPromisesAcceptance() {
+        var readiness = com.google.gson.JsonParser.parseString("{\"common\":[\"premarket shares below 0.9M and 4x prior average\"],\"long\":[\"Target Override\"],\"short\":[\"value < limit\"]}").getAsJsonObject();
+        String text = TradeButtonWindow.entryReadinessText(readiness);
+        org.junit.jupiter.api.Assertions.assertTrue(text.contains("Both sides: premarket shares"));
+        org.junit.jupiter.api.Assertions.assertTrue(text.contains("Long: Target Override"));
+        org.junit.jupiter.api.Assertions.assertTrue(text.contains("Short: value &lt; limit"));
+        readiness = com.google.gson.JsonParser.parseString("{\"common\":[],\"long\":[],\"short\":[]}").getAsJsonObject();
+        org.junit.jupiter.api.Assertions.assertTrue(TradeButtonWindow.entryReadinessText(readiness).contains("broker checks still apply"));
+        org.junit.jupiter.api.Assertions.assertTrue(TradeButtonWindow.entryReadinessText(new com.google.gson.JsonObject()).contains("unavailable"));
+    }
     @Test void riskAndShareButtonsUseTwoColumns() {
         var panel = new javax.swing.JPanel(new java.awt.GridLayout(0, 1, 0, 6));
         TradeButtonWindow.appendEntryRows(panel, Arrays.asList(new JButton("0.1 R"), new JButton("0.2 R")), 2);

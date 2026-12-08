@@ -2091,7 +2091,7 @@
     ]
   },
   {
-    "name": "reload watchlist blocks high risk add",
+    "name": "retired watchlist limit does not block high risk add",
     "state": {
       "symbol": "AAPL",
       "revision": 1,
@@ -2290,11 +2290,77 @@
       "shiftKey": true,
       "price": 10
     },
-    "requests": [],
-    "error": true,
+    "requests": [
+      {
+        "method": "POST",
+        "orderId": "",
+        "body": {
+          "session": "NORMAL",
+          "duration": "DAY",
+          "orderLegCollection": [
+            {
+              "orderLegType": "EQUITY",
+              "instrument": {
+                "assetType": "EQUITY",
+                "symbol": "AAPL"
+              },
+              "instruction": "BUY",
+              "quantity": 100
+            }
+          ],
+          "orderType": "MARKET",
+          "orderStrategyType": "TRIGGER",
+          "childOrderStrategies": [
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 100
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.5
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 100
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 12
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "error": false,
     "messages": [
       "undefined",
-      "checkRule: watchlist limit"
+      "allow add because current position risk 500 (0.5R) is below 1000",
+      "add back partial for AAPL"
     ]
   },
   {

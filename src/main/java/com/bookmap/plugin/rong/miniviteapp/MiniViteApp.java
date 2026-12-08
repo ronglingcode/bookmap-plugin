@@ -63,6 +63,13 @@ public final class MiniViteApp implements AutoCloseable {
     }
     public void observeBrokerOrders(JsonArray orders) { openingRecovery.observe(orders); closingRecovery.observe(orders); }
     public boolean hasUncertainOpening(String symbol) { return openingRecovery.unresolved(symbol) || closingRecovery.unresolved(symbol); }
+    public synchronized JsonArray knownOpeningBlockers(String symbol, boolean capped) {
+        JsonArray reasons = new JsonArray();
+        if (commands != null && openingRecovery.unresolved(symbol)) reasons.add("Opening outcome still unconfirmed; reconciling broker orders");
+        if (commands != null && closingRecovery.unresolved(symbol)) reasons.add("Market close still unconfirmed; reconciling broker orders");
+        if (capped && cappedEntryRefreshAfter.containsKey(symbol)) reasons.add("Bookmap size cap: waiting for broker account refresh before another entry");
+        return reasons;
+    }
     public synchronized long mutationCompletedAt(String symbol) { return mutationCompletedAt.getOrDefault(symbol, 0L); }
     public CompletableFuture<Void> pendingCommands() {
         return CompletableFuture.allOf(commandNotifications.toArray(new CompletableFuture<?>[0]));

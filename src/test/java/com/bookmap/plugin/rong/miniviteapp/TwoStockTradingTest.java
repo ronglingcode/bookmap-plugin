@@ -102,9 +102,22 @@ class TwoStockTradingTest {
             assertFalse(runtime.view("TSLA", "test").has("plan"));
             configData.getAsJsonArray("stockSelections").add("TSLA"); runtime.refreshConfig();
             assertTrue(runtime.view("TSLA", "test").has("plan"));
-            for (String symbol : List.of("MSFT", "AMD", "NVDA")) configData.getAsJsonArray("stockSelections").add(symbol); runtime.refreshConfig();
-            assertTrue(logs.stream().anyMatch(value -> value.contains("more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA")));
-            assertTrue(runtime.view("TSLA", "test").has("plan"));
+            for (String symbol : List.of("MSFT", "AMD", "NVDA")) {
+                configData.getAsJsonArray("stockSelections").add(symbol);
+                JsonObject addedPlan = secondPlan.deepCopy(); addedPlan.addProperty("symbol", symbol);
+                configData.getAsJsonArray("plans").add(addedPlan);
+            }
+            runtime.refreshConfig();
+            for (String symbol : List.of("AAPL", "TSLA", "MSFT", "AMD", "NVDA")) {
+                assertTrue(runtime.view(symbol, "test").has("plan"), symbol);
+                assertTrue(runtime.view(symbol, "test").has("market"), symbol);
+            }
+            assertFalse(logs.stream().anyMatch(value -> value.contains("stocks in watchlist")));
+            runtime.dispatch(json("{\"symbol\":\"NVDA\",\"keyCode\":\"KeyZ\",\"price\":9}"));
+            runtime.dispatch(json("{\"symbol\":\"NVDA\",\"tradebook_id\":\"GapGiveAndGoBookmapReversal\",\"entry_method\":\"0.1 R\",\"use_market_order\":true}"));
+            runtime.pendingCommands().get(2, TimeUnit.SECONDS);
+            assertEquals(2, orders.size(), logs.toString());
+            assertEquals("NVDA", orders.get(1).getAsJsonArray("orderLegCollection").get(0).getAsJsonObject().getAsJsonObject("instrument").get("symbol").getAsString());
             runtime.pendingPersistence().get(2, TimeUnit.SECONDS);
         }
     }

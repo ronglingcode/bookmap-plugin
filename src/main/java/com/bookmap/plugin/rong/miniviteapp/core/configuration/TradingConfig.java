@@ -7,8 +7,6 @@ import java.util.List;
 
 /** Mirrors TS definitions and selected-plan validation; all input is local Firestore data. */
 public final class TradingConfig {
-    public static final int MAX_TRADABLE_STOCKS_COUNT = 4;
-
     private TradingConfig() { }
     private static JsonObject object(JsonObject value, String key) { return value.has(key) && value.get(key).isJsonObject() ? value.getAsJsonObject(key) : new JsonObject(); }
     private static String string(JsonObject value, String key) { return value.has(key) && !value.get(key).isJsonNull() ? value.get(key).getAsString() : ""; }
@@ -95,7 +93,14 @@ public final class TradingConfig {
         public JsonObject toJson() { JsonObject result = new JsonObject(); result.add("plans", plans.deepCopy()); JsonArray stocks = new JsonArray(); symbols.forEach(stocks::add); result.add("symbols", stocks); result.addProperty("profile", profile); result.add("tradingSettings", tradingSettings.deepCopy()); return result; }
     }
     public static Result readTradingConfig(JsonObject raw) {
-        return readTradingConfig(raw, MAX_TRADABLE_STOCKS_COUNT);
+        if (raw == null || !raw.has("plans") || !raw.get("plans").isJsonArray() || !raw.has("stockSelections") || !raw.get("stockSelections").isJsonArray()) throw new IllegalArgumentException("Trading configuration missing plans/stockSelections");
+        List<String> symbols = new ArrayList<>();
+        for (JsonElement value : raw.getAsJsonArray("stockSelections")) {
+            if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString() || value.getAsString().isEmpty()) throw new IllegalArgumentException("Trading configuration contains an invalid stock selection"); symbols.add(value.getAsString());
+        }
+        Result result = new Result(raw, symbols);
+        for (String symbol : symbols) { JsonObject plan = result.plan(symbol); if (plan == null) throw new IllegalArgumentException(symbol + " missing trading plans"); String error = validateTradingPlan(plan); if (!error.isEmpty()) throw new IllegalArgumentException(error); }
+        return result;
     }
     public static Result emptyConfig(String profile) {
         JsonObject raw = new JsonObject(); raw.add("plans", new JsonArray());
@@ -107,10 +112,6 @@ public final class TradingConfig {
                 || !raw.has("stockSelections") || !raw.get("stockSelections").isJsonArray())
             throw new IllegalArgumentException("Trading configuration missing plans/stockSelections");
         List<String> valid = new ArrayList<>();
-        if (raw.getAsJsonArray("stockSelections").size() > MAX_TRADABLE_STOCKS_COUNT) {
-            List<String> selections = new ArrayList<>(); raw.getAsJsonArray("stockSelections").forEach(value -> selections.add(value.getAsString()));
-            throw new IllegalArgumentException("more than " + MAX_TRADABLE_STOCKS_COUNT + " stocks in watchlist: " + String.join(", ", selections));
-        }
         JsonObject clean = raw.deepCopy(); JsonArray plans = new JsonArray();
         for (JsonElement selection : raw.getAsJsonArray("stockSelections")) {
             try {
@@ -119,20 +120,11 @@ public final class TradingConfig {
                 for (JsonElement item : raw.getAsJsonArray("plans")) if (item.isJsonObject() && symbol.equals(string(item.getAsJsonObject(), "symbol"))) { plan = item.getAsJsonObject(); break; }
                 String error = plan == null ? symbol + " missing trading plans" : validateTradingPlan(plan);
                 if (!error.isEmpty()) { diagnostic.accept(error); continue; }
-                if (!valid.contains(symbol) && valid.size() < MAX_TRADABLE_STOCKS_COUNT) { valid.add(symbol); plans.add(plan.deepCopy()); }
+                if (!valid.contains(symbol)) { valid.add(symbol); plans.add(plan.deepCopy()); }
             } catch (RuntimeException error) { diagnostic.accept("Malformed selected plan: " + error.getClass().getSimpleName()); }
         }
         clean.add("plans", plans); return new Result(clean, valid);
     }
-    public static Result readTradingConfig(JsonObject raw, int maxStocks) {
-        if (raw == null || !raw.has("plans") || !raw.get("plans").isJsonArray() || !raw.has("stockSelections") || !raw.get("stockSelections").isJsonArray()) throw new IllegalArgumentException("Trading configuration missing plans/stockSelections");
-        List<String> symbols = new ArrayList<>();
-        for (JsonElement value : raw.getAsJsonArray("stockSelections")) {
-            if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString() || value.getAsString().isEmpty()) throw new IllegalArgumentException("Trading configuration contains an invalid stock selection"); symbols.add(value.getAsString());
-        }
-        if (symbols.size() > maxStocks) throw new IllegalArgumentException("more than " + maxStocks + " stocks in watchlist: " + String.join(", ", symbols));
-        Result result = new Result(raw, symbols);
-        for (String symbol : symbols) { JsonObject plan = result.plan(symbol); if (plan == null) throw new IllegalArgumentException(symbol + " missing trading plans"); String error = validateTradingPlan(plan); if (!error.isEmpty()) throw new IllegalArgumentException(error); }
-        return result;
-    }
+    /** Compatibility for older fixture callers; stock-count limits were retired in v1.60. */
+    public static Result readTradingConfig(JsonObject raw, int ignoredMaxStocks) { return readTradingConfig(raw); }
 }

@@ -24,6 +24,16 @@ public final class NativeTradingAdapter implements AutoCloseable {
     private final NativeConnectionStatus connectionStatus;
     private volatile NativeRuntime runtime;
     private volatile boolean closed;
+    private final com.bookmap.plugin.rong.tradebuttons.EntryReadinessWindow entryCheck =
+            new com.bookmap.plugin.rong.tradebuttons.EntryReadinessWindow(this::entryReadinessSnapshots);
+    private Map<String, JsonObject> entryReadinessSnapshots() {
+        java.util.Set<String> symbols = new java.util.TreeSet<>(apis.keySet());
+        NativeRuntime current = runtime;
+        if (current != null && !closed) symbols.addAll(current.trading.entryReadinessSymbols());
+        Map<String, JsonObject> result = new java.util.LinkedHashMap<>();
+        for (String symbol : symbols) result.put(symbol, display.getEntryReadiness(symbol));
+        return result;
+    }
     private final java.util.Map<String, JsonObject> pendingViews = new java.util.LinkedHashMap<>();
     private final javax.swing.Timer stopDisplayTimer = new javax.swing.Timer(200, event -> flushDisplay());
     private long lastDisplayNanos;
@@ -66,6 +76,14 @@ public final class NativeTradingAdapter implements AutoCloseable {
     public NativeTradingAdapter(SignalWebSocketServer display, IndicatorConfig settings,
             NativeConnectionStatus connectionStatus) {
         this.display = display; this.settings = settings; this.connectionStatus = connectionStatus;
+        display.setOpenEntryCheck(entryCheck::open);
+        display.setEntryReadiness(symbol -> {
+            NativeRuntime current = runtime;
+            JsonObject result = current == null || closed ? new JsonObject() : current.trading.entryReadiness(symbol);
+            if (result.has("checks") && !settings.isEnabled(IndicatorConfig.FIRE_KEYBOARD_EVENT))
+                result.getAsJsonArray("checks").add("Chart hotkeys are disabled in Indicators settings; use buttons or enable keyboard events.");
+            return result;
+        });
         display.setPremarketMode(() -> !closed && settings.isEnabled(IndicatorConfig.PREMARKET_TRADING));
         display.setTradingDispatch(this::dispatch); display.setManualInputs(symbol -> runtime == null || closed ? new JsonObject() : runtime.trading.manualInputs(symbol)); display.setRetestNotification(this::notifyUser);
         display.setSessionLevelsProvider(symbol -> {
@@ -77,7 +95,7 @@ public final class NativeTradingAdapter implements AutoCloseable {
             return current == null || closed ? null : current.trading.cairoMinuteBars(symbol);
         });
     }
-    public void attach(String symbol, Api api) { apis.put(symbol, api); NativeRuntime current = runtime; if (current != null) current.trading.attachSymbol(symbol); }
+    public void attach(String symbol, Api api) { apis.put(symbol, api); NativeRuntime current = runtime; if (current != null) { current.trading.attachSymbol(symbol); entryCheck.open(); } }
     public void detach(String symbol) { apis.remove(symbol); }
     public synchronized void start() {
         if (closed || runtime != null) return;
@@ -100,9 +118,9 @@ public final class NativeTradingAdapter implements AutoCloseable {
                     () -> settings.isEnabled(IndicatorConfig.AUTO_CLOSE_UNPROTECTED_POSITIONS));
             runtime.trading.setPremarketTrading(() -> settings.isEnabled(IndicatorConfig.PREMARKET_TRADING), display::premarketQuote);
             apis.keySet().forEach(runtime.trading::attachSymbol);
-            runtime.start(); stopDisplayTimer.start();
+            runtime.start(); stopDisplayTimer.start(); entryCheck.open();
         }
-        catch (Exception error) { connectionStatus.setUnavailable("startup failed"); PluginLog.action("", "Native startup unavailable. Check local secrets at " + LocalCredentials.defaultPath() + "; then use Restart Native Trading."); }
+        catch (Exception error) { connectionStatus.setUnavailable("startup failed"); PluginLog.action("", "Native startup unavailable. Check local secrets at " + LocalCredentials.defaultPath() + "; then use Restart Native Trading."); entryCheck.open(); }
     }
     public void dispatch(JsonObject action) {
         if (runtime == null || closed || !runtime.trading.dispatch(action)) {
@@ -145,5 +163,5 @@ public final class NativeTradingAdapter implements AutoCloseable {
         if (api != null) try { api.sendUserMessage(new Layer1ApiSoundAlertMessage(sound, symbol + " " + text, 1, Duration.ZERO, null, RongPlugin.class, "native:" + symbol + ":" + System.nanoTime())); }
         catch (RuntimeException error) { PluginLog.action(symbol, "Trading sound unavailable: " + error.getClass().getSimpleName()); }
     }
-    @Override public synchronized void close() { closed = true; stopDisplayTimer.stop(); publishSelectedStop(); connectionStatus.setUnavailable("stopped"); if (runtime != null) runtime.close(); apis.clear(); }
+    @Override public synchronized void close() { closed = true; entryCheck.close(); stopDisplayTimer.stop(); publishSelectedStop(); connectionStatus.setUnavailable("stopped"); if (runtime != null) runtime.close(); apis.clear(); }
 }

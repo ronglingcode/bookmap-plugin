@@ -1,5 +1,10 @@
 # ViteApp trading-rule parity audit
 
+Historical audit. Native policy changed in v1.59–1.60: market-cap/premarket-volume
+stock eligibility and the watchlist stock-count limit were explicitly removed.
+See [current entry rules](entry-blockers.md) for the active policy; the older
+counterpart inventory below is not a statement that those retired limits remain.
+
 Bookmap must not introduce trading restrictions absent from ViteApp. Changes remain local.
 
 ## Extra restrictions removed

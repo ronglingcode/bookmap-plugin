@@ -110,6 +110,7 @@ public class TradeButtonWindow {
     private HotkeyRiskPanel hotkeyRiskPanel;
     private JLabel shiftModeLabel;
     private JLabel wallThresholdLabel;
+    private JLabel entryReadinessLabel;
     private JLabel schwabStatusLabel;
     private JLabel massiveHistoryStatusLabel;
     private JLabel massiveStreamStatusLabel;
@@ -620,6 +621,17 @@ public class TradeButtonWindow {
 
         modePanel.add(connectionPanel, BorderLayout.NORTH);
         modePanel.add(wallThresholdLabel, BorderLayout.CENTER);
+        entryReadinessLabel = new JLabel();
+        entryReadinessLabel.setOpaque(true);
+        entryReadinessLabel.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
+        entryReadinessLabel.setFont(entryReadinessLabel.getFont().deriveFont(Font.BOLD, 12f));
+        JPanel readinessPanel = new JPanel(new BorderLayout(0, 4));
+        readinessPanel.add(entryReadinessLabel, BorderLayout.CENTER);
+        JButton entryCheck = new JButton("Entry Check"); applyHotkeyButtonStyle(entryCheck);
+        entryCheck.addActionListener(event -> server.openEntryCheck());
+        readinessPanel.add(entryCheck, BorderLayout.SOUTH);
+        modePanel.add(readinessPanel, BorderLayout.SOUTH);
+        updateEntryReadinessLabel();
         attachShiftMouseRefresh(modePanel);
         attachShiftMouseRefresh(shiftModeLabel);
         attachShiftMouseRefresh(wallThresholdLabel);
@@ -640,6 +652,38 @@ public class TradeButtonWindow {
         if (cap.has("historyLoading") && cap.get("historyLoading").getAsBoolean())
             return "History loading; fill counts incomplete.";
         return "";
+    }
+
+    static String entryReadinessText(JsonObject readiness) {
+        if (!readiness.has("common")) return "Normal entry status unavailable; native runtime not ready.";
+        List<String> lines = new ArrayList<>();
+        for (String field : new String[]{"common", "long", "short"}) {
+            if (!readiness.has(field)) continue;
+            for (var reason : readiness.getAsJsonArray(field)) {
+                String text = reason.getAsString().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+                lines.add((field.equals("common") ? "Both sides" : field.equals("long") ? "Long" : "Short") + ": " + text);
+            }
+        }
+        int actionChecks = readiness.has("checks") ? readiness.getAsJsonArray("checks").size() : 0;
+        String note = "<br>Action checks: " + actionChecks + ". See Entry Check.<br>Chart B/S keys stop at 10:00 ET.";
+        return lines.isEmpty() ? "No standing normal-entry block detected.<br>Stop, entry price, size and broker checks still apply." + note
+                : "<b>NORMAL ENTRY BLOCKERS</b><br>" + String.join("<br>", lines)
+                + "<br>Add / swap rules differ; Bookmap fills and retests are shown separately." + note;
+    }
+
+    private void updateEntryReadinessLabel() {
+        if (entryReadinessLabel == null) return;
+        JsonObject readiness = server.getEntryReadiness(symbol);
+        boolean blocked = !readiness.has("common");
+        for (String field : new String[]{"common", "long", "short"})
+            blocked |= readiness.has(field) && !readiness.getAsJsonArray(field).isEmpty();
+        String text = VerticalWindowLayout.wrapHtml(entryReadinessText(readiness), CONTENT_WIDTH - 32);
+        if (!text.equals(entryReadinessLabel.getText())) {
+            entryReadinessLabel.setText(text);
+            entryReadinessLabel.setBackground(blocked ? new Color(255, 220, 220) : THRESHOLD_BACKGROUND);
+            entryReadinessLabel.setForeground(blocked ? new Color(150, 20, 20) : THRESHOLD_TEXT_COLOR);
+            if (frame != null) VerticalWindowLayout.sizeToScreen(frame);
+        }
     }
 
     static String liquidityStatusText(JsonObject cap) {
@@ -951,6 +995,7 @@ public class TradeButtonWindow {
         if (wallThresholdLabel == null || TradeButtonRefresh.pressed(buttonPanel)) {
             return;
         }
+        updateEntryReadinessLabel();
         int thresholdFloor = getWallThresholdFloor();
         SignalWebSocketServer.OrderbookWallThreshold threshold =
                 server.getOrderbookWallThreshold(symbol, thresholdFloor);

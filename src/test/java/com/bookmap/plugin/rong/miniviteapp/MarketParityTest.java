@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MarketParityTest {
-    @Test void agreesWithProductionTypeScript() {
+    @Test void agreesWithSharedMarketFixturesAndNativeStartupPolicy() {
         JsonArray fixtures = JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/market-fixtures.json"), StandardCharsets.UTF_8)).getAsJsonArray();
         for (JsonElement element : fixtures) {
             JsonObject fixture = element.getAsJsonObject(); String name = fixture.get("name").getAsString(); JsonElement result = null;

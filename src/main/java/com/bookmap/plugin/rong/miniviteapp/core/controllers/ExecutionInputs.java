@@ -66,8 +66,8 @@ public final class ExecutionInputs {
         }
         context.add("activeTrade", active.deepCopy()); context.add("candles", array(market, "candles").deepCopy());
         context.add("longTrade", state.direction(symbol, true).deepCopy()); context.add("shortTrade", state.direction(symbol, false).deepCopy());
-        List<String> symbols = new ArrayList<>(); double used = 0; for (JsonElement stock : watchlist) { String name = stock.getAsString(); symbols.add(name); used += Math.abs(number(object(object(account, "positions"), name), "netQuantity")) * number(object(markets, name), "currentPrice"); }
-        context.addProperty("watchlistBlockReason", symbols.size() > TradingConfig.MAX_TRADABLE_STOCKS_COUNT ? "more than " + TradingConfig.MAX_TRADABLE_STOCKS_COUNT + " stocks in watchlist: " + String.join(", ", symbols) : ""); context.addProperty("startupBlockReason", ""); context.addProperty("realizedPnl", number(ledger, "realizedPnL")); copy(context, policy, "dailyMaxLoss", "riskDollars", "maxRiskMultipleWithExistingPosition", "allowAddIfBelow");
+        double used = 0; for (JsonElement stock : watchlist) { String name = stock.getAsString(); used += Math.abs(number(object(object(account, "positions"), name), "netQuantity")) * number(object(markets, name), "currentPrice"); }
+        context.addProperty("watchlistBlockReason", ""); context.addProperty("startupBlockReason", ""); context.addProperty("realizedPnl", number(ledger, "realizedPnL")); copy(context, policy, "dailyMaxLoss", "riskDollars", "maxRiskMultipleWithExistingPosition", "allowAddIfBelow");
         copy(context, market, "liquidityScale", "openPrice", "vwap", "highOfDay", "lowOfDay", "premarketHigh", "premarketLow"); context.addProperty("secondsSinceMarketOpen", MarketClock.marketTime(now).minutesSinceMarketOpen * 60);
         JsonObject atr = object(plan, "atr"), analysis = object(plan, "analysis"); context.addProperty("atr", number(atr, "average"));
         JsonArray volumes = new JsonArray();

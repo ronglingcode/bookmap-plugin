@@ -1809,7 +1809,7 @@
   },
   {
     "kind": "startupEligibility",
-    "name": "AAPL with zero volume still fails absolute and relative thresholds",
+    "name": "AAPL zero volume no longer blocks startup",
     "args": [
       {
         "symbol": "AAPL",
@@ -1823,11 +1823,11 @@
       },
       []
     ],
-    "result": "premarket shares below 0.9M and 4x prior average"
+    "result": ""
   },
   {
     "kind": "startupEligibility",
-    "name": "AAPL still requires absolute or relative volume",
+    "name": "AAPL low absolute and relative volume no longer blocks startup",
     "args": [
       {
         "symbol": "AAPL",
@@ -1841,7 +1841,7 @@
       },
       []
     ],
-    "result": "premarket shares below 0.9M and 4x prior average"
+    "result": ""
   },
   {
     "kind": "startupEligibility",
@@ -1863,7 +1863,7 @@
   },
   {
     "kind": "startupEligibility",
-    "name": "ABNB below former floor fails below 4x prior average",
+    "name": "ABNB below 4x prior average no longer blocks startup",
     "args": [
       {
         "symbol": "ABNB",
@@ -1877,7 +1877,7 @@
       },
       []
     ],
-    "result": "premarket shares below 0.9M and 4x prior average"
+    "result": ""
   },
   {
     "kind": "startupEligibility",
@@ -1917,7 +1917,7 @@
   },
   {
     "kind": "startupEligibility",
-    "name": "AMD still requires configured market cap",
+    "name": "Low configured market cap no longer blocks startup",
     "args": [
       {
         "symbol": "AMD",
@@ -1931,11 +1931,11 @@
       },
       []
     ],
-    "result": "configured market cap below $500M"
+    "result": ""
   },
   {
     "kind": "startupEligibility",
-    "name": "AMD still requires implied market cap",
+    "name": "Low implied market cap no longer blocks startup",
     "args": [
       {
         "symbol": "AMD",
@@ -1949,7 +1949,7 @@
       },
       []
     ],
-    "result": "implied market cap below $0.9B"
+    "result": ""
   },
   {
     "kind": "startupEligibility",
